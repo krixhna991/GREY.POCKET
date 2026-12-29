@@ -1,12 +1,12 @@
 const ROOT=self.registration.scope;
 const PREFIX='grey-pocket-scope-'+encodeURIComponent(new URL(ROOT).pathname)+'-';
-const CACHE=PREFIX+'v93-aero-wave-icons-web';
-const SHELL=new URL('__pocket_shell_v93__',ROOT).href;
+const CACHE=PREFIX+'v94-aero-reference-layout-web';
+const SHELL=new URL('__pocket_shell_v94__',ROOT).href;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png','pocket-pdf-v68.js'].map(p=>new URL(p,ROOT).pathname);
 async function validShell(response){
  if(!response||!response.ok||!(response.headers.get('content-type')||'').includes('text/html'))throw Error('Pocket HTML unavailable');
  const html=await response.text();
- if(!html.includes('pocket-shell-version')||!html.includes('v93-aero-wave-icons-web')||!html.includes('class="pocket-icon"'))throw Error('Unexpected server page');
+ if(!html.includes('pocket-shell-version')||!html.includes('v94-aero-reference-layout-web')||!html.includes('class="pocket-icon"'))throw Error('Unexpected server page');
  // Use a fresh response without redirect flags, stale compression, or caching headers.
  return new Response(html,{status:200,headers:{'Content-Type':'text/html; charset=utf-8'}});
 }
