@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v78-beep-default">
+<meta name="pocket-shell-version" content="v79-camera-control">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -1430,13 +1430,13 @@ html[data-network-kind="cellular"].pocket-net-on .standby-network:before{content
 #cam-rec{top:5px;left:auto;right:5px}
 #cam-bright{background:var(--l3);right:5px;top:5px;padding:3px 5px}
 #cam-bright[hidden]{display:none}
-#cam-opts{position:absolute;inset:7px;z-index:9;background:var(--l0);color:var(--l3);border:2px solid var(--l3);display:flex;flex-direction:column;padding:4px;box-shadow:2px 2px 0 var(--l2);font-family:"VT323",monospace}
+#cam-opts{position:absolute;left:5px;right:5px;bottom:5px;top:auto;z-index:9;background:var(--l0);color:var(--l3);border:1px solid var(--l3);display:flex;flex-direction:column;padding:2px;box-shadow:1px 1px 0 var(--l2);font-family:"VT323",monospace;max-height:40%;overflow:hidden}
 #cam-opts[hidden]{display:none}
-#cam-opts header{background:var(--l3);color:var(--l0);display:flex;justify-content:space-between;padding:2px 3px;font-size:clamp(10px,3.6cqw,14px)}
-#cam-opt-list{list-style:none;padding:1px 0;margin:0;flex:1;display:flex;flex-direction:column;min-height:0}
-#cam-opt-list li{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:center;gap:3px;padding:1px 4px;border-bottom:1px solid var(--l2);font-size:clamp(10px,3.5cqw,14px);line-height:1;white-space:nowrap}
-#cam-opt-list li.sel{background:var(--l3);color:var(--l0)}
-#cam-opts footer{font-size:clamp(8px,2.7cqw,11px);text-align:center;padding-top:2px;border-top:1px solid var(--l3)}
+#cam-opts header{background:var(--l3);color:var(--l0);display:flex;justify-content:space-between;align-items:center;padding:1px 4px;font-size:clamp(9px,3.2cqw,12px);line-height:1;min-height:10px}
+#cam-opt-list{list-style:none;padding:1px 0 0;margin:0;flex:none;display:block;min-height:0}
+#cam-opt-list li{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 4px;font-size:clamp(11px,3.9cqw,16px);line-height:1;white-space:nowrap;min-height:0}
+#cam-opt-list li.sel{background:var(--l0);color:var(--l3);border:0}#cam-opt-list li:not(.sel){display:none}
+#cam-opts footer{display:none}
 #cam-lastshot[hidden]~#cam-rec{left:5px;right:auto}
 #file-capacity{display:flex;flex-direction:column;gap:3px;padding:4px 5px 3px;border:1px solid var(--l3);margin:3px 0 0;background:var(--l0);flex:none}
 #file-capacity[hidden]{display:none}
@@ -1629,7 +1629,7 @@ html.color #view-calendar .cal-day.has-event,html.color #view-calendar .cal-day.
 html.color #view-standby .standby-day.has-events{border-color:#b77a38}
 html.color #view-camera #cam-rec{color:#a62b41}
 html.color #view-gallery .gal-item.sel{outline-color:var(--l3)}
-</style><style id="v78-beep-default">
+</style><style id="v79-camera-control">
 #view-settings #set-categories{flex:1;min-height:0;display:flex;flex-direction:column;margin:3px 0 2px;gap:1px;overflow:hidden}
 #view-settings #set-categories[hidden],#view-settings #set-list[hidden]{display:none!important}
 #view-settings #set-categories .set-category{display:flex;align-items:center;flex:1 1 0;min-height:0;min-width:0;gap:6px;padding:2px 4px;border-bottom:1px solid var(--l2);color:var(--l3);box-sizing:border-box;overflow:hidden}
@@ -1647,7 +1647,7 @@ html.color #set-categories .set-category:not(.sel):nth-child(1) .set-cat-icon{co
 #view-settings #set-list .set-row.sel{border-color:var(--l3)}
 #view-settings #set-list .set-row[data-readonly="true"]>span{opacity:.9}
 #view-settings #hint-settings{font-size:clamp(8px,3cqw,12px);padding:3px 0 0;line-height:1.15}
-</style><style id="v78-beep-default">
+</style><style id="v79-camera-control">
 #set-capacity-summary{flex:0 0 auto;padding:5px 0 4px;margin:2px 0 1px;border-top:1px solid var(--l2);display:flex;flex-direction:column;gap:3px;font-family:"VT323",monospace;color:var(--l3);min-width:0}
 #set-capacity-summary[hidden]{display:none!important}
 #set-capacity-summary .set-cap-label{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(10px,3.55cqw,14px);line-height:1;white-space:nowrap}
@@ -1662,7 +1662,7 @@ html.color #set-capacity-summary[data-level="high"] #set-capacity-fill{backgroun
 html.color #set-capacity-summary[data-level="mid"] #set-capacity-detail{color:#865015}
 html.color #set-capacity-summary[data-level="high"] #set-capacity-detail{color:#992831}
 #sys-toast.update-toast{top:clamp(23px,9cqw,34px);width:auto;max-width:88%;min-width:0;border-width:1px;box-shadow:2px 2px 0 var(--l2);padding:4px 7px;font:clamp(10px,3.7cqw,14px)/1.15 "VT323",monospace;white-space:normal}
-</style><style id="v78-beep-default">
+</style><style id="v79-camera-control">
 #release-notes-overlay{position:absolute;inset:0;z-index:28;background:var(--l0);color:var(--l3);display:flex;flex-direction:column;padding:8px 10px;gap:5px;box-sizing:border-box;font-family:"VT323",monospace;min-height:0}
 #release-notes-overlay[hidden]{display:none!important}
 #release-notes-overlay header{display:flex;justify-content:space-between;gap:4px;background:var(--l3);color:var(--l0);padding:4px;font:clamp(7px,2.9cqw,10px)/1.15 "Pocket Emoji","Press Start 2P",monospace;white-space:nowrap}
@@ -1677,7 +1677,7 @@ html.color #set-capacity-summary[data-level="high"] #set-capacity-detail{color:#
 html.color .home-update-badge{color:#24497b;background:#dbeaf4;border-color:#5282b1}
 #view-standby .standby-status,#view-home .statusbar{gap:3px}
 #about-credit[hidden]{display:none!important}#about-credit{flex:0 0 auto;text-align:center;font:clamp(9px,3.5cqw,12px)/1.2 "VT323",monospace;color:var(--l3);border-top:1px solid var(--l2);padding:4px 0;user-select:none;pointer-events:none;opacity:.85}
-</style><style id="v78-beep-default">
+</style><style id="v79-camera-control">
 /* Four neutral ink levels shared by UI, icons and game canvases. Paper grain is
    subtle and monochrome; do not let LCD scanlines or colored accents leak in. */
 html.eink body .lcd{
@@ -1752,7 +1752,7 @@ html.eink #view-home #menu li.sel::before,html:not(.eink):not(.color) #view-home
 #view-music #music-home-fav{font-family:"Pocket Emoji","VT323",monospace;font-size:clamp(12px,4.4cqw,16px);font-weight:bold;line-height:1;padding:2px 5px;min-width:clamp(27px,11cqw,40px);border:1px solid var(--l3);box-sizing:border-box;text-align:center;flex:0 0 auto}
 #music-np-wrap #np-meta{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #music-np-wrap #music-canvas{image-rendering:pixelated;border-color:var(--l3)}
-</style><style id="v78-beep-default">
+</style><style id="v79-camera-control">
 html body .lcd .home-update-badge{display:inline-flex;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;overflow:hidden;max-width:33%;white-space:nowrap;font-family:"VT323",monospace;font-size:clamp(8px,3cqw,11px);font-weight:bold;line-height:1;letter-spacing:.015em;padding:1px 3px;color:var(--l0);background:var(--l3);border:1px solid var(--l3);text-shadow:none}
 html body .lcd .home-update-badge[hidden]{display:none!important}
 html body .lcd .home-update-badge .update-pixel-arrow{display:block;width:clamp(7px,2.8cqw,9px);height:clamp(7px,2.8cqw,9px);flex:0 0 auto;overflow:hidden}
@@ -1900,7 +1900,7 @@ html.color[data-screen="home"] body .lcd .home-update-badge{color:#fff2d0;backgr
         <div class="cam-wrap">
           <canvas id="cam-canvas" width="160" height="96"></canvas>
           <video class="cam-preview" id="cam-preview" playsinline muted loop hidden></video>
-          <div id="cam-focus" hidden></div><div id="cam-saved-chip" hidden>✓ SAVED</div><div id="cam-lastshot" hidden><img alt="Last photo" id="cam-last-img"><span>LAST</span></div><div id="cam-opts" hidden><header><b>CAMERA OPTIONS</b><span id="cam-opt-pos">1/6</span></header><ul id="cam-opt-list"></ul><footer>▲▼ PICK · ◀▶ CHANGE · B DONE</footer></div><div id="cam-hud-left" hidden>1.0×</div><div id="cam-countdown" hidden></div>
+          <div id="cam-focus" hidden></div><div id="cam-saved-chip" hidden>✓ SAVED</div><div id="cam-lastshot" hidden><img alt="Last photo" id="cam-last-img"><span>LAST</span></div><div id="cam-opts" hidden><header><b>OPTIONS</b><span id="cam-opt-pos">1/6</span></header><ul id="cam-opt-list"></ul><footer>▲▼ PICK · ◀▶ CHANGE · B DONE</footer></div><div id="cam-hud-left" hidden>1.0×</div><div id="cam-countdown" hidden></div>
           <div class="cam-rec" id="cam-rec" hidden><i></i><span id="cam-rec-time">REC 0:00</span></div>
           <div class="cam-bright" id="cam-bright" aria-hidden="true">☀ 0</div>
           <div class="cam-modebar" id="cam-modebar" aria-hidden="true"><span id="cam-tab-photo" class="on">PHOTO</span><span id="cam-tab-video">VIDEO</span></div>
@@ -2109,11 +2109,11 @@ html.color[data-screen="home"] body .lcd .home-update-badge{color:#fff2d0;backgr
           <div class="set-row" id="set-row-restore"><b>RESTORE</b><span id="set-restore-val">A = FILE CHUNO ▶</span></div>
           <div class="set-row" id="set-row-storage"><b>STORAGE</b><span id="set-storage-val">A = DEKHO ▶</span></div><div class="set-row" id="set-row-capacity"><b>STORAGE LIMIT</b><span id="set-capacity-val">◀ AUTO ▶</span></div>
           <div class="set-row" id="set-row-report"><b>REPORT</b><span id="set-report-val">A = BHEJO ▶</span></div>
-          <div class="set-row" id="set-row-restart"><b>RESTART</b><span>A RESTART ▶</span></div><div class="set-row" id="set-row-reset"><b>RESET</b><span id="set-reset-val">A OPEN ▶</span></div><div class="set-row" id="set-row-labels"><b>APP LABELS</b><span id="set-labels-val">◀ ON ▶</span></div><div class="set-row" id="set-row-version"><b>SYSTEM VERSION</b><span id="set-version-val">v2.2</span></div><div class="set-row" id="set-row-software"><b>SOFTWARE UPDATE</b><span id="set-software-val">A CHECK</span></div><div class="set-row" id="set-row-screen" data-readonly="true"><b>SCREEN</b><span>320×240</span></div>
+          <div class="set-row" id="set-row-restart"><b>RESTART</b><span>A RESTART ▶</span></div><div class="set-row" id="set-row-reset"><b>RESET</b><span id="set-reset-val">A OPEN ▶</span></div><div class="set-row" id="set-row-labels"><b>APP LABELS</b><span id="set-labels-val">◀ ON ▶</span></div><div class="set-row" id="set-row-version"><b>SYSTEM VERSION</b><span id="set-version-val">v2.3</span></div><div class="set-row" id="set-row-software"><b>SOFTWARE UPDATE</b><span id="set-software-val">A CHECK</span></div><div class="set-row" id="set-row-screen" data-readonly="true"><b>SCREEN</b><span>320×240</span></div>
         </div>
         <div class="list-scroll" id="set-scroll" hidden><i></i></div><div id="set-capacity-summary" hidden><div class="set-cap-label"><b id="set-capacity-used">USED —</b><span id="set-capacity-limit">AUTO</span></div><div class="set-cap-track" role="meter" aria-label="App storage usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="set-capacity-fill"></div></div><span id="set-capacity-detail">CALCULATING…</span></div><div id="about-credit" hidden>POWERED BY <b>prince_ntx</b></div><div class="set-note" id="set-note">Language badalte hi poori machine usi bhasha mein baat karegi.</div>
         <div class="batt-note" id="batt-note"></div><div class="reset-overlay" id="reset-overlay" hidden><div class="reset-box"><b id="reset-title">RESET</b><div id="reset-options"><div id="reset-pref" class="reset-option">RESET SETTINGS</div><div id="reset-factory" class="reset-option">ERASE ALL DATA</div></div><div id="reset-detail"></div><div id="reset-progress" hidden><div id="reset-progress-track" role="progressbar" aria-label="Reset progress" aria-valuemin="0" aria-valuemax="100"><i id="reset-progress-fill"></i></div><div class="reset-progress-label"><span id="reset-progress-bytes">0 B</span><b id="reset-progress-pct">0%</b></div></div><div id="reset-hint"></div></div></div>
-        <div id="release-notes-overlay" hidden role="dialog" aria-label="Installed release notes"><header><span>WHAT'S NEW</span><span id="release-notes-version">V2.2</span></header><div id="release-notes-label"><span id="release-notes-current">INSTALLED VERSION</span><span id="release-notes-page">1/2</span></div><ul id="release-notes-items"></ul><footer>◀▶ VERSION · ▲▼ SCROLL · B BACK</footer></div><div id="storage-overlay" class="reset-overlay" hidden><div class="reset-box"><b id="storage-title">STORAGE</b><div id="storage-details"></div><div id="storage-quota"></div><div id="storage-hint">B BACK</div></div></div><div class="hint" id="hint-settings">▲▼ CHUNO · ◀▶ BADLO · SELECT = HOME</div>
+        <div id="release-notes-overlay" hidden role="dialog" aria-label="Installed release notes"><header><span>WHAT'S NEW</span><span id="release-notes-version">V2.3</span></header><div id="release-notes-label"><span id="release-notes-current">INSTALLED VERSION</span><span id="release-notes-page">1/2</span></div><ul id="release-notes-items"></ul><footer>◀▶ VERSION · ▲▼ SCROLL · B BACK</footer></div><div id="storage-overlay" class="reset-overlay" hidden><div class="reset-box"><b id="storage-title">STORAGE</b><div id="storage-details"></div><div id="storage-quota"></div><div id="storage-hint">B BACK</div></div></div><div class="hint" id="hint-settings">▲▼ CHUNO · ◀▶ BADLO · SELECT = HOME</div>
       </div>
 
       <div class="eink-flash" id="eink-flash" aria-hidden="true"></div>
@@ -3434,6 +3434,7 @@ var SET_CATEGORIES=[
 ];
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
+ {version:79,items:["Beep is now the default keypad sound.","Storage limit changes no longer show the large popup.","Compact camera options leave the live preview visible."]},
  {version:78,items:["Gallery Edit: free crop, preset ratios and live Retro, E-Ink, Color filters.","Save edited photos as copies; original photo stays untouched.","Faster startup: compact SVG icons, fewer DOM elements.","Camera waits for the first real frame before saving early shutter taps."]},
  {version:77,items:["Refined update notification and clean Apps status bar."]},
  {version:76,items:["Refined E-Ink paper display, with neutral gray ink and sharper contrast across apps.","Files labels and storage meter are clearer in E-Ink.","Subtle partial refresh on screen transitions and fixed Apps status battery alignment.","Soft reboot clears temporary app memory; boot animation on startup/reset.","Retro and E-Ink Apps grids have clean, aligned tiles.","Fixed-size Home panel, centered title, beat-reactive waves and vintage vinyl deck.","Faster startup: defer background work and avoid repeated idle drawing."]},
@@ -3442,7 +3443,7 @@ var POCKET_RELEASE_NOTES=[
  {version:73,items:["Categorized Settings, About and live storage meter.","Notes cursor, letter selection, Select All and smarter headlines.","Minimal Home, optional labels and aligned icons.","Improved music player and richer internal Color themes.","Color theme defaults on new installs.","Shorter update check notifications."]}
 ];
 var releaseNotesOpen=false,releaseNotesIndex=0;
-function renderReleaseNotes(){var entry=POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
+function renderReleaseNotes(){var entry=POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===79?"V2.3":entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
 function openReleaseNotes(){releaseNotesOpen=true;releaseNotesIndex=0;$("release-notes-overlay").hidden=false;renderReleaseNotes();sfx("open");}
 function closeReleaseNotes(){releaseNotesOpen=false;$("release-notes-overlay").hidden=true;sfx("back");}
 function releaseNotesPress(btn){if(btn==="b"||btn==="menu"||btn==="select"){closeReleaseNotes();return;}if(btn==="left"||btn==="right"){releaseNotesIndex=(releaseNotesIndex+(btn==="right"?1:-1)+POCKET_RELEASE_NOTES.length)%POCKET_RELEASE_NOTES.length;renderReleaseNotes();sfx("move");}else if(btn==="up"||btn==="down"){$("release-notes-items").scrollTop+=(btn==="down"?1:-1)*24;sfx("move");}}
@@ -3484,7 +3485,7 @@ function drawSettings(){
     hi?"Storage aur file size dekho.":"View storage and file sizes.",
     hi?"Error report export karo; personal data nahi.":"Export an error report without personal data."];
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
-  $("set-version-val").textContent="v2.2 ▶";
+  $("set-version-val").textContent="v2.3 ▶";
   $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A RESTART ▶":"A CHECK ▶";
   $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A restarts the app; saved files stay.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[setSel]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
@@ -5825,9 +5826,9 @@ function captureWithTimer(){if(cam.countTimer){camCancelCount();sysToast("TIMER 
 function camOptionsRender(){
  var labels=["EXPOSURE","CONTRAST","ZOOM","FILTER","SELF TIMER","DATE STAMP"];
  var vals=[(cam.bright>0?"+":"")+cam.bright,(cam.contrast>0?"+":"")+cam.contrast,String(cam.zoom)+"×",cam.filter==="auto"?"AUTO":cam.filter.toUpperCase(),cam.timerSecs?cam.timerSecs+" SEC":"OFF",cam.stamp?"ON":"OFF"];
- var ul=$("cam-opt-list");ul.replaceChildren();labels.forEach((t,i)=>{var li=document.createElement("li"),l=document.createElement("span"),v=document.createElement("b");li.classList.toggle("sel",i===cam.optSel);l.textContent=t;v.textContent="◀ "+vals[i]+" ▶";li.append(l,v);ul.append(li)});$("cam-opt-pos").textContent=(cam.optSel+1)+"/"+labels.length;
+ var ul=$("cam-opt-list"),i=cam.optSel,li=document.createElement("li"),l=document.createElement("span"),v=document.createElement("b");li.className="sel";l.textContent=labels[i];v.textContent="◀ "+vals[i]+" ▶";li.append(l,v);ul.replaceChildren(li);$("cam-opt-pos").textContent=(i+1)+"/"+labels.length;
 }
-function camOpenOptions(){camCancelCount();cam.optOpen=true;cam.optSel=0;$("cam-opts").hidden=false;syncPickerLabels();camOptionsRender();sfx("open");$("hint-camera").textContent="CAMERA OPTIONS · B DONE"}
+function camOpenOptions(){camCancelCount();cam.optOpen=true;cam.optSel=0;$("cam-opts").hidden=false;syncPickerLabels();camOptionsRender();sfx("open");$("hint-camera").textContent="▲▼ PICK · ◀▶ CHANGE · B DONE"}
 function camCloseOptions(){cam.optOpen=false;$("cam-opts").hidden=true;cam.adjust="zoom";syncPickerLabels();drawCamBright();$("hint-camera").textContent=camHintText();sfx("back")}
 function camOptionsPress(btn){
  if(btn==="b"||btn==="a"||btn==="select"){camCloseOptions();return}
@@ -12941,7 +12942,7 @@ function pressTapInner(btn){
       else if(btn==="a"&&st==="storage")showStorageInfo();
       else if(st==="capacity"){quotaStep(btn==="left"?-1:1);drawSettings();}
       else if(st==="labels")toggleAppLabels();
-      else if(btn==="a"&&st==="report")exportReport();else if(btn==="a"&&st==="restart")restartPocket();else if(btn==="a"&&st==="reset")resetOpen();else if(btn==="a"&&st==="software"){if(window.pocketCheckSoftware)window.pocketCheckSoftware();else sysToast("GREY.POCKET v2.2 · OFFLINE APK")}
+      else if(btn==="a"&&st==="report")exportReport();else if(btn==="a"&&st==="restart")restartPocket();else if(btn==="a"&&st==="reset")resetOpen();else if(btn==="a"&&st==="software"){if(window.pocketCheckSoftware)window.pocketCheckSoftware();else sysToast("GREY.POCKET v2.3 · OFFLINE APK")}
       else sfx("move");
     }
     else if(btn==="start")sfx("start");
@@ -13438,7 +13439,7 @@ document.addEventListener("visibilitychange",function(){
 var STORAGE_LIMITS=[0,256,512,1024,2048,4096,8192,16384],quotaReserved=0,quotaBrowser=0;
 var quotaMB=Number(store.get("app.storage.limitMB",0));if(!STORAGE_LIMITS.includes(quotaMB))quotaMB=0;
 function quotaLabel(){return !quotaMB?"AUTO":quotaMB>=1024?(quotaMB/1024)+" GB":quotaMB+" MB"}
-function quotaStep(d){var i=STORAGE_LIMITS.indexOf(quotaMB);quotaMB=STORAGE_LIMITS[(i+d+STORAGE_LIMITS.length)%STORAGE_LIMITS.length];store.set("app.storage.limitMB",quotaMB);sfx("confirm");sysToast("APP LIMIT "+quotaLabel()+" · EXISTING FILES SAFE")}
+function quotaStep(d){var i=STORAGE_LIMITS.indexOf(quotaMB);quotaMB=STORAGE_LIMITS[(i+d+STORAGE_LIMITS.length)%STORAGE_LIMITS.length];store.set("app.storage.limitMB",quotaMB);sfx("confirm")}
 function quotaUse(){var local=lsUsage().total,photos=0,videos=0,mus=0,pdf=0;galleryItems.forEach(x=>{var n=x.blob?x.blob.size:x.size||0;if(x.kind==="video")videos+=n;else photos+=n});music.tracks.forEach(x=>mus+=x.blob?x.blob.size:x.size||0);userBooks.forEach(x=>{if(x.pdf)pdf+=Number(x.pdfSize)||0});if(!galLoaded){var cached=store.get("gallery.counts",{});photos=Number(cached.photoBytes)||0;videos=Number(cached.videoBytes)||0}if(!music.loaded){var m=store.get("music.counts",{});mus=Number(m.bytes)||0}return{local,photos,videos,mus,pdf,total:local+photos+videos+mus+pdf}}
 function quotaWarn(){sysToast("STORAGE LIMIT REACHED · CHANGE LIMIT OR FREE SPACE",5000);sfx("error")}
 function reserveStorage(bytes){return new Promise(resolve=>loadGallery(()=>loadMusic(()=>{var n=Math.max(0,Number(bytes)||0);if(quotaMB&&quotaUse().total+quotaReserved+n>quotaMB*1048576){quotaWarn();resolve(null);return}quotaReserved+=n;var done=false;resolve(()=>{if(!done){done=true;quotaReserved=Math.max(0,quotaReserved-n)}})})))}
@@ -14147,8 +14148,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v78-beep-default"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v78_beep__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v79-camera-control"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v79__",ROOT).href;
 var updateBusy=false;window.pocketUpdateReady=false;
 window.pocketHomeUpdate=function(available){
  ["standby-update-badge","apps-update-badge"].forEach(function(id){var n=$(id);if(n)n.hidden=!available;});
@@ -14172,7 +14173,7 @@ async function detectUpgrade(){
    if(!navigator.serviceWorker.controller)return false;
    var keys=await caches.keys();
    var next=keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE);
-   for(var k of next){var c=await caches.open(k),v=await c.match(ROOT);if(v){var h=await v.text();if(h.includes("pocket-shell-version")&&Number((h.match(/name="pocket-shell-version" content="v(\d+)/)||[])[1])>=78&&!h.includes('content="'+VERSION+'"')){window.pocketUpdateReady=true;window.pocketHomeUpdate(true);if(typeof current!=="undefined"&&current==="settings")drawSettings();return true;}}}
+   for(var k of next){var c=await caches.open(k),v=await c.match(ROOT);if(v){var h=await v.text();if(h.includes("pocket-shell-version")&&Number((h.match(/name="pocket-shell-version" content="v(\d+)/)||[])[1])>=79&&!h.includes('content="'+VERSION+'"')){window.pocketUpdateReady=true;window.pocketHomeUpdate(true);if(typeof current!=="undefined"&&current==="settings")drawSettings();return true;}}}
  }catch(e){}
  return false;
 }
@@ -14180,7 +14181,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("contro
  await check();if(await detectUpgrade()&&typeof sysToast==="function"&&(current==="home"||current==="standby"||current==="settings"))updateToast("UPDATE READY · ABOUT",1500);
 });
 window.pocketCheckSoftware=async function(){
- if(window.PocketAndroid){sysToast("GREY.POCKET v2.2 · OFFLINE APK");return}
+ if(window.PocketAndroid){sysToast("GREY.POCKET v2.3 · OFFLINE APK");return}
  if(window.pocketUpdateReady){if(typeof flushNoteSave==="function")flushNoteSave();if(typeof musicSaveResume==="function")musicSaveResume();location.reload();return}
  if(updateBusy)return;
  if(!navigator.onLine){updateToast("OFFLINE · TRY AGAIN",1200);return}

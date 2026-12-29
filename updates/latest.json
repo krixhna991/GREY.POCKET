@@ -1,13 +1,13 @@
 {
-  "versionCode": 78,
-  "versionName": "2.2",
-  "file": "GREY_POCKET_v78.apk",
+  "versionCode": 79,
+  "versionName": "2.3",
+  "file": "GREY_POCKET_v79.apk",
   "size": 1143581,
-  "sha256": "617f7613ea329f3983501efc5004aa5393db0549d840d59d0dc0ca743891fbc3",
+  "sha256": "a88d3cbf0e8773ed132670cae80ca7067bb67ff699f21f41ad121699bdb9b327",
   "notes": [
-    "Gallery editor: free crop and fixed aspect ratios",
-    "Retro, E-Ink and Color filters; save edits as a copy",
-    "Reduced UI rendering load and improved button response",
-    "Camera first-frame capture fix and offline app QA"
+    "Beep is the default; existing sound choices are retained",
+    "Removed the storage-limit confirmation popup",
+    "Balanced update-check animation reaches both ends",
+    "Compact camera options keep live preview visible"
   ]
 }
