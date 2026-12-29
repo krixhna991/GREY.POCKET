@@ -1,11 +1,13 @@
 {
-  "versionCode": 74,
-  "versionName": "1.74",
-  "file": "GREY_POCKET_v74.apk",
-  "size": 1135389,
-  "sha256": "4e63e7a1e44e34d786ce0dfeb2dd7cf4822f5634d4a9c0c62ffb53877327dc97",
+  "versionCode": 75,
+  "versionName": "1.75",
+  "file": "GREY_POCKET_v75.apk",
+  "size": 1139485,
+  "sha256": "21a9e48a4d6b3cf8b34daee7922a84aa80efe77f199c21fc0b205a6fcd358f9b",
   "notes": [
-    "System Version opens installed What's New",
-    "Offline release notes and previous version history"
+    "Home screen shows a compact update badge when a new version is available.",
+    "Silent automatic update checks; offline use stays uninterrupted.",
+    "About developer credits are display-only.",
+    "System Version opens offline What's New and previous release history."
   ]
 }
