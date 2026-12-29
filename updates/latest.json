@@ -1,12 +1,13 @@
 {
-  "versionCode": 77,
-  "versionName": "2.1",
-  "file": "GREY_POCKET_v77.apk",
+  "versionCode": 78,
+  "versionName": "2.2",
+  "file": "GREY_POCKET_v78.apk",
   "size": 1143581,
-  "sha256": "f05801588c3d3e5eda7ccb2630a6af695f6b95a4965621f8d946b35bccc65a3b",
+  "sha256": "617f7613ea329f3983501efc5004aa5393db0549d840d59d0dc0ca743891fbc3",
   "notes": [
-    "Refined update badge: pixel arrow, bold text and theme-matched colors.",
-    "Apps status bar: centered update indicator and battery on the right.",
-    "Includes v2.0 startup, E-Ink, restart and music improvements."
+    "Gallery editor: free crop and fixed aspect ratios",
+    "Retro, E-Ink and Color filters; save edits as a copy",
+    "Reduced UI rendering load and improved button response",
+    "Camera first-frame capture fix and offline app QA"
   ]
 }
