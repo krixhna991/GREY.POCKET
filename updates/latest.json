@@ -1,13 +1,13 @@
 {
-  "versionCode": 70,
-  "versionName": "1.70",
-  "file": "GREY_POCKET_v70.apk",
-  "size": 1127197,
-  "sha256": "d73d4839cb8b91b3384421e3cf26698469a1eb5a527ccb57b00f82ea11909097",
+  "versionCode": 73,
+  "versionName": "1.73",
+  "file": "GREY_POCKET_v73.apk",
+  "size": 1135389,
+  "sha256": "8c9acf4d736e2f4d5a223ebec89a6ec7c445020d99bd1d6f61e2c08b88713928",
   "notes": [
-    "Retro in-screen updater and restart",
-    "What's New and download progress",
-    "File Manager icon grid and storage bar",
-    "Lower handset for comfortable reach"
+    "New Settings groups, About & storage meter",
+    "Notes letter selection, select all & smart titles",
+    "Minimal Home, app labels, aligned icons",
+    "Music polish & richer internal Color themes"
   ]
 }
