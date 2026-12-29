@@ -1,13 +1,13 @@
 {
-  "versionCode": 79,
-  "versionName": "2.3",
-  "file": "GREY_POCKET_v79.apk",
-  "size": 1143581,
-  "sha256": "a88d3cbf0e8773ed132670cae80ca7067bb67ff699f21f41ad121699bdb9b327",
+  "versionCode": 87,
+  "versionName": "2.5.3",
+  "file": "GREY_POCKET_v87.apk",
+  "size": 1176349,
+  "sha256": "029cd12758ea58cda60089f8c399542d054e01030a7306570cb838ed82efb03f",
   "notes": [
-    "Beep is the default; existing sound choices are retained",
-    "Removed the storage-limit confirmation popup",
-    "Balanced update-check animation reaches both ends",
-    "Compact camera options keep live preview visible"
+    "Classic theme, Midnight skin, cleaner icons, menus and camera.",
+    "Live battery and phone media volume; hardware keys only.",
+    "Calendar, Gallery editor, File search and Quick Notes.",
+    "Camera date stamps, optimisations and offline reliability."
   ]
 }
