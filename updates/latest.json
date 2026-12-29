@@ -1,13 +1,11 @@
 {
-  "versionCode": 73,
-  "versionName": "1.73",
-  "file": "GREY_POCKET_v73.apk",
+  "versionCode": 74,
+  "versionName": "1.74",
+  "file": "GREY_POCKET_v74.apk",
   "size": 1135389,
-  "sha256": "8c9acf4d736e2f4d5a223ebec89a6ec7c445020d99bd1d6f61e2c08b88713928",
+  "sha256": "4e63e7a1e44e34d786ce0dfeb2dd7cf4822f5634d4a9c0c62ffb53877327dc97",
   "notes": [
-    "New Settings groups, About & storage meter",
-    "Notes letter selection, select all & smart titles",
-    "Minimal Home, app labels, aligned icons",
-    "Music polish & richer internal Color themes"
+    "System Version opens installed What's New",
+    "Offline release notes and previous version history"
   ]
 }
