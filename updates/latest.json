@@ -1,13 +1,13 @@
 {
-  "versionCode": 88,
-  "versionName": "2.5.4",
-  "file": "GREY_POCKET_v88.apk",
-  "size": 1180445,
-  "sha256": "6f54fbe8f6aab92e96cf59a7f57121fc4a14db803b0dbae2f735ecbf64f4021a",
+  "versionCode": 89,
+  "versionName": "2.5.5",
+  "file": "GREY_POCKET_v89.apk",
+  "size": 1184541,
+  "sha256": "6d4558a3582e068c20dc4d9403d14efc4ed8100c709e799cea584d80a60a71cd",
   "notes": [
-    "Theme-matched update dialogs and smooth progress animations.",
-    "Distinct Dino and Snake icons; all four games refined.",
-    "Refined Files, filenames, icons, sorting and search.",
-    "Original retro emoji font restored in Notes; data retained."
+    "Safer imports, data validation, backup and restore recovery.",
+    "Camera preview accuracy, music and background resource cleanup.",
+    "Clearer Retro LCD; navigation holds and update recovery fixed.",
+    "Offline upgrade and existing files checked across four themes."
   ]
 }

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v88-pocket-stability-web">
+<meta name="pocket-shell-version" content="v89-pocket-final-stability-web">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -91,7 +91,7 @@ try{var initialTheme=JSON.parse(localStorage.getItem("greyreader.theme")||'"colo
   .power{position:absolute;top:6px;left:14px;font-family:"Pocket Emoji","Press Start 2P",monospace;font-size:6px;letter-spacing:.14em;color:#9d9296;display:flex;align-items:center;gap:5px;opacity:.85;text-shadow:0 1px 0 rgba(0,0,0,.35)}
   .power i{width:7px;height:7px;border-radius:50%;background:#8e1f30;box-shadow:0 0 0 2px rgba(40,40,34,.34);display:inline-block}
   .lcd{
-    --l0:#66691a;--l1:#565a16;--l2:#3d5210;--l3:#1e3007;
+    --l0:#9fa54f;--l1:#788736;--l2:#465b20;--l3:#172707;
     position:relative;border-radius:8px;overflow:hidden; /* LCD bhi chaaro taraf same curve */width:100%;aspect-ratio:320/240;flex:0 0 auto;margin:0 auto;
     background-color:var(--l0);
     background-image:
@@ -1647,7 +1647,7 @@ html.color #view-calendar .cal-day.has-event,html.color #view-calendar .cal-day.
 html.color #view-standby .standby-day.has-events{border-color:#b77a38}
 html.color #view-camera #cam-rec{color:#a62b41}
 html.color #view-gallery .gal-item.sel{outline-color:var(--l3)}
-</style><style id="v88-pocket-stability-web">
+</style><style id="v89-pocket-final-stability-web">
 #view-settings #set-categories{flex:1;min-height:0;display:flex;flex-direction:column;margin:3px 0 2px;gap:1px;overflow:hidden}
 #view-settings #set-categories[hidden],#view-settings #set-list[hidden]{display:none!important}
 #view-settings #set-categories .set-category{display:flex;align-items:center;flex:1 1 0;min-height:0;min-width:0;gap:6px;padding:2px 4px;border-bottom:1px solid var(--l2);color:var(--l3);box-sizing:border-box;overflow:hidden}
@@ -1665,7 +1665,7 @@ html.color #set-categories .set-category:not(.sel):nth-child(1) .set-cat-icon{co
 #view-settings #set-list .set-row.sel{border-color:var(--l3)}
 #view-settings #set-list .set-row[data-readonly="true"]>span{opacity:.9}
 #view-settings #hint-settings{font-size:clamp(8px,3cqw,12px);padding:3px 0 0;line-height:1.15}
-</style><style id="v88-pocket-stability-web">
+</style><style id="v89-pocket-final-stability-web">
 #set-capacity-summary{flex:0 0 auto;padding:5px 0 4px;margin:2px 0 1px;border-top:1px solid var(--l2);display:flex;flex-direction:column;gap:3px;font-family:"VT323",monospace;color:var(--l3);min-width:0}
 #set-capacity-summary[hidden]{display:none!important}
 #set-capacity-summary .set-cap-label{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:clamp(10px,3.55cqw,14px);line-height:1;white-space:nowrap}
@@ -1680,7 +1680,7 @@ html.color #set-capacity-summary[data-level="high"] #set-capacity-fill{backgroun
 html.color #set-capacity-summary[data-level="mid"] #set-capacity-detail{color:#865015}
 html.color #set-capacity-summary[data-level="high"] #set-capacity-detail{color:#992831}
 #sys-toast.update-toast{top:clamp(23px,9cqw,34px);width:auto;max-width:88%;min-width:0;border-width:1px;box-shadow:2px 2px 0 var(--l2);padding:4px 7px;font:clamp(10px,3.7cqw,14px)/1.15 "VT323",monospace;white-space:normal}
-</style><style id="v88-pocket-stability-web">
+</style><style id="v89-pocket-final-stability-web">
 #release-notes-overlay{position:absolute;inset:0;z-index:28;background:var(--l0);color:var(--l3);display:flex;flex-direction:column;padding:8px 10px;gap:5px;box-sizing:border-box;font-family:"VT323",monospace;min-height:0}
 #release-notes-overlay[hidden]{display:none!important}
 #release-notes-overlay header{display:flex;justify-content:space-between;gap:4px;background:var(--l3);color:var(--l0);padding:4px;font:clamp(7px,2.9cqw,10px)/1.15 "Pocket Emoji","Press Start 2P",monospace;white-space:nowrap}
@@ -1695,7 +1695,7 @@ html.color #set-capacity-summary[data-level="high"] #set-capacity-detail{color:#
 html.color .home-update-badge{color:#24497b;background:#dbeaf4;border-color:#5282b1}
 #view-standby .standby-status,#view-home .statusbar{gap:3px}
 #about-credit[hidden]{display:none!important}#about-credit{flex:0 0 auto;text-align:center;font:clamp(9px,3.5cqw,12px)/1.2 "VT323",monospace;color:var(--l3);border-top:1px solid var(--l2);padding:4px 0;user-select:none;pointer-events:none;opacity:.85}
-</style><style id="v88-pocket-stability-web">
+</style><style id="v89-pocket-final-stability-web">
 /* Four neutral ink levels shared by UI, icons and game canvases. Paper grain is
    subtle and monochrome; do not let LCD scanlines or colored accents leak in. */
 html.eink body .lcd{
@@ -1770,7 +1770,7 @@ html.eink #view-home #menu li.sel::before,html:not(.eink):not(.color) #view-home
 #view-music #music-home-fav{font-family:"Pocket Emoji","VT323",monospace;font-size:clamp(12px,4.4cqw,16px);font-weight:bold;line-height:1;padding:2px 5px;min-width:clamp(27px,11cqw,40px);border:1px solid var(--l3);box-sizing:border-box;text-align:center;flex:0 0 auto}
 #music-np-wrap #np-meta{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #music-np-wrap #music-canvas{image-rendering:pixelated;border-color:var(--l3)}
-</style><style id="v88-pocket-stability-web">
+</style><style id="v89-pocket-final-stability-web">
 html body .lcd .home-update-badge{display:inline-flex;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;overflow:hidden;max-width:33%;white-space:nowrap;font-family:"VT323",monospace;font-size:clamp(8px,3cqw,11px);font-weight:bold;line-height:1;letter-spacing:.015em;padding:1px 3px;color:var(--l0);background:var(--l3);border:1px solid var(--l3);text-shadow:none}
 html body .lcd .home-update-badge[hidden]{display:none!important}
 html body .lcd .home-update-badge .update-pixel-arrow{display:block;width:clamp(7px,2.8cqw,9px);height:clamp(7px,2.8cqw,9px);flex:0 0 auto;overflow:hidden}
@@ -2500,6 +2500,20 @@ html:not(.nokia-display) .lcd :is(#note-paper,#note-paper *,#note-headline-value
 html:not(.nokia-display) .lcd :is(.note-name,.music-name,.book-name,#book-title,#np-title){
  font-variant-emoji:text;
 }
+</style><style id="retro-lcd-readability-255">
+/* A reflective olive-green LCD: the palette matches its canvas games and
+   image filters, while a gentler grid preserves pixel texture and legibility. */
+html:not(.eink):not(.color):not(.nokia-display) body .lcd{
+ background-image:radial-gradient(ellipse 72% 55% at 32% 25%,rgba(222,229,126,.15),transparent 75%),radial-gradient(ellipse 60% 58% at 82% 88%,rgba(74,88,26,.13),transparent 75%);
+ box-shadow:inset 0 0 0 1px #22300b,inset 0 0 16px #26370938;
+}
+html:not(.eink):not(.color):not(.nokia-display) body .lcd::after{
+ background:repeating-linear-gradient(0deg,rgba(30,48,7,.08) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(30,48,7,.06) 0 1px,transparent 1px 3px),radial-gradient(ellipse 105% 100% at 50% 46%,transparent 62%,rgba(30,48,7,.16) 100%);
+ opacity:1;
+}
+html:not(.eink):not(.color):not(.nokia-display) body .lcd .view{text-shadow:none}
+html:not(.eink):not(.color):not(.nokia-display) body .lcd #view-music .music-tabs button:not(.sel){opacity:.82}
+html:not(.eink):not(.color):not(.nokia-display) body .lcd #music-np-wrap :is(.np-art,.np-record){border-color:var(--l0);background-color:var(--l0)}
 </style></head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -2641,15 +2655,15 @@ html:not(.nokia-display) .lcd :is(.note-name,.music-name,.book-name,#book-title,
           <div class="cam-bright" id="cam-bright" aria-hidden="true">☀ 0</div>
           <div class="cam-modebar" id="cam-modebar" aria-hidden="true"><span id="cam-tab-photo" class="on">PHOTO</span><span id="cam-tab-video">VIDEO</span></div>
           <div class="cam-msg" id="cam-msg">
-            <span id="cam-msg-text">Camera khul raha hai…<br>permission maange toh Allow kar dena.</span>
-            <span class="cam-upload-label" id="cam-upload-btn">A · PHOTO UPLOAD KARO</span>
+            <span id="cam-msg-text">Opening camera…<br>Allow camera access.</span>
+            <span class="cam-upload-label" id="cam-upload-btn">A · IMPORT PHOTO</span>
           </div>
         </div>
         <div class="cam-actions" id="cam-actions" hidden>
           <span id="cam-download">A · SAVE PHOTO</span>
-          <span id="cam-retake">B · PHIR SE</span>
+          <span id="cam-retake">B · RETAKE</span>
         </div>
-        <div class="hint" id="hint-camera">▲▼ BRIGHT · ◀▶ MODE · A KHEECHO · B HOME</div>
+        <div class="hint" id="hint-camera">A PHOTO · ▲▼ ZOOM · B HOME</div>
       </div>
 
       <!-- FILES: local originals, no network access -->
@@ -2840,11 +2854,11 @@ html:not(.nokia-display) .lcd :is(.note-name,.music-name,.book-name,#book-title,
           <div class="set-row" id="set-row-restore"><b>RESTORE</b><span id="set-restore-val">A = FILE CHUNO ▶</span></div>
           <div class="set-row" id="set-row-storage"><b>STORAGE</b><span id="set-storage-val">A = DEKHO ▶</span></div><div class="set-row" id="set-row-capacity"><b>STORAGE LIMIT</b><span id="set-capacity-val">◀ AUTO ▶</span></div>
           <div class="set-row" id="set-row-report"><b>REPORT</b><span id="set-report-val">A = BHEJO ▶</span></div>
-          <div class="set-row" id="set-row-restart"><b>RESTART</b><span>A RESTART ▶</span></div><div class="set-row" id="set-row-reset"><b>RESET</b><span id="set-reset-val">A OPEN ▶</span></div><div class="set-row" id="set-row-labels"><b>APP LABELS</b><span id="set-labels-val">◀ ON ▶</span></div><div class="set-row" id="set-row-version"><b>SYSTEM VERSION</b><span id="set-version-val">v2.5.4</span></div><div class="set-row" id="set-row-software"><b>SOFTWARE UPDATE</b><span id="set-software-val">A CHECK</span></div><div class="set-row" id="set-row-screen" data-readonly="true"><b>SCREEN</b><span>320×240</span></div>
+          <div class="set-row" id="set-row-restart"><b>RESTART</b><span>A RESTART ▶</span></div><div class="set-row" id="set-row-reset"><b>RESET</b><span id="set-reset-val">A OPEN ▶</span></div><div class="set-row" id="set-row-labels"><b>APP LABELS</b><span id="set-labels-val">◀ ON ▶</span></div><div class="set-row" id="set-row-version"><b>SYSTEM VERSION</b><span id="set-version-val">v2.5.5</span></div><div class="set-row" id="set-row-software"><b>SOFTWARE UPDATE</b><span id="set-software-val">A CHECK</span></div><div class="set-row" id="set-row-screen" data-readonly="true"><b>SCREEN</b><span>320×240</span></div>
         </div>
         <div class="list-scroll" id="set-scroll" hidden><i></i></div><div id="set-capacity-summary" hidden><div class="set-cap-label"><b id="set-capacity-used">USED —</b><span id="set-capacity-limit">AUTO</span></div><div class="set-cap-track" role="meter" aria-label="App storage usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="set-capacity-fill"></div></div><span id="set-capacity-detail">CALCULATING…</span></div><div id="about-credit" hidden>POWERED BY <b>prince_ntx</b></div><div class="set-note" id="set-note">Language badalte hi poori machine usi bhasha mein baat karegi.</div>
         <div class="batt-note" id="batt-note"></div><div class="reset-overlay" id="reset-overlay" hidden><div class="reset-box"><b id="reset-title">RESET</b><div id="reset-options"><div id="reset-pref" class="reset-option">RESET SETTINGS</div><div id="reset-factory" class="reset-option">ERASE ALL DATA</div></div><div id="reset-detail"></div><div id="reset-progress" hidden><div id="reset-progress-track" role="progressbar" aria-label="Reset progress" aria-valuemin="0" aria-valuemax="100"><i id="reset-progress-fill"></i></div><div class="reset-progress-label"><span id="reset-progress-bytes">0 B</span><b id="reset-progress-pct">0%</b></div></div><div id="reset-hint"></div></div></div>
-        <div id="release-notes-overlay" hidden role="dialog" aria-label="Installed release notes"><header><span>WHAT'S NEW</span><span id="release-notes-version">V2.5.4 WEB</span></header><div id="release-notes-label"><span id="release-notes-current">INSTALLED VERSION</span><span id="release-notes-page">1/2</span></div><ul id="release-notes-items"></ul><footer>‹ › VERSION · ▴ ▾ SCROLL · B BACK</footer></div><div id="storage-overlay" class="reset-overlay" hidden><div class="reset-box"><b id="storage-title">STORAGE</b><div id="storage-details"></div><div id="storage-quota"></div><div id="storage-hint">B BACK</div></div></div><div class="hint" id="hint-settings">▲▼ CHUNO · ◀▶ BADLO · SELECT = HOME</div>
+        <div id="release-notes-overlay" hidden role="dialog" aria-label="Installed release notes"><header><span>WHAT'S NEW</span><span id="release-notes-version">V2.5.5 WEB</span></header><div id="release-notes-label"><span id="release-notes-current">INSTALLED VERSION</span><span id="release-notes-page">1/2</span></div><ul id="release-notes-items"></ul><footer>‹ › VERSION · ▴ ▾ SCROLL · B BACK</footer></div><div id="storage-overlay" class="reset-overlay" hidden><div class="reset-box"><b id="storage-title">STORAGE</b><div id="storage-details"></div><div id="storage-quota"></div><div id="storage-hint">B BACK</div></div></div><div class="hint" id="hint-settings">▲▼ CHUNO · ◀▶ BADLO · SELECT = HOME</div>
       </div>
 
       <div class="eink-flash" id="eink-flash" aria-hidden="true"></div>
@@ -2966,7 +2980,7 @@ var store=(function(){
 })();
 /* THEME: RETRO = hari LCD, E-INK = sirf LCD ke andar kagaz jaisa kaala-safed.
    Body/skin dono mein waisi hi rehti hai. SHADES canvas ke 4 rang hain. */
-var THEMES={retro:["#66691a","#565a16","#3d5210","#1e3007"],
+var THEMES={retro:["#9fa54f","#788736","#465b20","#172707"],
             eink:["#f2f2ef","#cdcdca","#626262","#151515"],color:["#efe9d4","#aec5d6","#446f99","#253047"],nokia:["#e9f3fc","#b9d2e8","#5489b6","#1f3b55"]}; /* kagaz-safed se gehra kaala, 4 grey shade */
 var theme=store.get("theme","color");var pocketSkin=store.get("skin","graphite");if(!["graphite","classic","midnight"].includes(pocketSkin))pocketSkin="graphite";document.documentElement.classList.toggle("classic-skin",pocketSkin==="classic");document.documentElement.classList.toggle("midnight-skin",pocketSkin==="midnight");
 if(!THEMES[theme])theme="color";
@@ -3056,6 +3070,7 @@ function rememberInterruptedTrack(){
  try{if(typeof music!=="undefined"&&music.playing&&music.curId)audioResumeTrack={id:music.curId,at:musicElapsed()}}catch(e){}
 }
 function resetClosedAudio(){
+ if(typeof musicPlayGeneration!=="undefined")musicPlayGeneration++;
  rememberInterruptedTrack();
  try{if(typeof stopAmbient==="function")stopAmbient()}catch(e){}
  if(typeof music!=="undefined"){
@@ -3077,7 +3092,7 @@ function resetClosedAudio(){
  audioCtx=null;audioMixGain=null;masterGain=null;noiseBuf=null;audioUnlocked=false;audioNeedsPulse=true;
 }
 function recoverInterruptedMusic(){
- if(!audioResumeTrack||typeof music==="undefined"||document.hidden||!soundOn||current==="camera"||sysMenu.open)return;
+ if(!audioResumeTrack||typeof music==="undefined"||document.hidden||!soundOn||pocketMicOwner||current==="camera"||sysMenu.open)return;
  if(music.curId!==audioResumeTrack.id){audioResumeTrack=null;return}
  var t=musicCurTrack(),a=$("music-audio");
  if(music.playing&&(t&&t.demo||a&&!a.paused)){audioResumeTrack=null;return}
@@ -3088,6 +3103,7 @@ function recoverInterruptedMusic(){
 function audioReady(ctx){
  if(ctx!==audioCtx||ctx.state!=="running"||document.hidden)return;
  audioUnlocked=true;audioNeedsPulse=false;audioFlushPending(ctx);
+ if(audioResumeTrack&&!audioRecoveringMusic&&!pocketMicOwner&&current!=="camera"&&!sysMenu.open)setTimeout(function(){if(ctx===audioCtx&&ctx.state==="running")recoverInterruptedMusic()},0);
  try{if(current==="village"&&!sysMenu.open&&soundOn&&!music.playing&&!ambient.track)startAmbient()}catch(e){}
 }
 function ensureAudio(){
@@ -3125,7 +3141,7 @@ function recoverAudioForeground(gesture){
  if(document.hidden||!userPressed)return;
  if(!gesture&&Date.now()-audioRecoverAt<150)return;
  audioRecoverAt=Date.now();
- if(soundOn||typeof music!=="undefined"&&music.playing){
+ if(!pocketMicOwner&&(soundOn||typeof music!=="undefined"&&music.playing||audioResumeTrack)){
   unlockAudio();if(audioCtx&&audioCtx.state==="running")recoverInterruptedMusic();
  }
 }
@@ -3990,33 +4006,35 @@ function openApp(id){
 }
 /* WAKE LOCK: book padhte / gaana bajte screen soye nahi.
    Jahan API nahi (iPhone Safari) wahan chup-chaap kuch nahi hota. */
-var wakeLockObj=null;
+var wakeLockObj=null,wakeLockPending=false;
 function wakeLockWant(){
-  return current==="reader"&&readerMode==="reading"
-      ||(typeof music!=="undefined"&&music.playing);
+  return !document.hidden&&(current==="reader"&&readerMode==="reading"
+      ||(typeof music!=="undefined"&&music.playing));
 }
 function syncWakeLock(){
   try{
-    if(wakeLockWant()&&!wakeLockObj&&navigator.wakeLock){
+    if(wakeLockWant()&&!wakeLockObj&&!wakeLockPending&&navigator.wakeLock){
+      wakeLockPending=true;
       navigator.wakeLock.request("screen").then(function(w){
+        wakeLockPending=false;
         wakeLockObj=w;
         w.addEventListener("release",function(){if(wakeLockObj===w)wakeLockObj=null});
         if(!wakeLockWant()){w.release();wakeLockObj=null}
-      }).catch(function(){});
+      }).catch(function(){wakeLockPending=false});
     }else if(!wakeLockWant()&&wakeLockObj){
       wakeLockObj.release();wakeLockObj=null;
     }
-  }catch(e){}
+  }catch(e){wakeLockPending=false}
 }
 document.addEventListener("visibilitychange",function(){
-  if(!document.hidden)syncWakeLock(); /* background se wapas = lock phir maango */
+  syncWakeLock(); /* hidden: release; visible: request once */
 });
 function goHome(quiet,destination){
   if(typeof pdfSession!=="undefined"&&pdfSession)pdfClose();
   if(typeof pendingRestore!=="undefined")pendingRestore=null;
   if(typeof dictOpen!=="undefined"&&dictOpen&&typeof closeDictionary==="function")closeDictionary();
   if(sysMenu.open){sysMenu.open=false;$("sysmenu").hidden=true}
-  if(typeof stopRepeat==="function")stopRepeat();
+  if(typeof pocketCancelKeyboardHold==="function")pocketCancelKeyboardHold();else if(typeof stopRepeat==="function")stopRepeat();
   guideStopAuto();closeHlList();
   if(dino.running)stopDino();if(snake.running)stopSnake();if(current==="camera"||cam.stream||cam.recorder)stopCamera();if(current==="gallery"||gal.fullUrl||galEdit)stopGallery();if(current==="village"||village.timer)stopVillage();if(current==="pet"||pet.timer)stopPet();if(cricket.running)stopCricket();if(tetris.running)stopTetris();
   if(current==="music"&&typeof stopMusicView==="function")stopMusicView(); /* sirf screen band, gaana peeche bajta rahe */
@@ -4073,6 +4091,7 @@ function openSysMenu(){
   ensureLangApplied();
   if(typeof stopRepeat==="function")stopRepeat();
   if(typeof photoOverlayOpen==="function"&&photoOverlayOpen())hidePhotoOverlay();
+  if(current==="camera"&&typeof pocketCancelCameraMic==="function"){pocketCancelCameraMic();camCancelCount();}
   sysMenu.open=true;sysMenu.sel=0;sysMenu.from=current;
   sysMenu.openedAt=performance.now();
   var p=sysMenu.prev={};
@@ -4091,7 +4110,7 @@ function openSysMenu(){
   if(pv&&!pv.paused){p.camPrev=true;pv.pause()}
   if(typeof cam!=="undefined"&&cam.mode==="recording"&&cam.recorder&&
      cam.recorder.state==="recording"){
-    try{cam.recorder.pause();p.recPaused=true}catch(e){}
+    try{cam.recorder.pause();p.recPaused=true;if(cam.recordSession)cam.recordSession.pausedAt=Date.now()}catch(e){}
   }
   if(GAME_APPS[current]) /* pet ko khabar: game beech mein pause kiya tha */
     store.set("pet.lastPause",{app:current,at:Date.now(),seen:false});
@@ -4104,11 +4123,13 @@ function closeSysMenu(leave){ /* leave=true: HOME/SETTINGS ja rahe hain, resume 
   sysMenu.open=false;
   $("sysmenu").hidden=true;
   var p=sysMenu.prev||{},dur=performance.now()-sysMenu.openedAt;
-  if(p.recPaused&&typeof cam!=="undefined"){
-    cam.recStart+=dur; /* menu wala waqt recording ki lambai mein nahi ginega */
-    if(!leave&&cam.recorder&&cam.recorder.state==="paused"){
-      try{cam.recorder.resume()}catch(e){}
-    }
+  if(p.recPaused&&typeof cam!=="undefined"&&!leave&&cam.recorder&&cam.recorder.state==="paused"){
+    try{
+      cam.recorder.resume();
+      var rec=cam.recordSession,gap=rec&&rec.pausedAt?Math.max(0,Date.now()-rec.pausedAt):dur;
+      cam.recStart+=gap;
+      if(rec){rec.start+=gap;rec.pausedAt=0;}
+    }catch(e){}
   }
   if(p.musicWasPlaying&&soundOn&&typeof musicResume==="function")
     musicResume(); /* HOME/SETTINGS par bhi gaana peeche phir chalu */
@@ -4125,7 +4146,8 @@ function closeSysMenu(leave){ /* leave=true: HOME/SETTINGS ja rahe hain, resume 
   var gv=$("gal-full-video");
   if(p.galVid&&gv){var pr=gv.play();if(pr&&pr.catch)pr.catch(function(){})}
   var pv=$("cam-preview");
-  if(p.camPrev&&pv){var pr2=pv.play();if(pr2&&pr2.catch)pr2.catch(function(){})}
+  if(p.camPrev&&pv&&!document.hidden){var pr2=pv.play();if(pr2&&pr2.catch)pr2.catch(function(){})}
+  if(current==="camera"&&typeof pocketResumeCamera==="function")pocketResumeCamera();
   sfx("pause");
 }
 function sysMenuAction(dir){
@@ -4181,6 +4203,7 @@ var SET_CATEGORIES=[
 ];
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
+ {version:89,items:["Retro readability and stronger theme consistency.","Camera, audio and background lifecycle fixes.","Safer imports, backup/restore and update recovery.","Offline upgrade and existing data preservation checked."]},
  {version:88,items:["Theme-aware update checks and download dialogs.","Distinct Dino and Snake icons; polished game palettes.","Refined Files and original retro emoji rendering.","Stability and visual consistency improvements."]},
  {version:87,items:["Rounded selector; refreshed update badge.","Centered music icon; compact camera UI.","Theme-aware photo/video date stamp.","Cleaner Gallery, Settings, Files, Pet and badges.","Web only; Android unchanged."]},
  {version:86,items:["Phone hardware controls volume. Removed all independent music/settings volume sliders.","Menu shows phone volume source (native percentage only when device supplies it).","Refined Classic navy contrast and minimal instruction footers across apps.","Kept all previous optimisations, media recovery and saved data.","Web-only release; Android APK pending approval."]},
@@ -4199,7 +4222,7 @@ var POCKET_RELEASE_NOTES=[
  {version:73,items:["Categorized Settings, About and live storage meter.","Notes cursor, letter selection, Select All and smarter headlines.","Minimal Home, optional labels and aligned icons.","Improved music player and richer internal Color themes.","Color theme defaults on new installs.","Shorter update check notifications."]}
 ];
 var releaseNotesOpen=false,releaseNotesIndex=0;
-function renderReleaseNotes(){var entry=POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===88?"V2.5.4 WEB":entry.version===87?"V2.5.3 WEB":entry.version===86?"V2.5.2 WEB":entry.version===85?"V2.5.1 WEB":entry.version===84?"V2.5 WEB":entry.version===83?"V2.4.3 WEB":entry.version===82?"V2.4.2 WEB":entry.version===81?"V2.4.1 WEB":entry.version===80?"V2.4 WEB":entry.version===79?"V2.3":entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
+function renderReleaseNotes(){var entry=POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===89?"V2.5.5 WEB":entry.version===88?"V2.5.4 WEB":entry.version===87?"V2.5.3 WEB":entry.version===86?"V2.5.2 WEB":entry.version===85?"V2.5.1 WEB":entry.version===84?"V2.5 WEB":entry.version===83?"V2.4.3 WEB":entry.version===82?"V2.4.2 WEB":entry.version===81?"V2.4.1 WEB":entry.version===80?"V2.4 WEB":entry.version===79?"V2.3":entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
 function openReleaseNotes(){releaseNotesOpen=true;releaseNotesIndex=0;$("release-notes-overlay").hidden=false;renderReleaseNotes();sfx("open");}
 function closeReleaseNotes(){releaseNotesOpen=false;$("release-notes-overlay").hidden=true;sfx("back");}
 function releaseNotesPress(btn){if(btn==="b"||btn==="menu"||btn==="select"){closeReleaseNotes();return;}if(btn==="left"||btn==="right"){releaseNotesIndex=(releaseNotesIndex+(btn==="right"?1:-1)+POCKET_RELEASE_NOTES.length)%POCKET_RELEASE_NOTES.length;renderReleaseNotes();sfx("move");}else if(btn==="up"||btn==="down"){$("release-notes-items").scrollTop+=(btn==="down"?1:-1)*24;sfx("move");}}
@@ -4240,7 +4263,7 @@ function drawSettings(){
     hi?"Storage aur file size dekho.":"View storage and file sizes.",
     hi?"Error report export karo; personal data nahi.":"Export an error report without personal data."];
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
-  $("set-version-val").textContent=theme==="nokia"?"v2.5.4 ›":"v2.5.4 ▶";
+  $("set-version-val").textContent=theme==="nokia"?"v2.5.5 ›":"v2.5.5 ▶";
   $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A RESTART ▶":"A CHECK ▶";
   $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A restarts the app; saved files stay.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[setSel]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
@@ -5107,10 +5130,10 @@ async function pdfAddOriginal(file,id){
  var head=await readAs(file.slice(0,1024),"text");
  if(head.indexOf("%PDF-")<0){var err=Error("bad PDF");err.code="corrupt";throw err}
  var nb={id:id,title:(file.name.replace(/\.[^.]+$/,"")||"PDF").toUpperCase().slice(0,40),author:tr("yourBook"),text:"",format:"PDF",pdf:true,pdfSize:file.size};
- var same=userBooks.filter(function(b){return b.pdf&&b.title===nb.title&&b.pdfSize===file.size});
+ var same=userBooks.filter(function(b){return b.pdf&&b.pdfSize===file.size});
  for(var i=0;i<same.length;i++){var old=await pdfGet(same[i].id);if(old&&old.blob&&await sameMediaBytes(old.blob,file))return null}
  var release=await reserveStorage(file.size+1024);if(!release){var qe=Error("app quota");qe.code="quota";throw qe}
- try{await pdfPut(id,file);
+ try{await pdfPut(id,file.slice(0,file.size,"application/pdf"));
  userBooks.push(nb);
  if(!store.set("books.user",userBooks)){userBooks.pop();await pdfRemove(id).catch(function(){});var e=Error("quota");e.code="quota";throw e}
  return nb;
@@ -5621,6 +5644,7 @@ function cancelDelete(){
   if(pdfDeleteBusy)return;deleteTarget=null;$("del-overlay").hidden=true;sfx("back");renderLibrary();
 }
 function confirmDelete(){
+  if(backupBusy||restoreBusy||resetBusy){sysToast("PLEASE WAIT · STORAGE BUSY");return}
   if(!deleteTarget||pdfDeleteBusy)return;
   if(deleteTarget.pdf){var d=deleteTarget;pdfDeleteBusy=true;pdfRemove(d.id).then(function(){pdfDeleteBusy=false;deleteTarget=d;confirmDeleteCommitted();}).catch(function(){pdfDeleteBusy=false;libMsg("PDF DELETE FAILED",5000);});return}
   confirmDeleteCommitted();
@@ -6648,9 +6672,11 @@ var BAYER8=[
  [12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
  [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],
  [15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+function cameraPaintKey(){return [camFilterTheme(),cam.bright,cam.contrast,cam.zoom].join("|")}
 function processFrame(src,sw,sh){
   var filterTheme=camFilterTheme();processFrameTo(src,sw,sh,$("cam-canvas"),
     cam.mode==="live"||cam.mode==="recording",cam.bright,cam.contrast,cam.zoom,filterTheme);
+  cam.framePaintKey=cameraPaintKey();
   if(cam.mode==="recording"&&cam.recCanvas){ /* record wala bada canvas bhi taaza */
     var rx=cam.recCanvas.getContext("2d");
     rx.imageSmoothingEnabled=false;
@@ -6786,6 +6812,7 @@ function decodeImageFast(file,ok,err){
 function camLoop(){
   if(current!=="camera"||(cam.mode!=="live"&&cam.mode!=="recording"))return;
   cam.raf=requestAnimationFrame(camLoop);
+  if(document.hidden||sysMenu.open)return;
   var v=$("cam-video");
   if(v.readyState>=2&&v.videoWidth>0&&(performance.now()-(cam.lastFrameAt||0)>45)){cam.lastFrameAt=performance.now();processFrame(v,v.videoWidth,v.videoHeight);cam.frameReady=true;
     if(cam.pendingShot&&cam.pendingShot.token===cam.openToken&&cam.mode==="live"){var q=cam.pendingShot;cam.pendingShot=null;clearTimeout(q.timer);capturePhoto();}
@@ -6813,6 +6840,7 @@ function camVideoSupported(){
     !!HTMLCanvasElement.prototype.captureStream;
 }
 function toggleCamKind(){
+  pocketCancelCameraMic();
   if(cam.mode==="recording"){sfx("move");return}
   var next=cam.kind==="photo"?"video":"photo";
   if(next==="video"&&!camVideoSupported()){
@@ -6827,10 +6855,20 @@ function toggleCamKind(){
 }
 function hideCamPreview(){
   var pv=$("cam-preview");
-  pv.pause();pv.removeAttribute("src");pv.hidden=true;
+  pv.pause();if(pv.hasAttribute("src")){pv.removeAttribute("src");try{pv.load()}catch(e){}}pv.hidden=true;
   if(cam.videoUrl){URL.revokeObjectURL(cam.videoUrl);cam.videoUrl=null}
 }
+var pocketLifecycleRevision=89,pocketCamResume=false,pocketCamPreviewResume=false;
+function pocketCancelCameraMic(){
+ if(cam.micRequest){var req=cam.micRequest;cam.micRequest=null;pocketMicEnd(req.route);}
+}
+function pocketReleaseCameraVideo(){
+ if(cam.stream){try{cam.stream.getTracks().forEach(t=>t.stop())}catch(e){}cam.stream=null}
+ var v=$("cam-video");if(v){try{v.pause();v.srcObject=null}catch(e){}}
+ cancelAnimationFrame(cam.raf);cam.raf=0;
+}
 function startCamera(){
+  pocketCamResume=false;pocketCamPreviewResume=false;pocketCancelCameraMic();
   camCancelCount();camCancelReview();clearTimeout(cam.savedChipT);$("cam-saved-chip").hidden=true;cam.optOpen=false;$("cam-opts").hidden=true;cam.adjust="zoom";loadGallery(()=>{if(current==="camera")camLastUpdate()});var camToken=++cam.openToken;cam.frameReady=false;cam.lastFrameAt=0;if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;cam.micRequest=null;cancelAnimationFrame(cam.raf);
   if(cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}
   $("cam-video").srcObject=null;
@@ -6851,34 +6889,36 @@ function startCamera(){
     camMessage(tr("camNoCam"),true);
     return;
   }
-  camMessage(tr("camOpening"),true);
+  camMessage(tr("camOpening"),true);cam.videoRequestToken=camToken;
   requestAnimationFrame(function(){setTimeout(function(){
-  if(current!=="camera"||camToken!==cam.openToken)return;
+  if(current!=="camera"||camToken!==cam.openToken||document.hidden){if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;return;}
   navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cam.facing}},audio:false})
   .then(function(stream){
-    if(current!=="camera"||camToken!==cam.openToken){stream.getTracks().forEach(function(t){t.stop()});return}
+    if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;
+    if(current!=="camera"||camToken!==cam.openToken||document.hidden){stream.getTracks().forEach(function(t){t.stop()});return}
     if(cam.stream)cam.stream.getTracks().forEach(function(t){t.stop()});
     cam.stream=stream;cam.mode="live";cam.source="live";updateCamModeUI();
     var v=$("cam-video");v.srcObject=stream;
     var playback=v.play();if(playback&&playback.catch)playback.catch(function(){});$("cam-msg").style.display="none";camLoop();syncPickerLabels();
     $("hint-camera").textContent=camHintText();
   })
-  .catch(function(){
-    if(current!=="camera"||camToken!==cam.openToken)return;
+   .catch(function(){
+    if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;
+    if(current!=="camera"||camToken!==cam.openToken||document.hidden)return;
     cam.mode="idle";
     camMessage(tr("camDenied"),true);syncPickerLabels();
   });
   },0)});
 }
 function stopCamera(){
-  if(cam.micRequest)pocketMicEnd(cam.micRequest.route);
+  pocketCamResume=false;pocketCamPreviewResume=false;cam.videoRequestToken=null;pocketCancelCameraMic();
   camCancelCount();camCancelReview();clearTimeout(cam.savedChipT);$("cam-saved-chip").hidden=true;cam.optOpen=false;$("cam-opts").hidden=true;cam.openToken++;cam.frameReady=false;if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;cam.micRequest=null;
   hidePhotoOverlay();
   cancelAnimationFrame(cam.raf);
   if(cam.mode==="recording"&&cam.recorder)stopRecording(true);
   if(cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}
   $("cam-video").srcObject=null;
-  cam.img=null;
+  cam.img=null;cam.shot=null;cam.shotUrl=null;cam.shotBlob=null;cam.videoBlob=null;
   hideCamPreview();
   $("cam-rec").hidden=true;
   cam.mode="idle";
@@ -6898,6 +6938,11 @@ function capturePhoto(){
  if(cam.mode==="live"&&(!$("cam-video").videoWidth||$("cam-video").readyState<2||!cam.frameReady)){
   if(!cam.pendingShot){var q={token:cam.openToken,timer:0};cam.pendingShot=q;q.timer=setTimeout(function(){if(cam.pendingShot===q){cam.pendingShot=null;if(current==="camera")sysToast("CAMERA NOT READY · RETRY",1100)}},2500);sysToast("CAMERA WARMING UP",850)}
   return;
+ }
+ // A rapid setting change followed by shutter must not save a stale differently filtered preview.
+ if(cam.framePaintKey!==cameraPaintKey()){
+   var src=cam.mode==="live"?$("cam-video"):cam.img;
+   if(src){var sw=src.videoWidth||src.naturalWidth||src.width,sh=src.videoHeight||src.naturalHeight||src.height;if(!sw||!sh){sysToast("CAMERA NOT READY · RETRY",1100);return;}try{processFrame(src,sw,sh)}catch(e){sysToast("CAMERA NOT READY · RETRY",1100);return;}}
  }
  cam.captureBusy=true;var token=cam.openToken,c=$("cam-canvas"),saved=document.createElement("canvas");saved.width=c.width;saved.height=c.height;
  var sc=saved.getContext("2d");sc.drawImage(c,0,0);
@@ -6976,6 +7021,7 @@ function beginRecording(mic,route){
   $("hint-camera").textContent=tr("camHintRec");
   clearInterval(cam.recTimer);
   cam.recTimer=setInterval(function(){
+    if(cam.recorder&&cam.recorder.state==="paused")return;
     var ms=Date.now()-cam.recStart;
     $("cam-rec-time").textContent="REC "+fmtDur(ms/1000)+(mic.getAudioTracks().some(t=>t.readyState==="live"&&!t.muted)?" · MIC":" · MIC MUTED");
     if(ms>=CAM_MAX_REC_MS)stopRecording();
@@ -6986,7 +7032,7 @@ function stopRecording(leaving){
   var rec=cam.recordSession;
   if(cam.mode!=="recording"||!rec)return;
   clearInterval(cam.recTimer);
-  rec.duration=(Date.now()-rec.start)/1000;rec.thumb=camThumb();
+  rec.duration=Math.max(0,((rec.pausedAt||Date.now())-rec.start)/1000);rec.thumb=camThumb();
   cam.videoDur=rec.duration;
   cam.mode=leaving?"idle":"stopping";
   $("cam-rec").hidden=true;
@@ -7002,7 +7048,7 @@ function finishRecording(rec){
     clearInterval(cam.recTimer);cam.chunks=[];cam.recorder=null;cam.recordSession=null;
   }
   var blob=new Blob(rec.chunks,{type:rec.mime||"video/webm"});
-  var dur=rec.duration||((Date.now()-rec.start)/1000);
+  var dur=rec.duration||Math.max(0,((rec.pausedAt||Date.now())-rec.start)/1000);
   if(blob.size)saveToGallery("video",blob,rec.thumb||camThumb(),dur,blob.type);
   if(!active)return;
   $("cam-rec").hidden=true;
@@ -7011,13 +7057,30 @@ function finishRecording(rec){
   hideCamPreview();
   cam.videoUrl=URL.createObjectURL(blob);
   var pv=$("cam-preview");applyVideoSystemVolume(pv,true);pv.src=cam.videoUrl;pv.hidden=false;
-  var pr=pv.play();if(pr&&pr.catch)pr.catch(function(){});
+  if(document.hidden||sysMenu.open)pocketCamPreviewResume=true;else{var pr=pv.play();if(pr&&pr.catch)pr.catch(function(){})}
   $("cam-actions").hidden=false;
   $("hint-camera").textContent=tr("camHintVShot");syncPickerLabels();
 }
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&cam.mode==="recording")stopRecording();
-});
+function pocketSuspendCamera(){
+  if(current!=="camera")return;
+  pocketCancelCameraMic();camCancelCount();
+  if(cam.mode==="recording")stopRecording();
+  // Review/shot/recording completion stays intact; only an active preview is reopened.
+  if(cam.mode==="live"||cam.mode==="idle"&&cam.videoRequestToken!=null){
+    pocketCamResume=true;cam.openToken++;cam.videoRequestToken=null;cam.mode="idle";cam.frameReady=false;
+    if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;
+  }
+  pocketReleaseCameraVideo();
+  var pv=$("cam-preview");if(pv&&!pv.paused){pocketCamPreviewResume=true;pv.pause()}
+}
+function pocketResumeCamera(){
+ if(document.hidden||current!=="camera"||sysMenu.open)return;
+ if(pocketCamResume||cam.mode==="live"&&!cam.stream){startCamera();return}
+ if(pocketCamPreviewResume&&cam.mode==="vshot"){pocketCamPreviewResume=false;var pv=$("cam-preview");if(pv&&!pv.hidden&&pv.hasAttribute("src")){var pr=pv.play();if(pr&&pr.catch)pr.catch(function(){})}}
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)pocketSuspendCamera();else pocketResumeCamera()});
+window.addEventListener("pagehide",pocketSuspendCamera);
+window.addEventListener("pageshow",pocketResumeCamera);
 /* iOS par download attribute gallery mein save nahi karta, isliye:
    1) Web Share (files) mile toh share sheet — wahan 'Save' se phone gallery.
    2) Na mile aur iPhone/iPad ho toh bada overlay — dabaye rakho, Save.
@@ -7128,7 +7191,7 @@ $("gal-file").addEventListener("change",function(e){
    IndexedDB na mile toh localStorage mein data-URL (photo chalegi,
    badi video jagah khatam kar sakti hai — tab screen par bata deta hai).
    Sab kuch isi device par, kahin upload nahi hota. */
-var galleryItems=[],galLoaded=false,galLoading=false,galUseIDB=null,galImportBusy=false;
+/* POCKET_DATA_AUDIT_89 */ var galleryItems=[],galLoaded=false,galLoading=false,galUseIDB=null,galImportBusy=false,galReadOK=null,galSavePending=0,galImportCancel=false,galImportDuplicates=0;
 var galVideoMeta=store.get("gallery.videoMeta",{});if(!galVideoMeta||typeof galVideoMeta!=="object")galVideoMeta={};
 var galThumbCache=new Map();
 function galleryDisplayThumb(img,it){
@@ -7238,12 +7301,13 @@ function loadGallery(cb){
   galDB(function(db){
     if(!db){ /* localStorage fallback */
       var arr=store.get("gallery.items",[]);
+      galReadOK=!window.indexedDB&&Array.isArray(arr);
       galleryItems=(Array.isArray(arr)?arr:[]).map(function(it){
         it.blob=it.dataUrl?dataURLtoBlob(it.dataUrl):null;
         return it;
       }).filter(function(it){return it.blob});
       galleryItems.sort(function(a,b){return b.ts-a.ts});
-      galLoaded=true;galLoading=false;galSig="";galCountsSave();
+      if(galleryItems.length!==(Array.isArray(arr)?arr.length:0))galReadOK=false;galLoaded=true;galLoading=false;galSig="";if(galReadOK)galCountsSave();
       done();return;
     }
     try{
@@ -7251,13 +7315,13 @@ function loadGallery(cb){
       var req=tx.objectStore("media").getAll();
       req.onsuccess=function(){
         galleryItems=(req.result||[]).sort(function(a,b){return b.ts-a.ts});galleryItems.forEach(function(it){var m=galVideoMeta[it.id];if(m){it.duration=m.duration||it.duration;it.thumb=m.thumb||it.thumb}});
-        galLoaded=true;galLoading=false;galSig="";galCountsSave();
+        galReadOK=galleryItems.every(it=>it&&it.blob&&it.blob.size>0);galLoaded=true;galLoading=false;galSig="";if(galReadOK)galCountsSave();
         done();
       };
       req.onerror=function(){
-        galLoaded=true;galLoading=false;done();
+        galReadOK=false;galLoaded=true;galLoading=false;done();
       };
-    }catch(e){galLoaded=true;galLoading=false;done()}
+    }catch(e){galReadOK=false;galLoaded=true;galLoading=false;done()}
   });
 }
 var galLastSaveIssue="";
@@ -7318,30 +7382,38 @@ function galPersistDelete(item,cb){
 }
 /* CAMERA yahan save karta hai: photo bhi, video bhi, upload wali bhi */
 function saveToGallery(kind,blob,thumb,duration,mime,imported,cb,sourceName){
+  galSavePending++;var finished=false;
+  function finish(ok){if(finished)return;finished=true;galSavePending=Math.max(0,galSavePending-1);if(cb)cb(ok)}
+  if(!blob||!blob.size){galLastSaveIssue="EMPTY FILE";finish(false);return}
   loadGallery(function(){
-    var item={id:"m"+Date.now()+"_"+Math.floor(Math.random()*1e6),
-      kind:kind,ts:Date.now(),name:String(sourceName||"").slice(0,200),blob:blob,thumb:thumb||"",size:blob.size||0,
-      imported:!!imported,
-      duration:duration||0,mime:mime||blob.type||""};
-    reserveStorage(blob.size+(thumb||"").length*2).then(function(release){
-    if(!release){galLastSaveIssue="APP STORAGE LIMIT";if(cb)cb(false);return}
-    galPersistPut(item,function(ok){
-    if(!ok){release();if(cb)cb(false);return;}
-    /* full view mein naya item judne se selection usi photo/video par rahe */
-    if(current==="gallery"&&gal.mode==="full"&&
-       (gal.tab==="video")===(kind==="video"))gal.sel++;
-    galleryItems.unshift(item);release();galSig="";
-    var counts=galCountsSave();
-    store.set("pet.mediaNews",{type:kind,photos:counts.photos,
-      videos:counts.videos,imported:!!imported,
-      duration:Math.round(duration||0)});
-    gainPetXP(kind==="video"?4:2,true);
-    if(current==="gallery"&&gal.mode==="grid"){
-      gal.tab=kind==="video"?"video":"photo";gal.sel=0;renderGallery();
-    }
-    if(cb)cb(true);
-    });
-    });
+    var name=String(sourceName||"").slice(0,200);
+    (async function(){
+      // Never silently duplicate the same imported saved bytes and filename.
+      if(imported&&name){
+        var same=galleryItems.filter(t=>t.kind===kind&&t.imported&&t.name===name&&t.blob&&t.blob.size===blob.size);
+        for(var old of same){if(await sameMediaBytes(blob,old.blob)){if(galImportBusy)galImportDuplicates++;finish(false);return}}
+      }
+      var item={id:"m"+Date.now()+"_"+Math.floor(Math.random()*1e6),
+        kind:kind,ts:Date.now(),name:name,blob:blob,thumb:thumb||"",size:blob.size||0,
+        imported:!!imported,duration:duration||0,mime:mime||blob.type||""};
+      var release=await reserveStorage(blob.size+(thumb||"").length*2);
+      if(!release){galLastSaveIssue="APP STORAGE LIMIT";finish(false);return}
+      try{
+        var ok=await new Promise(resolve=>galPersistPut(item,resolve));
+        if(!ok){finish(false);return}
+        var durable=galUseIDB===false&&item.dataUrl?dataURLtoBlob(item.dataUrl):await committedMediaBlob(galDB,"media",item.id);if(durable)item.blob=durable;else galReadOK=false;
+        if(current==="gallery"&&gal.mode==="full"&&(gal.tab==="video")===(kind==="video"))gal.sel++;
+        galleryItems.unshift(item);galSig="";
+        // Durable write succeeded. UI or optional Pet-stat failure must not leave batch stuck.
+        try{
+          var counts=galCountsSave();
+          store.set("pet.mediaNews",{type:kind,photos:counts.photos,videos:counts.videos,imported:!!imported,duration:Math.round(duration||0)});
+          gainPetXP(kind==="video"?4:2,true);
+          if(current==="gallery"&&gal.mode==="grid"){gal.tab=kind==="video"?"video":"photo";gal.sel=0;renderGallery()}
+        }catch(e){logError("gallery-after-save",e)}
+        finish(true);
+      }finally{release()}
+    })().catch(function(e){galLastSaveIssue="WRITE FAILED";logError("gallery-save",e);finish(false)});
   });
 }
 function galMsg(text){
@@ -7697,8 +7769,12 @@ $("gal-full-video").addEventListener("loadeddata",function(){
 $("gal-full-video").addEventListener("seeked",function(){
   updateGalProg();galFilterSync()});
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden&&typeof galExport!=="undefined"&&galExport)
-    cancelGalExport(); /* background mein export atka na rahe */
+  if(document.hidden){
+    if(typeof galExport!=="undefined"&&galExport)cancelGalExport(); /* stop heavy export */
+    var gv=$("gal-full-video");if(gv&&!gv.paused)gv.pause();
+    var pv=$("photo-full-video");if(pv&&!pv.paused)pv.pause();
+    if(typeof galFilterRaf!=="undefined"&&galFilterRaf){cancelAnimationFrame(galFilterRaf);galFilterRaf=0;}
+  }
 });
 function toggleGalVideo(){
   var vid=$("gal-full-video");
@@ -7748,13 +7824,13 @@ function galImportProgress(pct){ /* atka na lage: bar + % dikhao */
   bar.hidden=false;
   var n=Math.max(0,Math.min(100,Math.round(pct*100)));
   $("gal-import-fill").style.width=n+"%";
-  $("gal-import-label").textContent=tr("galImporting")+" "+n+"%";
+  $("gal-import-label").textContent=galImportCancel?"FINISHING CURRENT FILE…":tr("galImporting")+" "+n+"% · B CANCEL";
 }
 function galImportFiles(files){
   var list=Array.prototype.slice.call(files||[]),requested=list.length;
   if(!list.length)return;
   if(backupBusy||restoreBusy||resetBusy){galMsg("PLEASE WAIT · STORAGE BUSY");return}
-  if(galImportBusy){galMsg("IMPORT IN PROGRESS");return;}galImportBusy=true;galLastSaveIssue="";
+  if(galImportBusy){galMsg("IMPORT IN PROGRESS");return;}galImportBusy=true;galImportCancel=false;galImportDuplicates=0;galLastSaveIssue="";
   if(list.length>30){list=list.slice(0,30);
     galMsg(lang==="hi"?"EK BAAR MEIN 30 HI — PEHLE 30 LE LIYE":"30 AT A TIME — TOOK THE FIRST 30")}
   galMsg(tr("galImporting"));sfx("confirm");
@@ -7762,10 +7838,10 @@ function galImportFiles(files){
   loadGallery(function(){ /* save turant ho, load ka wait na lage */
     var done=0,okCount=0,overLimit=0;
     (function next(){
-      if(done>=list.length){
-        galImportBusy=false;galImportProgress(null);galSig="";
-        var failed=done-okCount,skipped=requested-done;
-        galMsg((lang==="hi"?"IMPORT ":"IMPORTED ")+okCount+"/"+requested+(failed?(galLastSaveIssue?" · "+galLastSaveIssue:" · "+failed+(lang==="hi"?" FAIL":" FAILED")):"")+(skipped?" · "+skipped+" SKIP":""));
+      if(done>=list.length||galImportCancel){
+        var cancelled=galImportCancel;galImportBusy=false;galImportCancel=false;galImportProgress(null);galSig="";
+        var failed=done-okCount-galImportDuplicates,skipped=requested-done;list.length=0;
+        galMsg((cancelled?"CANCELLED · ":lang==="hi"?"IMPORT ":"IMPORTED ")+okCount+"/"+requested+(galImportDuplicates?" · "+galImportDuplicates+" DUP":"")+(failed?(galLastSaveIssue?" · "+galLastSaveIssue:" · "+failed+(lang==="hi"?" FAIL":" FAILED")):"")+(skipped?" · "+skipped+" SKIP":""));
         if(overLimit)sysToast(overLimit+" FILE"+(overLimit===1?"":"S")+" TOO LARGE · VIDEO 500 MB / PHOTO 150 MB",5500);
         if(okCount)sfx("save");else sfx("error");
         if(current==="gallery")renderGallery();
@@ -7778,6 +7854,7 @@ function galImportFiles(files){
       yieldUI(function(){ /* bar paint ho, phir kaam */
         var imageFile=/^image\//.test(f.type)||!f.type&&/\.(png|jpe?g|gif|webp|bmp|avif|heic|heif)$/i.test(f.name);
         var limit=imageFile?GAL_PHOTO_MAX:GAL_IMPORT_MAX;
+        if(!f.size){galMsg("EMPTY FILE · SKIPPED");next();return}
         if(f.size>limit){overLimit++;galMsg("FILE TOO LARGE · MAX "+Math.round(limit/1048576)+" MB");next();return}
         if(f.size>40*1024*1024)galMsg(lang==="hi"?"BADI FILE HAI, FILTER MEIN TIME LAGEGA…":"BIG FILE, FILTERING WILL TAKE A MOMENT…");
         if(/^image\//.test(f.type)||!f.type&&/\.(png|jpe?g|gif|webp|bmp|avif|heic|heif)$/i.test(f.name))galImportPhoto(f,stage,function(ok){
@@ -7790,10 +7867,11 @@ function galImportFiles(files){
   });
 }
 function galImportPhoto(file,stage,cb){
+  var decoded=false,decodeTimeout=setTimeout(function(){if(!decoded){decoded=true;galMsg("PHOTO DECODE TIMED OUT");cb(false)}},20000);
   /* 1) chhota decode (768px) 2) filter sirf 320px par, photo ke apne
      aspect mein 3) chhota thumb + 640px filtered PNG save */
   decodeImageFast(file,function(src,w,h,cleanup){
-    stage(0.45);
+    if(decoded){cleanup();return}decoded=true;clearTimeout(decodeTimeout);stage(0.45);
     yieldUI(function(){
       try{
         var dims=fitDims(w,h,320);
@@ -7814,14 +7892,14 @@ function galImportPhoto(file,stage,cb){
         else got(dataURLtoBlob(out.toDataURL("image/png")));
       }catch(e){cleanup();galMsg(tr("galImportFail"));cb(false)}
     });
-  },function(){galMsg(tr("galImportFail"));cb(false)});
+  },function(){if(decoded)return;decoded=true;clearTimeout(decodeTimeout);galMsg(tr("galImportFail"));cb(false)});
 }
 function galImportVideo(file,stage,cb){
   var mime=file.type||(/\.webm$/i.test(file.name)?"video/webm":"video/mp4");
   // Large clips go straight to IndexedDB. Decoding a full-resolution first
   // frame while writing a large file can exhaust memory on low-RAM phones.
   if(file.size>=30*1024*1024){
-    stage(.65);galMsg("SAVING ORIGINAL VIDEO");yieldUI(function(){saveToGallery("video",file,galleryVideoPlaceholder(),0,mime,true,cb,file.name)});return;
+    stage(.65);galMsg("SAVING ORIGINAL VIDEO");yieldUI(function(){saveToGallery("video",file.slice(0,file.size,mime),galleryVideoPlaceholder(),0,mime,true,cb,file.name)});return;
   }
   var vid=document.createElement("video");vid.playsInline=true;vid.muted=true;vid.preload="metadata";
   var url=URL.createObjectURL(file),settled=false,timeout=0,seekTimeout=0,dur=0;
@@ -7829,7 +7907,7 @@ function galImportVideo(file,stage,cb){
     if(settled)return;settled=true;clearTimeout(timeout);clearTimeout(seekTimeout);
     vid.onloadedmetadata=vid.onloadeddata=vid.onseeked=vid.onerror=null;
     try{vid.pause();vid.removeAttribute("src");vid.load()}catch(e){}URL.revokeObjectURL(url);
-    stage(.95);yieldUI(function(){saveToGallery("video",file,thumb||galleryVideoPlaceholder(),dur,mime,true,cb,file.name)})
+    stage(.95);yieldUI(function(){saveToGallery("video",file.slice(0,file.size,mime),thumb||galleryVideoPlaceholder(),dur,mime,true,cb,file.name)})
   }
   function grab(){
     if(settled||vid.readyState<2||!vid.videoWidth)return;
@@ -8024,6 +8102,7 @@ function cancelGalDelete(){
   gal.delTarget=null;$("gal-del-overlay").hidden=true;sfx("back");
 }
 function confirmGalDelete(){
+  if(backupBusy||restoreBusy||resetBusy){sysToast("PLEASE WAIT · STORAGE BUSY");return}
   if(!gal.delTarget||gal.deleteBusy)return;
   var it=gal.delTarget;gal.delTarget=null;gal.deleteBusy=true;
   $("gal-del-overlay").hidden=true;
@@ -8061,7 +8140,7 @@ var music={sel:0,offset:0,mode:"list",delTarget:null,delOpenedAt:0,msg:"",msgT:0
 music.volume=1;
 if(["off","shuffle","repeatAll","repeatOne"].indexOf(music.playMode)<0)music.playMode="off";
 var musicSig="";
-var musicResumeRestored=false,musicPendingOffset=null;
+var musicResumeRestored=false,musicPendingOffset=null,musicPlayGeneration=0;
 function musicSaveResume(){
   if(typeof resetBusy!=="undefined"&&resetBusy||typeof restoreBusy!=="undefined"&&restoreBusy)return;
   var t=musicCurTrack();if(!t)return;
@@ -8413,25 +8492,41 @@ function musicDB(cb){
     req.onerror=function(){music.useIDB=false;done(null)};
   }catch(e){music.useIDB=false;done(null)}
 }
-var pocketMusicWait=[];
+var pocketMusicWait=[],musicReadOK=null;
 function loadMusic(cb){
   var done=()=>{var q=pocketMusicWait.splice(0);q.forEach(fn=>{try{fn()}catch(e){if(typeof logError==="function")logError("load-music",e)}})};
   if(music.loaded){if(cb)cb();return}
   if(cb)pocketMusicWait.push(cb);if(music.loading)return;
   music.loading=true;
   musicDB(function(db){
-    if(!db){music.loaded=true;music.loading=false;musicCountsSave();done();return}
+    if(!db){musicReadOK=!window.indexedDB;music.loaded=true;music.loading=false;if(musicReadOK)musicCountsSave();done();return}
     try{
       var req=db.transaction("tracks","readonly").objectStore("tracks").getAll();
       req.onsuccess=function(){
         music.tracks=(req.result||[]).filter(function(t){return t&&t.blob})
           .sort(function(a,b){return (a.ts||0)-(b.ts||0)});
-        music.loaded=true;music.loading=false;musicSig="";musicCountsSave();
+        musicReadOK=(req.result||[]).every(t=>t&&t.blob&&t.blob.size>0);music.loaded=true;music.loading=false;musicSig="";if(musicReadOK)musicCountsSave();
         done();
       };
-      req.onerror=function(){music.loaded=true;music.loading=false;done()};
-    }catch(e){music.loaded=true;music.loading=false;done()}
+      req.onerror=function(){musicReadOK=false;music.loaded=true;music.loading=false;done()};
+    }catch(e){musicReadOK=false;music.loaded=true;music.loading=false;done()}
   });
+}
+function committedMediaBlob(dbFn,storeName,id){
+ return new Promise(resolve=>dbFn(db=>{if(!db){resolve(null);return}
+  try{var tx=db.transaction(storeName,"readonly"),req=tx.objectStore(storeName).get(id),blob=null;
+   req.onsuccess=()=>{blob=req.result&&req.result.blob};tx.oncomplete=()=>resolve(blob||null);tx.onabort=tx.onerror=()=>resolve(null);
+  }catch(e){resolve(null)}
+ }))
+}
+function snapshotReadable(items){return (async()=>{for(var t of items){if(!t||!t.blob||!t.blob.size)throw Error("missing media bytes");var blob=t.blob;await blob.slice(0,1).arrayBuffer();if(blob.size>1)await blob.slice(blob.size-1).arrayBuffer()}return items})()}
+function durableMediaSnapshot(dbFn,storeName,fallback){
+ return new Promise((resolve,reject)=>dbFn(db=>{
+  if(!db){if(!window.indexedDB&&fallback){resolve(fallback.slice());return}reject(Error("storage unavailable"));return}
+  try{var tx=db.transaction(storeName,"readonly"),req=tx.objectStore(storeName).getAll(),items=[];
+   req.onsuccess=()=>{items=req.result||[]};tx.oncomplete=()=>snapshotReadable(items).then(resolve,reject);tx.onabort=tx.onerror=()=>reject(Error("storage read failed"));
+  }catch(e){reject(e)}
+ }))
 }
 function musicPersistPut(track,cb){
   musicDB(function(db){
@@ -8747,7 +8842,7 @@ function musicStopDemoEngine(){
     setTimeout(function(){try{g.disconnect()}catch(e){}},120);
   }
 }
-function musicPause(silent){audioResumeTrack=null;setTimeout(syncWakeLock,0);
+function musicPause(silent){musicPlayGeneration++;audioResumeTrack=null;setTimeout(syncWakeLock,0);
   if(musicCurTrack()&&musicCurTrack().demo&&music.playing)
     music.demoOffset=musicElapsed();
   musicStopDemoEngine();
@@ -8762,7 +8857,7 @@ function musicPause(silent){audioResumeTrack=null;setTimeout(syncWakeLock,0);
 }
 function musicPlayTrack(track,offset,countPlay){setTimeout(syncWakeLock,0);
   if(!track)return;
-  musicEnsureSound();
+  musicEnsureSound();var playGeneration=++musicPlayGeneration;
   musicStopDemoEngine();
   var a=$("music-audio");
   if(a&&!a.paused){music.suppressPauseEvt=true;a.pause();
@@ -8790,7 +8885,7 @@ function musicPlayTrack(track,offset,countPlay){setTimeout(syncWakeLock,0);
     music.playing=true;
     var pr=a.play();
     if(pr&&pr.catch)pr.catch(function(){
-      if(music.curId===track.id){music.playing=false;
+      if(playGeneration===musicPlayGeneration&&music.curId===track.id){music.playing=false;musicPendingOffset=offset||0;musicMediaSession();syncWakeLock();
         musicMsg(tr("musicPlayFail"));musicSig="";renderMusic();updateMusicNp()}
     });
   }
@@ -8803,7 +8898,7 @@ function musicResume(){
   var t=musicCurTrack();
   if(!t||music.playing)return;
   if(musicPendingOffset!==null){var resumeAt=musicPendingOffset;musicPlayTrack(t,resumeAt,false);return}
-  musicEnsureSound();
+  musicEnsureSound();var playGeneration=++musicPlayGeneration;
   if(t.demo){
     music.playing=true;
     music.playing=startDemoTrack(t,music.demoOffset||0);
@@ -8811,7 +8906,7 @@ function musicResume(){
     var a=$("music-audio");if(!applyMediaVolume(a)){music.playing=false;musicMsg("VOLUME CONTROL UNAVAILABLE · A RETRY",3000);renderMusic();updateMusicNp();return}
     music.playing=true;
     var pr=a.play();
-    if(pr&&pr.catch)pr.catch(function(){music.playing=false;renderMusic()});
+    if(pr&&pr.catch)pr.catch(function(){if(playGeneration===musicPlayGeneration&&music.curId===t.id){music.playing=false;musicMediaSession();syncWakeLock();renderMusic();}});
   }
   musicMediaSession();
   musicSig="";renderMusic();updateMusicNp();
@@ -9040,7 +9135,7 @@ function startMusic(){
   },240);
 }
 function stopMusicView(){
-  musicSeekDrag=null;musicSaveResume();clearInterval(music.npTimer);
+  musicSeekDrag=null;musicSaveResume();clearInterval(music.npTimer);music.npTimer=0;
   if(typeof vinyl!=="undefined"&&vinyl.raf){cancelAnimationFrame(vinyl.raf);vinyl.raf=0}
   music.mode="np";music.delTarget=null;musicLib.naming=null;musicLib.erase=null;
   $("music-del-overlay").hidden=true;
@@ -9311,7 +9406,7 @@ function addMusicFiles(files){
   if(!batch.length)return Promise.resolve();
   if((typeof backupBusy!=="undefined"&&backupBusy)||(typeof restoreBusy!=="undefined"&&restoreBusy)||(typeof resetBusy!=="undefined"&&resetBusy)){sysToast("PLEASE WAIT · STORAGE BUSY");return Promise.resolve()}
   musicImportPending++;
-  var job=musicImportQueue.catch(function(){}).then(function(){return addMusicFilesNow(batch)});
+  var job=musicImportQueue.catch(function(){}).then(function(){return new Promise(resolve=>loadMusic(resolve))}).then(function(){return addMusicFilesNow(batch)});
   musicImportQueue=job.catch(function(e){logError("music-import",e)}).finally(function(){musicImportPending=Math.max(0,musicImportPending-1)});
   return musicImportQueue;
 }
@@ -9327,7 +9422,7 @@ async function addMusicFilesNow(files){
       if(!detected&&!musicFileOk(file)){bad++;continue}
       var declared=/^audio\//i.test(file.type||"")?file.type:"",ext=(file.name||"").toLowerCase().split(".").pop();
       var mime=detected||declared||MUSIC_TYPES[ext]||"";
-      var audioBlob=file.type===mime?file:file.slice(0,file.size,mime);
+      var audioBlob=file.slice(0,file.size,mime);
       var duplicate=false;
       for(var k=0;k<music.tracks.length;k++)if(await sameMediaBytes(file,music.tracks[k].blob)){duplicate=true;break}
       if(duplicate){dup++;continue}
@@ -9343,7 +9438,7 @@ async function addMusicFilesNow(files){
       var release=await reserveStorage(track.blob.size+512);if(!release){saveWarn++;continue}
       try{var persisted=await new Promise(function(resolve){musicPersistPut(track,function(ok){resolve(ok)})});
       if(!persisted){saveWarn++;continue}
-      music.tracks.push(track);added.push(track);}finally{release()}
+      var durable=await committedMediaBlob(musicDB,"tracks",track.id);if(durable)track.blob=durable;else musicReadOK=false;music.tracks.push(track);added.push(track);}finally{release()}
     }catch(e){bad++}
   }
   musicCountsSave();
@@ -9357,7 +9452,7 @@ $("music-file").addEventListener("change",function(e){
   var files=Array.prototype.slice.call(e.target.files||[]);
   e.target.value="";
   if(!files.length)return;
-  loadMusic(function(){addMusicFiles(files)});
+  addMusicFiles(files);
 });
 /* ---------- hataana ---------- */
 var musicDeleteBusy=false;
@@ -9375,6 +9470,7 @@ function cancelMusicDelete(){
   music.delTarget=null;$("music-del-overlay").hidden=true;sfx("back");
 }
 function confirmMusicDelete(){
+  if(backupBusy||restoreBusy||resetBusy){sysToast("PLEASE WAIT · STORAGE BUSY");return}
   var t=music.delTarget;if(!t||musicDeleteBusy)return;
   musicDeleteBusy=true;$("music-del-q").textContent="DELETING…";
   musicPersistDelete(t,function(ok){
@@ -9419,7 +9515,7 @@ el.addEventListener("ended",function(){
   if(t&&!t.demo&&music.playing)musicEnded();
 });
 el.addEventListener("pause",function(){
-  if(el!==$("music-audio")||el.ended)return; /* khatam hona pause nahi, agla gaana chalega */
+  if(el!==$("music-audio")||el.ended||!el.paused)return; /* ignore stale pause events after a new play */
   var t=musicCurTrack();
   if(t&&!t.demo&&music.playing&&!music.suppressPauseEvt){
     if(document.hidden||audioNeedsPulse)rememberInterruptedTrack();music.playing=false;musicMediaSession();
@@ -13230,7 +13326,7 @@ function pickerAllowed(kind){
   if(!view||current!==view||sysMenu.open||recentOpen||document.hidden)return false;
   if(kind==="book")return readerMode==="library"&&!deleteTarget;
   if(kind==="photo")return cam.mode==="idle"&&!cam.captureBusy&&!cam.micRequest&&!cam.optOpen;
-  if(kind==="gal")return gal.mode==="grid"&&!gal.delTarget&&!galExport;
+  if(kind==="gal")return gal.mode==="grid"&&!gal.delTarget&&!galExport&&!galImportBusy;
   if(kind==="music")return music.mode==="list"&&musicLib.page==="menu"&&musicLib.sel===0&&!music.delTarget&&!musicLib.naming&&!musicLib.erase;
   if(kind==="backup")return setCategory>=0&&SET_ROWS[setSel]==="restore"&&!pendingRestore;
   return false;
@@ -13545,14 +13641,15 @@ function pressTapInner(btn){
      peeche wala app/game pause rehta hai; band ho toh M menu kholta hai */
   if(sysMenu.open){sysMenuPress(btn);syncPickerLabels();return}
   if(typeof pendingRestore!=="undefined"&&pendingRestore){
-    var payload=pendingRestore;pendingRestore=null;
+    var payload=pendingRestore,promptOK=current==="settings"&&appVisitEpoch===restorePromptView&&setSel===restorePromptSel&&Date.now()-restorePromptAt<30000&&!$("sys-toast").hidden&&$("sys-toast").textContent===restorePromptText;if(btn==="a"&&promptOK&&Date.now()-restorePromptAt<350){sfx("move");return}pendingRestore=null;
     syncPickerLabels();
-    if(btn==="a")applyRestore(payload);
+    if(btn==="a"&&promptOK)applyRestore(payload);
     else{sfx("back");sysToast(lang==="hi"?"RESTORE BAND — KUCH NAHI BADLA":"RESTORE CANCELLED — NOTHING CHANGED",3200)}
     return;
   }
   if(btn==="menu"){openSysMenu();syncPickerLabels();return}
   if(current==="camera"&&cam.optOpen){camOptionsPress(btn);return}
+  if(current==="gallery"&&galImportBusy&&btn==="b"&&gal.mode==="grid"){galImportCancel=true;$("gal-import-label").textContent="FINISHING CURRENT FILE…";sfx("back");return}
   if(current==="files"){filesPress(btn);return}
   if(current==="shortcuts"){shortcutPress(btn);return}
   if(current==="calendar"){calendarPress(btn);return}
@@ -13821,7 +13918,7 @@ function pressTapInner(btn){
       else if(btn==="a"&&st==="storage")showStorageInfo();
       else if(st==="capacity"){quotaStep(btn==="left"?-1:1);drawSettings();}
       else if(st==="labels")toggleAppLabels();
-      else if(btn==="a"&&st==="report")exportReport();else if(btn==="a"&&st==="restart")restartPocket();else if(btn==="a"&&st==="reset")resetOpen();else if(btn==="a"&&st==="software"){if(window.pocketCheckSoftware)window.pocketCheckSoftware();else sysToast("GREY.POCKET v2.5.4 · OFFLINE APK")}
+      else if(btn==="a"&&st==="report")exportReport();else if(btn==="a"&&st==="restart")restartPocket();else if(btn==="a"&&st==="reset")resetOpen();else if(btn==="a"&&st==="software"){if(window.pocketCheckSoftware)window.pocketCheckSoftware();else sysToast("GREY.POCKET v2.5.5 · OFFLINE APK")}
       else sfx("move");
     }
     else if(btn==="start")sfx("start");
@@ -14222,7 +14319,12 @@ document.addEventListener("visibilitychange",function(){
     startAmbient(); /* wapas aaye toh village ambient phir chalu */
 });
 window.addEventListener("pagehide",function(){savePet()});
-window.addEventListener("blur",function(){stopRepeat();heldBtns={}});
+function pocketCancelKeyboardHold(){
+ stopRepeat();heldBtns={};
+ if(holdState){clearTimeout(holdState.timer);clearInterval(holdState.prog);holdState=null;hideHoldBar()}
+ dino.duck=false;dino.jumpHeld=false;tetris.softDrop=false;
+}
+window.addEventListener("blur",pocketCancelKeyboardHold);
 /* No touch/swipe on the LCD at all — buttons (and keyboard) only. */
 document.addEventListener("touchmove",function(e){
   if(e.target&&e.target.closest&&e.target.closest(".photo-overlay,#note-paper.headline-active"))return;
@@ -14235,7 +14337,7 @@ document.addEventListener("touchmove",function(e){
    dictionary aur pet ki pasand-yaad. Screen par kuch naya nahi
    dikhta siwaye SETTINGS ki nayi rows aur chhote sandesh ke. */
 var GREY_VER="68-graphite";
-var dictOpen=false,pendingRestore=null;
+var dictOpen=false,pendingRestore=null,restorePickSerial=0,restorePromptAt=0,restorePromptView=-1,restorePromptSel=-1,restorePromptText="";
 var sysToastT=0;
 function sysToast(msg,ms){
   var el=$("sys-toast");if(!el)return;
@@ -14329,7 +14431,7 @@ function quotaLabel(){return !quotaMB?"AUTO":quotaMB>=1024?(quotaMB/1024)+" GB":
 function quotaStep(d){var i=STORAGE_LIMITS.indexOf(quotaMB);quotaMB=STORAGE_LIMITS[(i+d+STORAGE_LIMITS.length)%STORAGE_LIMITS.length];store.set("app.storage.limitMB",quotaMB);sfx("confirm")}
 function quotaUse(){var local=lsUsage().total,photos=0,videos=0,mus=0,pdf=0;galleryItems.forEach(x=>{var n=x.blob?x.blob.size:x.size||0;if(x.kind==="video")videos+=n;else photos+=n});music.tracks.forEach(x=>mus+=x.blob?x.blob.size:x.size||0);userBooks.forEach(x=>{if(x.pdf)pdf+=Number(x.pdfSize)||0});if(!galLoaded){var cached=store.get("gallery.counts",{});photos=Number(cached.photoBytes)||0;videos=Number(cached.videoBytes)||0}if(!music.loaded){var m=store.get("music.counts",{});mus=Number(m.bytes)||0}return{local,photos,videos,mus,pdf,total:local+photos+videos+mus+pdf}}
 function quotaWarn(){sysToast("STORAGE LIMIT REACHED · CHANGE LIMIT OR FREE SPACE",5000);sfx("error")}
-function reserveStorage(bytes){return new Promise(resolve=>loadGallery(()=>loadMusic(()=>{var n=Math.max(0,Number(bytes)||0);if(quotaMB&&quotaUse().total+quotaReserved+n>quotaMB*1048576){quotaWarn();resolve(null);return}quotaReserved+=n;var done=false;resolve(()=>{if(!done){done=true;quotaReserved=Math.max(0,quotaReserved-n)}})})))}
+function reserveStorage(bytes){return new Promise(resolve=>loadGallery(()=>loadMusic(()=>{var n=Math.max(0,Number(bytes)||0);if(galReadOK===false||musicReadOK===false){sysToast("STORAGE READ FAILED · REOPEN APP",5000);resolve(null);return}if(!Number.isFinite(n)){resolve(null);return}if(quotaMB&&quotaUse().total+quotaReserved+n>quotaMB*1048576){quotaWarn();resolve(null);return}quotaReserved+=n;var done=false;resolve(()=>{if(!done){done=true;quotaReserved=Math.max(0,quotaReserved-n)}})})))}
 function capFmt(n){return n>=1024*1048576?(n/(1024*1048576)).toFixed(1).replace(/\.0$/,"")+" GB":fmtBytes(n)}
 function storageLevel(pct){return pct>=90?"high":pct>=75?"mid":"low";}
 function drawHomeCapacity(){var w=$("standby-storage-warning");if(!w)return;var limit=quotaMB?quotaMB*1048576:quotaBrowser,pct=limit?quotaUse().total/limit*100:0;w.hidden=theme!=="color"||!limit||pct<80;w.dataset.level=storageLevel(pct);setText(w,"! STORAGE "+Math.min(100,Math.floor(pct))+"% "+(pct>=100?"FULL":"USED · LOW SPACE"));}
@@ -14436,30 +14538,32 @@ async function blobToB64(blob){
   }else downloadBlob(URL.createObjectURL(blob),filename);
 }
 var backupBusy=false,reportBusy=false,restoreBusy=false;var BACKUP_MAX_BYTES=200*1024*1024;
-function mediaImportBusy(){return !!((typeof readerImportPending!=="undefined"&&readerImportPending)||(typeof musicImportPending!=="undefined"&&musicImportPending)||(typeof galImportBusy!=="undefined"&&galImportBusy))}
+function mediaImportBusy(){return !!((typeof readerImportPending!=="undefined"&&readerImportPending)||(typeof musicImportPending!=="undefined"&&musicImportPending)||(typeof galImportBusy!=="undefined"&&galImportBusy)||(typeof galSavePending!=="undefined"&&galSavePending))}
+function storageWriteBusy(){return mediaImportBusy()||!!(pdfDeleteBusy||musicDeleteBusy||gal.deleteBusy||cam.captureBusy||cam.recordSession||cam.micRequest||galExport)}
 function exportBackup(){
-  if(mediaImportBusy()){sysToast("WAIT FOR IMPORTS TO FINISH");return}
+  if(storageWriteBusy()||resetBusy){sysToast("WAIT FOR STORAGE TASK TO FINISH");return}
   if(backupBusy||restoreBusy)return;backupBusy=true;if(typeof flushNoteSave==='function')flushNoteSave();
   sysToast(lang==="hi"?"BACKUP BAN RAHA HAI…":"MAKING BACKUP…",60000);
   loadGallery(function(){loadMusic(async function(){
-    var ls={};
+    var ls,galSnap,musSnap,pdfIds;
     try{
-      for(var i=0;i<localStorage.length;i++){
-        var k=localStorage.key(i);
-        if(k&&k.indexOf("greyreader.")===0&&!/\.bak$/.test(k))
-          ls[k]=localStorage.getItem(k);
-      }
-    }catch(e){}
-    var pdfOut=[],ownedPdfs=[],pdfIds=userBooks.filter(function(b){return b.pdf}).map(function(b){return b.id});
+      if(galReadOK===false||musicReadOK===false)throw Error("media read failed");
+      var raw=localSnapshot(),keys=new Set(Object.keys(raw).map(k=>k.replace(/\.bak$/,"")));
+      ls={};keys.forEach(k=>{var value=raw[k];try{if(typeof value!=="string")throw Error("missing primary");JSON.parse(value)}catch(e){value=raw[k+".bak"];if(typeof value!=="string")throw Error("missing local data");JSON.parse(value)}ls[k]=value});
+      galSnap=await durableMediaSnapshot(galDB,"media",galleryItems);musSnap=await durableMediaSnapshot(musicDB,"tracks",music.tracks);
+      var books=JSON.parse(ls["greyreader.books.user"]||"[]");if(!Array.isArray(books))throw Error("invalid saved books");
+      pdfIds=books.filter(b=>b.pdf).map(b=>b.id);
+    }catch(e){backupBusy=false;logError("backup-snapshot",e);sysToast("BACKUP FAILED · STORAGE UNREADABLE · DATA UNCHANGED",5500);return}
+    var pdfOut=[],ownedPdfs=[];
     try{if(pdfIds.length){ownedPdfs=(await pdfAll()).filter(function(x){return pdfIds.indexOf(x.id)>=0});if(ownedPdfs.length!==pdfIds.length)throw Error("missing PDF data");}}
     catch(e){backupBusy=false;sysToast("PDF BACKUP FAILED · DATA UNCHANGED",5500);return;}
     var skipped=[],galOut=[],musOut=[],chain=Promise.resolve();
     var estimate=new Blob([JSON.stringify(ls)]).size+4096;
-    galleryItems.forEach(function(it){var b=it.blob||(it.dataUrl?dataURLtoBlob(it.dataUrl):null);estimate+=b?Math.ceil(b.size/3)*4+(it.thumb||"").length+1024:BACKUP_MAX_BYTES});
-    music.tracks.forEach(function(t){estimate+=t.blob?Math.ceil(t.blob.size/3)*4+1024:BACKUP_MAX_BYTES});
+    galSnap.forEach(function(it){var b=it.blob||(it.dataUrl?dataURLtoBlob(it.dataUrl):null);estimate+=b?Math.ceil(b.size/3)*4+(it.thumb||"").length+1024:BACKUP_MAX_BYTES});
+    musSnap.forEach(function(t){estimate+=t.blob?Math.ceil(t.blob.size/3)*4+1024:BACKUP_MAX_BYTES});
     ownedPdfs.forEach(function(it){estimate+=it.blob?Math.ceil(it.blob.size/3)*4+1024:BACKUP_MAX_BYTES});
     if(estimate>BACKUP_MAX_BYTES){backupBusy=false;sysToast(lang==="hi"?"BACKUP 200 MB SE BADA HAI. DATA SAFE HAI.":"BACKUP > 200 MB · DATA SAFE · FILES EXPORT ORIGINALS",6500);sfx("error");return}
-    galleryItems.forEach(function(it){
+    galSnap.forEach(function(it){
       chain=chain.then(function(){
         var blob=it.blob||(it.dataUrl?dataURLtoBlob(it.dataUrl):null);
         if(!blob)throw new Error("missing gallery data");
@@ -14470,12 +14574,12 @@ function exportBackup(){
         });
       });
     });
-    music.tracks.forEach(function(t){
+    musSnap.forEach(function(t){
       chain=chain.then(function(){
         if(!t.blob)throw new Error("missing music data");
         return blobToB64(t.blob).then(function(b64){
           musOut.push({id:t.id,title:t.title,artist:t.artist||"",
-            duration:t.duration||0,size:t.size||t.blob.size,
+            duration:t.duration||0,size:t.blob.size,
             mime:t.mime||t.blob.type||"",ts:t.ts||Date.now(),data:b64});
         });
       });
@@ -14485,6 +14589,7 @@ function exportBackup(){
       var payload={app:"GREY.POCKET",kind:"backup",version:1,ver:GREY_VER,
         exportedAt:new Date().toISOString(),ls:ls,gallery:galOut,music:musOut,pdfs:pdfOut,
         skipped:skipped};
+      payload.integrity=backupIntegrity(payload);validateBackup(payload);
       var blob=new Blob([JSON.stringify(payload)],{type:"application/json"});if(blob.size>BACKUP_MAX_BYTES)throw new Error("backup exceeds restore cap");
       var d=new Date(),name="grey-pocket-backup-"+
         d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+".json";
@@ -14514,24 +14619,36 @@ function idbReplaceAll(dbFn,storeName,items,makeRecord){
   })});
 }
 function isBackupObject(x){return x&&typeof x==="object"&&!Array.isArray(x)}
+function backupDataBytes(data){
+  if(typeof data!=="string"||!data||data.length%4)throw Error("invalid media data");
+  var pad=data.endsWith("==")?2:data.endsWith("=")?1:0,end=data.length-pad;
+  for(var at=0;at<end;at+=1048576){if(!/^[A-Za-z0-9+/]+$/.test(data.slice(at,Math.min(end,at+1048576))))throw Error("invalid base64 data")}
+  var bytes=data.length/4*3-pad;if(!bytes)throw Error("empty media");return bytes;
+}
+function backupIntegrity(p){
+ var sums=items=>items.reduce((total,it)=>total+backupDataBytes(it.data),0),pdfs=p.pdfs||[];
+ return{localKeys:Object.keys(p.ls).length,galleryCount:p.gallery.length,musicCount:p.music.length,pdfCount:pdfs.length,galleryBytes:sums(p.gallery),musicBytes:sums(p.music),pdfBytes:sums(pdfs)};
+}
 function validateBackup(p){
   if(!isBackupObject(p)||p.app!=="GREY.POCKET"||p.kind!=="backup"||p.version!==1||!isBackupObject(p.ls)||!Array.isArray(p.gallery)||!Array.isArray(p.music)||!Array.isArray(p.skipped)||p.skipped.length)throw Error("incomplete or invalid backup");
   Object.keys(p.ls).forEach(function(k){if(!/^greyreader\.[\w.-]+$/.test(k)||typeof p.ls[k]!=="string")throw Error("bad setting");JSON.parse(p.ls[k])});
   // Reject structurally corrupt but otherwise valid-looking backups before touching current data.
   function readOptional(k){var raw=p.ls["greyreader."+k];return raw===undefined?undefined:JSON.parse(raw)}
   function checkArray(k,check){var v=readOptional(k);if(v!==undefined&&(!Array.isArray(v)||!v.every(check)))throw Error("invalid "+k)}
+  function checkUnique(k,reserved){var arr=readOptional(k);if(!arr)return;var ids=new Set(reserved||[]);arr.forEach(it=>{if(!it.id||ids.has(it.id))throw Error("duplicate or missing id: "+k);ids.add(it.id)})}
   function checkMap(k){var v=readOptional(k);if(v!==undefined&&!isBackupObject(v))throw Error("invalid "+k)}
   checkArray("books.user",b=>isBackupObject(b)&&typeof b.id==="string"&&typeof b.text==="string");
   checkArray("notes.list",n=>isBackupObject(n)&&typeof n.id==="string"&&typeof n.text==="string");
   checkArray("music.favorites",id=>typeof id==="string");
   checkArray("music.playlists",pl=>isBackupObject(pl)&&typeof pl.id==="string"&&typeof pl.name==="string"&&Array.isArray(pl.ids)&&pl.ids.every(id=>typeof id==="string"));
+  checkUnique("books.user",BUILTIN_BOOKS.map(b=>b.id));checkUnique("notes.list");checkUnique("music.playlists");
   ["books.progress","books.pins","books.bookmarks","books.highlights","books.guide","music.stats","pet.chatMemory"].forEach(checkMap);
   ["pet.chatTasks","pet.timers","pet.knowledge","pet.flashcards","pet.chatHistory"].forEach(k=>checkArray(k,isBackupObject));
 
   function checkItems(items,isMusic){
-    var ids=new Set();items.forEach(function(it){
-      if(!isBackupObject(it)||typeof it.id!=="string"||!it.id||ids.has(it.id)||typeof it.data!=="string"||!it.data||it.data.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(it.data))throw Error("invalid media");
-      ids.add(it.id);if(isMusic?typeof it.title!=="string":(it.kind!=="photo"&&it.kind!=="video"))throw Error("invalid media fields");
+    var ids=new Set(isMusic?DEMO_TRACKS.map(t=>t.id):[]);items.forEach(function(it){
+      if(!isBackupObject(it)||typeof it.id!=="string"||!it.id||ids.has(it.id))throw Error("invalid media");
+      ids.add(it.id);var bytes=backupDataBytes(it.data);if(isMusic&&Number(it.size)>0&&Number(it.size)!==bytes)throw Error("music data length mismatch");if(isMusic?typeof it.title!=="string":(it.kind!=="photo"&&it.kind!=="video"))throw Error("invalid media fields");
     });
   }
   checkItems(p.gallery,false);checkItems(p.music,true);
@@ -14540,7 +14657,10 @@ function validateBackup(p){
   var expected=books.filter(function(b){return b&&b.pdf}).map(function(b){return b.id});
   var pdfs=p.pdfs||[];
   if(!Array.isArray(pdfs)||pdfs.length!==expected.length)throw Error("missing PDF data");
-  var pdfIds=new Set();pdfs.forEach(function(it){if(!isBackupObject(it)||typeof it.id!=="string"||pdfIds.has(it.id)||expected.indexOf(it.id)<0||typeof it.data!=="string"||!it.data||it.data.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(it.data))throw Error("invalid PDF");pdfIds.add(it.id)});
+  var pdfIds=new Set();pdfs.forEach(function(it){if(!isBackupObject(it)||typeof it.id!=="string"||pdfIds.has(it.id)||expected.indexOf(it.id)<0)throw Error("invalid PDF");var bytes=backupDataBytes(it.data),book=books.find(b=>b.id===it.id);if(book&&Number(book.pdfSize)>0&&Number(book.pdfSize)!==bytes)throw Error("PDF data length mismatch");
+    if(atob(it.data.slice(0,1368)).slice(0,1024).indexOf("%PDF-")<0)throw Error("invalid PDF header");pdfIds.add(it.id)});
+  if(p.integrity!==undefined){if(!isBackupObject(p.integrity))throw Error("bad integrity manifest");var observed=backupIntegrity(p);for(var key of Object.keys(observed))if(p.integrity[key]!==observed[key])throw Error("incomplete backup: "+key)}
+
   return p;
 }
 function galleryRecord(it){return{id:it.id,kind:it.kind,ts:it.ts||Date.now(),name:it.name||"",blob:it.blob,thumb:it.thumb||"",duration:it.duration||0,imported:!!it.imported,mime:it.mime||""}}
@@ -14548,7 +14668,7 @@ function musicRecord(t){return{id:t.id,title:t.title,artist:t.artist||"",duratio
 function localSnapshot(){var snapshot={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("greyreader.")===0)snapshot[k]=localStorage.getItem(k)}return snapshot}
 function replaceLocal(data){var old=localSnapshot();Object.keys(old).forEach(function(k){localStorage.removeItem(k)});Object.keys(data).forEach(function(k){localStorage.setItem(k,data[k])});store.reload()}
 function applyRestore(payload){
-  if(mediaImportBusy()){sysToast("WAIT FOR IMPORTS TO FINISH");return}
+  if(storageWriteBusy()){sysToast("WAIT FOR STORAGE TASK TO FINISH");if(payload.resetFactory)resetFailure();return}
   if(restoreBusy||backupBusy)return;
   try{validateBackup(payload)}catch(e){sysToast(lang==="hi"?"BACKUP INVALID/INCOMPLETE · DATA SAFE":"INVALID OR INCOMPLETE BACKUP · NOTHING CHANGED",5500);sfx("error");return}
   restoreBusy=true;if(typeof flushNoteSave==="function")flushNoteSave();
@@ -14558,9 +14678,11 @@ function applyRestore(payload){
 async function applyRestoreInner(payload,galSnap,musSnap){
   var ga,mu,pd,pdfSnap=[],snap;
   try{
+    if(galReadOK===false||musicReadOK===false)throw Error("cannot read rollback snapshot");
+    galSnap=await durableMediaSnapshot(galDB,"media",galleryItems);musSnap=await durableMediaSnapshot(musicDB,"tracks",music.tracks);
     validateBackup(payload);
     function decode(it){var c=Object.assign({},it);c.blob=b64ToBlob(c.data,c.mime);delete c.data;return c}
-    ga=payload.gallery.map(decode);mu=payload.music.map(decode);pd=(payload.pdfs||[]).map(decode);if(payload.resetFactory||pd.length||userBooks.some(function(b){return b.pdf}))pdfSnap=await pdfAll();snap=localSnapshot();
+    ga=payload.gallery.map(decode);mu=payload.music.map(decode);pd=(payload.pdfs||[]).map(decode);if(payload.resetFactory||pd.length||userBooks.some(function(b){return b.pdf}))pdfSnap=await snapshotReadable(await pdfAll());snap=localSnapshot();
   }catch(e){restoreBusy=false;if(payload.resetFactory)resetFailure();logError("restore-validate",e);sysToast(lang==="hi"?"BACKUP KHARAAB · DATA SAFE":"INVALID BACKUP · NOTHING CHANGED",5000);return false}
   var changedLocal=false,gChanged=false,mChanged=false,pdfChanged=false;
   var factory=!!payload.resetFactory,weights=factory?[resetMediaBytes(galSnap),resetMediaBytes(musSnap),resetMediaBytes(pdfSnap),resetLocalBytes(snap)]:[0,0,0,0];
@@ -14592,33 +14714,33 @@ $("backup-file").addEventListener("change",function(e){
   var f=e.target.files&&e.target.files[0];
   e.target.value="";
   if(!f)return;
-  if(current!=="settings"||mediaImportBusy()||restoreBusy||backupBusy){sysToast("OPEN SETTINGS · WAIT FOR STORAGE");return}
-  var restoreViewToken=appVisitEpoch,restoreViewSelection=setSel;
+  if(current!=="settings"||storageWriteBusy()||restoreBusy||backupBusy){sysToast("OPEN SETTINGS · WAIT FOR STORAGE");return}
+  var restoreViewToken=appVisitEpoch,restoreViewSelection=setSel,pick=++restorePickSerial;pendingRestore=null;syncPickerLabels();
   if(f.size>BACKUP_MAX_BYTES){
     sysToast(lang==="hi"?"FILE BAHUT BADI HAI · YE BACKUP NAHI LAGTI":"FILE TOO BIG · NOT A BACKUP",4200);
     return;
   }
   sysToast(lang==="hi"?"BACKUP FILE PADH RAHA HOON…":"READING BACKUP FILE…",60000);
-  f.text().then(function(txt){
-    var payload=null;
+  Promise.resolve(typeof f.text==="function"?f.text():readAs(f,"text")).then(function(txt){
+    if(pick!==restorePickSerial)return;var payload=null;
     try{payload=JSON.parse(txt)}catch(err){}
-    try{validateBackup(payload)}catch(err){
+    try{if(payload&&payload.resetFactory)throw Error("invalid reset backup");validateBackup(payload)}catch(err){
 
       sysToast(lang==="hi"?"YE GREY.POCKET BACKUP NAHI HAI · KUCH NAHI BADLA"
                           :"NOT A GREY.POCKET BACKUP · NOTHING CHANGED",4600);
       sfx("error");return;
     }
-    if(current!=="settings"||setSel!==restoreViewSelection||appVisitEpoch!==restoreViewToken||mediaImportBusy()||backupBusy||restoreBusy){sysToast("RESTORE CANCELLED · NOTHING CHANGED");return}
-    pendingRestore=payload;
+    if(current!=="settings"||setSel!==restoreViewSelection||appVisitEpoch!==restoreViewToken||storageWriteBusy()||backupBusy||restoreBusy){sysToast("RESTORE CANCELLED · NOTHING CHANGED");return}
+    pendingRestore=payload;restorePromptAt=Date.now();restorePromptView=restoreViewToken;restorePromptSel=restoreViewSelection;setTimeout(function(){if(pendingRestore===payload){pendingRestore=null;syncPickerLabels();if(current==="settings")sysToast("RESTORE CONFIRMATION EXPIRED · DATA UNCHANGED")}},30000);
     if(typeof syncPickerLabels==="function")syncPickerLabels();
     sysToast((lang==="hi"?"BACKUP MILA: ":"BACKUP FOUND: ")+
       (payload.gallery||[]).length+" PHOTO/VIDEO · "+
       (payload.music||[]).length+(lang==="hi"?" GAANE. ":" SONGS. ")+
       (lang==="hi"?"PAKKA RESTORE? A = HAAN, B = NAHI (PURANA DATA BADAL JAYEGA)"
-                  :"RESTORE FOR SURE? A = YES, B = NO (CURRENT DATA WILL BE REPLACED)"),30000);
+                  :"RESTORE FOR SURE? A = YES, B = NO (CURRENT DATA WILL BE REPLACED)"),30000);restorePromptText=$("sys-toast").textContent;
     sfx("select");
   }).catch(function(err){
-    logError("restore-read",err);
+    if(pick!==restorePickSerial)return;logError("restore-read",err);
     sysToast(lang==="hi"?"FILE PADH NAHI PAYA · KUCH NAHI BADLA":"COULD NOT READ FILE · NOTHING CHANGED",4200);
   });
 });
@@ -15020,7 +15142,7 @@ function pocketScheduleStandbyWave(){
  pocketStandbyTimer=setTimeout(pocketScheduleStandbyWave,music.playing&&!sysMenu.open&&music.volume>0&&systemVolume>0?50:1000);
 }
 var pocketClockTimer=0;
-function pocketRunClock(){clearTimeout(pocketClockTimer);if(document.hidden)return;tickClock();pocketClockTimer=setTimeout(pocketRunClock,Math.min(15000,Math.max(100,60000-Date.now()%60000)))}
+function pocketRunClock(){clearTimeout(pocketClockTimer);pocketClockTimer=0;if(document.hidden)return;tickClock();pocketClockTimer=setTimeout(pocketRunClock,Math.min(15000,Math.max(100,60000-Date.now()%60000)))}
 document.addEventListener("visibilitychange",function(){pocketRunClock();pocketScheduleStandbyWave()});
 syncColorTheme("standby");drawStandby();pocketRunClock();pocketScheduleStandbyWave();
 
@@ -15140,8 +15262,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v88-pocket-stability-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v88__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v89-pocket-final-stability-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v89__",ROOT).href;
 var updateBusy=false;window.pocketUpdateReady=false;
 window.pocketHomeUpdate=function(available){
  ["standby-update-badge","apps-update-badge"].forEach(function(id){var n=$(id);if(n)n.hidden=!available;});
@@ -15173,7 +15295,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("contro
  await check();if(await detectUpgrade()&&typeof sysToast==="function"&&(current==="home"||current==="standby"||current==="settings"))updateToast("UPDATE READY · ABOUT",1500);
 });
 window.pocketCheckSoftware=async function(){
- if(window.PocketAndroid){sysToast("GREY.POCKET v2.5.4 · OFFLINE APK");return}
+ if(window.PocketAndroid){sysToast("GREY.POCKET v2.5.5 · OFFLINE APK");return}
  if(window.pocketUpdateReady){if(typeof flushNoteSave==="function")flushNoteSave();if(typeof musicSaveResume==="function")musicSaveResume();location.reload();return}
  if(updateBusy)return;
  if(!navigator.onLine){updateToast("OFFLINE · TRY AGAIN",1200);return}
