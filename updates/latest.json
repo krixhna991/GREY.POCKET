@@ -1,13 +1,13 @@
 {
-  "versionCode": 87,
-  "versionName": "2.5.3",
-  "file": "GREY_POCKET_v87.apk",
-  "size": 1176349,
-  "sha256": "029cd12758ea58cda60089f8c399542d054e01030a7306570cb838ed82efb03f",
+  "versionCode": 88,
+  "versionName": "2.5.4",
+  "file": "GREY_POCKET_v88.apk",
+  "size": 1180445,
+  "sha256": "6f54fbe8f6aab92e96cf59a7f57121fc4a14db803b0dbae2f735ecbf64f4021a",
   "notes": [
-    "Classic theme, Midnight skin, cleaner icons, menus and camera.",
-    "Live battery and phone media volume; hardware keys only.",
-    "Calendar, Gallery editor, File search and Quick Notes.",
-    "Camera date stamps, optimisations and offline reliability."
+    "Theme-matched update dialogs and smooth progress animations.",
+    "Distinct Dino and Snake icons; all four games refined.",
+    "Refined Files, filenames, icons, sorting and search.",
+    "Original retro emoji font restored in Notes; data retained."
   ]
 }
