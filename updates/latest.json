@@ -1,13 +1,12 @@
 {
-  "versionCode": 76,
-  "versionName": "2.0",
-  "file": "GREY_POCKET_v76.apk",
+  "versionCode": 77,
+  "versionName": "2.1",
+  "file": "GREY_POCKET_v77.apk",
   "size": 1143581,
-  "sha256": "25a5b06b386d0785ebcbfa2174d29a1080ac12a376285b0b4f48a77252fbb605",
+  "sha256": "f05801588c3d3e5eda7ccb2630a6af695f6b95a4965621f8d946b35bccc65a3b",
   "notes": [
-    "Faster startup, reduced background loading, safe System Restart and boot animation.",
-    "Refined E-Ink display, Files contrast and Retro/E-Ink application grids.",
-    "Fixed Home music panel, centered title, beat-reactive waveform and retro vinyl.",
-    "GREY.POCKET 2.0: same local data, improved controls and layout."
+    "Refined update badge: pixel arrow, bold text and theme-matched colors.",
+    "Apps status bar: centered update indicator and battery on the right.",
+    "Includes v2.0 startup, E-Ink, restart and music improvements."
   ]
 }
