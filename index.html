@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v101-grid-update-notes-web">
-<script id="pocket-update-notes" type="application/json">{"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]}</script>
+<meta name="pocket-shell-version" content="v102-theme-seek-web">
+<script id="pocket-update-notes" type="application/json">{"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3094,6 +3094,62 @@ html.nokia-display:not(.aero-display) .lcd.pocket-compact-lcd #sysmenu-rows li.c
  font-size:10px;line-height:1.1
 }
 </style>
+<style id="pocket-themed-seek-v102">
+/* One passive media feedback component, with five native-feeling visual treatments. */
+html body .lcd .np-seek-pop{
+ --seek-travel:10px;--seek-ease:steps(8,end);
+ position:absolute;left:50%;top:46%;z-index:6;box-sizing:border-box;
+ display:flex;align-items:center;justify-content:center;gap:6px;
+ width:max-content;max-width:78%;min-width:0;padding:5px 8px;
+ min-height:23px;border:2px solid var(--l3);border-radius:0;
+ background:var(--l0);color:var(--l3);box-shadow:2px 2px 0 var(--l2);
+ font-family:"Pocket Emoji","Press Start 2P",monospace!important;font-size:clamp(7px,2.9cqw,9px);
+ font-weight:400;line-height:1.2;letter-spacing:0;white-space:nowrap;text-shadow:none;
+ font-variant-numeric:tabular-nums;pointer-events:none;opacity:0;
+ transform:translate(-50%,-50%);isolation:isolate;
+}
+html body .lcd .np-seek-pop[hidden]{display:none!important}
+html body .lcd .np-seek-pop .seek-label{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .lcd .np-seek-pop .seek-glyph{display:block;flex:0 0 auto;width:15px;height:11px;color:inherit;fill:currentColor}
+html body .lcd .np-seek-pop.back .seek-glyph{transform:rotate(180deg)}
+html body .lcd .np-seek-pop.fwd{flex-direction:row-reverse;animation:pocket-seek-fwd .72s var(--seek-ease) both}
+html body .lcd .np-seek-pop.back{animation:pocket-seek-back .72s var(--seek-ease) both}
+@keyframes pocket-seek-fwd{
+ 0%{opacity:0;transform:translate(calc(-50% - var(--seek-travel)),-50%)}
+ 20%,75%{opacity:1;transform:translate(-50%,-50%)}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--seek-travel)),-50%)}
+}
+@keyframes pocket-seek-back{
+ 0%{opacity:0;transform:translate(calc(-50% + var(--seek-travel)),-50%)}
+ 20%,75%{opacity:1;transform:translate(-50%,-50%)}
+ 100%{opacity:0;transform:translate(calc(-50% - var(--seek-travel)),-50%)}
+}
+@keyframes pocket-seek-stamp{0%,88%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+/* E-Ink: monochrome stamp with no scrolling compositing or animated shadows. */
+html.eink body .lcd .np-seek-pop{background:var(--l0);color:var(--l3);border:1px solid var(--l3);box-shadow:none;outline:1px solid var(--l0);padding:5px 8px;font-size:clamp(7px,2.9cqw,9px)}
+html.eink body .lcd .np-seek-pop:is(.fwd,.back){animation:pocket-seek-stamp .72s steps(1,end) both}
+/* Color: inherits the active music violet / gallery rose palette. */
+html.color body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.2,.72,.24,1);--seek-travel:12px;border:1px solid var(--l2);border-radius:5px;background:linear-gradient(180deg,var(--l0),var(--l1));color:var(--l3);box-shadow:0 2px 4px #34274740,inset 0 1px 0 #fff9;font:600 clamp(9px,3.5cqw,12px)/1.2 "VT323",monospace!important;padding:4px 9px}
+html.color body .lcd .np-seek-pop .seek-glyph{color:var(--l3)}
+/* Nokia Classic: restrained bevel and blue system softkey chrome. */
+html.nokia-display:not(.aero-display) body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.2,.7,.3,1);--seek-travel:10px;background:linear-gradient(#709fca,#416d97 49%,#305a85 51%,#4d82ad);border:1px solid #274c75;border-radius:3px;box-shadow:inset 0 1px 0 #d0e8ff99,0 2px 4px #10294755;color:#fff;padding:5px 9px;font:600 clamp(9px,3.35cqw,11px)/1.2 Tahoma,Arial,sans-serif!important}
+ /* Aero: compact glossy cyan glass against approved lime controls. */
+html.aero-display.nokia-display body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.18,.75,.3,1);--seek-travel:13px;background:linear-gradient(180deg,#f5ffff 0%,#d6f6ff 46%,#a2ddeb 49%,#b9eaf2 78%,#dcfcff 100%);border:1px solid #64b4cc;border-radius:6px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #e6fdff,0 2px 5px #16495b55;color:#153e53;padding:5px 9px;font:600 clamp(9px,3.4cqw,11px)/1.2 Arial,Tahoma,sans-serif!important}
+html.aero-display.nokia-display body .lcd .np-seek-pop .seek-glyph{color:#316d29}
+/* The tiny scrubber uses CSS geometry, never a platform emoji. */
+html body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:var(--l3);border-color:var(--l3);--seek-arrow:var(--l0)}
+html body .lcd :is(#np-seekbar,#gal-prog):is(.pulse-fwd,.pulse-back) :is(#np-seek-knob,#gal-prog-knob)::after{content:"";display:block;position:absolute;inset:auto;left:50%;top:50%;width:5px;height:6px;transform:translate(-50%,-50%);background:var(--seek-arrow,var(--l0));clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
+html body .lcd :is(#np-seekbar,#gal-prog).pulse-back :is(#np-seek-knob,#gal-prog-knob)::after{clip-path:polygon(100% 0,0 50%,100% 100%)}
+html.color body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:var(--l2);border-color:var(--l3)}
+html.nokia-display:not(.aero-display) body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:linear-gradient(#96c2eb,#386b9b);border-color:#2b537c;--seek-arrow:#fff}
+html.aero-display.nokia-display body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:linear-gradient(#e2ffc9,#a8ed85 48%,#65b83e 52%,#9bde6b);border-color:#508527;--seek-arrow:#244918}
+/* Feedback sits over the waveform rather than the title or artwork. */
+html body .lcd #np-seek-pop{left:68%;top:55%;max-width:50%}
+html body .lcd #gal-seek-pop{top:27%}
+@media(prefers-reduced-motion:reduce){
+ html body .lcd .np-seek-pop:is(.fwd,.back){animation:pocket-seek-stamp .72s steps(1,end) both}
+}
+</style>
 </head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -3637,7 +3693,28 @@ var audioCtx=null,audioMixGain=null,masterGain=null,noiseBuf=null;
  function pocketSetAudioSession(type){
   try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type;return !!navigator.audioSession}catch(e){return false}
  }
- function pocketPlaybackSession(){if(!pocketMicOwner)pocketSetAudioSession("playback")}
+ var pocketMusicIntentUntil=0;
+ function pocketMediaActive(){
+   if(Date.now()<pocketMusicIntentUntil)return true;
+   if(typeof music!=="undefined"&&music&&music.playing)return true;
+   return ["music-audio","gal-full-video","photo-full-video","cam-preview"].some(function(id){
+     var el=$(id);return !!(el&&!el.paused&&!el.ended&&!el.muted&&!el.srcObject);
+   });
+ }
+ function pocketPlaybackSession(){
+   if(pocketMicOwner)return;
+   if(pocketMediaActive()){pocketSetAudioSession("playback");return;}
+   // Ambient is appropriate for short UI effects; the OS owns Dynamic Island itself.
+   // If unsupported, let the browser choose automatically rather than force playback.
+   if(!pocketSetAudioSession("ambient"))pocketSetAudioSession("auto");
+ }
+ function pocketMediaSessionEvent(e){
+   var el=e.target;if(!el||!["music-audio","gal-full-video","photo-full-video","cam-preview"].includes(el.id))return;
+   if(e.type==="play"||e.type==="playing"){pocketPlaybackSession();return;}
+   // Music event handler updates its playing flag in the same event turn.
+   setTimeout(pocketPlaybackSession,0);
+ }
+ ["play","playing","pause","ended","emptied","error","volumechange"].forEach(function(event){document.addEventListener(event,pocketMediaSessionEvent,true);});
  function pocketMicBegin(){var token=++pocketMicSerial;pocketMicOwner=token;pocketSetAudioSession("play-and-record");return token}
  function pocketMicEnd(token){
   if(!token||pocketMicOwner!==token)return;
@@ -4596,6 +4673,7 @@ var viewEls={};
 VIEW_IDS.forEach(function(v){viewEls[v]=$("view-"+v)});
 function show(id){
   if(id===current)return;
+  if((current==="music"||current==="gallery")&&typeof clearMediaSeekEffects==="function")clearMediaSeekEffects();
   appVisitEpoch++;
   if(typeof kbEmoji!=="undefined"&&kbEmoji){kbEmoji=false;kbSym=false;}
   if(current==="reader"||id==="reader")readerVisitEpoch++;
@@ -4884,6 +4962,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]},
  {version:100,items:["Full logical LCD fit on compact screens keeps the Home footer, Files, Gallery, Music and storage panels visible.","Compact portrait/landscape controls and emoji keys fit; dynamic Home status labels stay readable.","To-do rows fit fully; Classic/Aero selection and compact Nokia quick-menu labels align.","Visual caret stays on its intended wrapped line while moving up or down.","Open lists refresh on resize; hidden file pickers do not ghost through the bezel. Web only."]},
  {version:99,items:["Web stability update: robust saved-state recovery without resetting valid data.","Fixed damaged bookmark and calendar time handling; edit invalid dates safely.","Notes title editing tolerates malformed saved titles.","Aero proportions and all five themes retained; APK unchanged."]},
  {version:97,items:["Matched Aero Home, Apps, Music and storage proportions to the approved concept.","Original glossy storage artwork and larger controls."]},
@@ -8333,6 +8412,7 @@ function startGallery(){
   });
 }
 function stopGallery(){
+  clearMediaSeekEffects();
   if(galEdit)geClose();
   if(typeof galExport!=="undefined"&&galExport)cancelGalExport(true);
   var v=$("gal-full-video");v.pause();if(v.hasAttribute("src")){v.removeAttribute("src");v.load()}$("gal-full-img").removeAttribute("src");
@@ -8471,6 +8551,7 @@ function galPan(dx,dy){ /* D-pad disha mein dekho: photo ulta sarakti hai */
 }
 $("gal-full-img").addEventListener("load",applyGalZoom);
 function openGalFull(){
+  clearMediaSeekEffects();
   var it=galCurrent();
   if(!it){triggerPicker("gal");return} /* + tile / khaali gallery: A = import */
   gal.mode="full";gal.zoom=1;gal.panX=0;gal.panY=0;sfx("open");
@@ -8497,6 +8578,7 @@ function openGalFull(){
   galFilterSync(); /* imported video par filter canvas */
 }
 function closeGalFull(){
+  clearMediaSeekEffects();
   if(galExport)cancelGalExport(true);
   var vid=$("gal-full-video");vid.pause();vid.removeAttribute("src");try{vid.load()}catch(e){}
   galFilterSync();
@@ -8553,7 +8635,26 @@ function toggleGalVideo(){
   }else{vid.pause();sfx("pause")}
   updateGalProg();galFilterSync();
 }
-var galSeekPopT=0,galSeekFlashT=0;
+var galSeekFlashT=0;
+function clearSeekEffect(pop){
+  if(!pop)return;clearTimeout(pop._seekTimer);pop._seekTimer=0;pop.hidden=true;pop.classList.remove("fwd","back");
+}
+function showSeekEffect(pop,dir,text){
+  if(!pop)return;clearSeekEffect(pop);
+  var ns="http://www.w3.org/2000/svg",glyph=document.createElementNS(ns,"svg"),path=document.createElementNS(ns,"path"),label=document.createElement("span");
+  glyph.setAttribute("class","seek-glyph");glyph.setAttribute("viewBox","0 0 18 12");glyph.setAttribute("aria-hidden","true");
+  path.setAttribute("d","M1 1v10l7-5zM9 1v10l7-5z");glyph.append(path);
+  label.className="seek-label";label.textContent=String(text).replace(/^(?:>>|<<)\s*/,"");
+  pop.replaceChildren(glyph,label);pop.hidden=false;void pop.offsetWidth;pop.classList.add(dir>0?"fwd":"back");
+  pop._seekTimer=setTimeout(function(){clearSeekEffect(pop)},760);
+}
+function clearMediaSeekEffects(){
+  clearSeekEffect($("np-seek-pop"));clearSeekEffect($("gal-seek-pop"));
+  if(typeof music!=="undefined"&&music){clearTimeout(music.seekFlashT);music.seekFlashT=0;}
+  clearTimeout(galSeekFlashT);galSeekFlashT=0;
+  [$("np-seekbar"),$("gal-prog")].forEach(function(bar){if(bar)bar.classList.remove("pulse","pulse-fwd","pulse-back")});
+  var mid=$("np-seek-mid");if(mid)setText(mid,"◀ 10s · 10s ▶");
+}
 function seekGal(sec){ /* ◀▶ = -10s/+10s, music jaisi chhoti overlay window */
   var vid=$("gal-full-video");
   var dur=isFinite(vid.duration)&&vid.duration>0?vid.duration:0;
@@ -8561,14 +8662,7 @@ function seekGal(sec){ /* ◀▶ = -10s/+10s, music jaisi chhoti overlay window 
   sfx("move");updateGalProg();
   var dir=sec<0?-1:1,pop=$("gal-seek-pop"),bar=$("gal-prog");
   if(pop){
-    pop.textContent=dir>0?">> +"+Math.round(sec)+"s":"<< "+Math.round(sec)+"s";
-    pop.hidden=false;
-    pop.classList.remove("fwd","back");
-    void pop.offsetWidth; /* disha wali animation phir se shuru */
-    pop.classList.add(dir>0?"fwd":"back");
-    clearTimeout(galSeekPopT);
-    galSeekPopT=setTimeout(function(){pop.hidden=true;
-      pop.classList.remove("fwd","back")},760);
+    showSeekEffect(pop,dir,(dir>0?"+":"")+Math.round(sec)+"s");
   }
   if(bar){ /* knob par disha ka nishan chamke */
     bar.classList.remove("pulse","pulse-fwd","pulse-back");
@@ -9348,7 +9442,7 @@ function renderMusic(){
     $("music-name-overlay").hidden=true;$("music-erase-overlay").hidden=true;
     renderMusicNp();return;
   }
-  renderMusicLibrary();
+  clearMediaSeekEffects();renderMusicLibrary();
 }
 $("music-tab-home").addEventListener("click",function(){if(!music.delTarget&&!musicLib.naming&&!musicLib.erase)musicReturnHome()});
 $("music-tab-library").addEventListener("click",function(){if(!music.delTarget&&!musicLib.naming&&!musicLib.erase)musicLibraryGo("menu")});
@@ -9657,14 +9751,22 @@ function drawNpViz(t){
 }
 /* ---------- bajana / rokna ---------- */
 function musicEnsureSound(){
+  pocketMusicIntentUntil=Date.now()+1500;if(!pocketMicOwner)pocketSetAudioSession("playback");
   if(current==="village"&&typeof stopAmbient==="function")stopAmbient();
   if(!soundOn){soundOn=true;store.set("sound",true);applyLang()}
   unlockAudio();
 }
 function musicMediaSession(){
+  pocketMusicIntentUntil=0;pocketPlaybackSession();
   try{
     if(!("mediaSession" in navigator))return;
     var t=musicCurTrack();
+    if(!t||!music.playing){
+      navigator.mediaSession.metadata=null;
+      navigator.mediaSession.playbackState="none";
+      if(navigator.mediaSession.setPositionState)navigator.mediaSession.setPositionState();
+      return;
+    }
     if(t&&window.MediaMetadata)
       navigator.mediaSession.metadata=new MediaMetadata({
         title:t.title,artist:t.artist||"GREY.POCKET",album:"GREY.POCKET MUSIC"});
@@ -9723,7 +9825,7 @@ function musicPlayTrack(track,offset,countPlay){setTimeout(syncWakeLock,0);
   }else{
     if(music.url)URL.revokeObjectURL(music.url);
     music.url=URL.createObjectURL(track.blob);
-    a.src=music.url;if(!applyMediaVolume(a)){music.playing=false;musicPendingOffset=offset||0;musicMsg("VOLUME CONTROL UNAVAILABLE · A RETRY",3000);musicSig="";renderMusic();updateMusicNp();return}
+    a.src=music.url;if(!applyMediaVolume(a)){music.playing=false;musicPendingOffset=offset||0;musicMediaSession();musicMsg("VOLUME CONTROL UNAVAILABLE · A RETRY",3000);musicSig="";renderMusic();updateMusicNp();return}
     if(offset){var expected=music.url,seekOffset=offset;try{a.currentTime=offset}catch(e){}
       if(a.readyState===0||Math.abs(a.currentTime-offset)>.3)a.addEventListener("loadedmetadata",function(){if(music.url===expected&&music.curId===track.id)try{a.currentTime=Math.min(seekOffset,Math.max(0,a.duration-.2))}catch(e){}},{once:true});
     }
@@ -9748,7 +9850,7 @@ function musicResume(){
     music.playing=true;
     music.playing=startDemoTrack(t,music.demoOffset||0);
   }else{
-    var a=$("music-audio");if(!applyMediaVolume(a)){music.playing=false;musicMsg("VOLUME CONTROL UNAVAILABLE · A RETRY",3000);renderMusic();updateMusicNp();return}
+    var a=$("music-audio");if(!applyMediaVolume(a)){music.playing=false;musicMediaSession();musicMsg("VOLUME CONTROL UNAVAILABLE · A RETRY",3000);renderMusic();updateMusicNp();return}
     music.playing=true;
     var pr=a.play();
     if(pr&&pr.catch)pr.catch(function(){if(playGeneration===musicPlayGeneration&&music.curId===t.id){music.playing=false;musicMediaSession();syncWakeLock();renderMusic();}});
@@ -9827,17 +9929,9 @@ function musicPrev(){
 }
 /* chhoti overlay window: aage >> daayein sarakti, peeche << baayein.
    Hold se pichhla/agla gaana bhi yahi window dikhata hai. */
-var musicPopT=0;
 function musicSeekPop(dir,text){
-  var pop=$("np-seek-pop");if(!pop)return;
-  pop.textContent=text;
-  pop.hidden=false;
-  pop.classList.remove("fwd","back");
-  void pop.offsetWidth; /* animation phir se shuru ho */
-  pop.classList.add(dir>0?"fwd":"back");
-  clearTimeout(musicPopT);
-  musicPopT=setTimeout(function(){pop.hidden=true;
-    pop.classList.remove("fwd","back")},760);
+  if(current!=="music"||music.mode!=="np")return;
+  showSeekEffect($("np-seek-pop"),dir,text);
   /* vinyl bhi usi disha mein ghume: aage tez, peeche ulta */
   if(typeof vinyl!=="undefined"){
     vinyl.seekDir=dir>0?1:-1;
@@ -9980,6 +10074,7 @@ function startMusic(){
   },240);
 }
 function stopMusicView(){
+  clearMediaSeekEffects();
   musicSeekDrag=null;musicSaveResume();clearInterval(music.npTimer);music.npTimer=0;
   if(typeof vinyl!=="undefined"&&vinyl.raf){cancelAnimationFrame(vinyl.raf);vinyl.raf=0}
   music.mode="np";music.delTarget=null;musicLib.naming=null;musicLib.erase=null;
@@ -16144,8 +16239,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v101-grid-update-notes-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v101__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v102-theme-seek-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v102__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
