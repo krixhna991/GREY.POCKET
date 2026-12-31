@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v102-theme-seek-web">
-<script id="pocket-update-notes" type="application/json">{"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]}</script>
+<meta name="pocket-shell-version" content="v103-smooth-seek-web">
+<script id="pocket-update-notes" type="application/json">{"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3097,7 +3097,7 @@ html.nokia-display:not(.aero-display) .lcd.pocket-compact-lcd #sysmenu-rows li.c
 <style id="pocket-themed-seek-v102">
 /* One passive media feedback component, with five native-feeling visual treatments. */
 html body .lcd .np-seek-pop{
- --seek-travel:10px;--seek-ease:steps(8,end);
+ --seek-travel:clamp(12px,7.5cqw,24px);--seek-ease:linear;
  position:absolute;left:50%;top:46%;z-index:6;box-sizing:border-box;
  display:flex;align-items:center;justify-content:center;gap:6px;
  width:max-content;max-width:78%;min-width:0;padding:5px 8px;
@@ -3116,25 +3116,25 @@ html body .lcd .np-seek-pop.fwd{flex-direction:row-reverse;animation:pocket-seek
 html body .lcd .np-seek-pop.back{animation:pocket-seek-back .72s var(--seek-ease) both}
 @keyframes pocket-seek-fwd{
  0%{opacity:0;transform:translate(calc(-50% - var(--seek-travel)),-50%)}
- 20%,75%{opacity:1;transform:translate(-50%,-50%)}
+ 12%,82%{opacity:1}
  100%{opacity:0;transform:translate(calc(-50% + var(--seek-travel)),-50%)}
 }
 @keyframes pocket-seek-back{
  0%{opacity:0;transform:translate(calc(-50% + var(--seek-travel)),-50%)}
- 20%,75%{opacity:1;transform:translate(-50%,-50%)}
+ 12%,82%{opacity:1}
  100%{opacity:0;transform:translate(calc(-50% - var(--seek-travel)),-50%)}
 }
 @keyframes pocket-seek-stamp{0%,88%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
-/* E-Ink: monochrome stamp with no scrolling compositing or animated shadows. */
+/* E-Ink: monochrome stamp with no animated shadows. */
 html.eink body .lcd .np-seek-pop{background:var(--l0);color:var(--l3);border:1px solid var(--l3);box-shadow:none;outline:1px solid var(--l0);padding:5px 8px;font-size:clamp(7px,2.9cqw,9px)}
-html.eink body .lcd .np-seek-pop:is(.fwd,.back){animation:pocket-seek-stamp .72s steps(1,end) both}
+/* E-Ink retains its crisp monochrome styling; standard motion follows the common continuous slide. */
 /* Color: inherits the active music violet / gallery rose palette. */
-html.color body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.2,.72,.24,1);--seek-travel:12px;border:1px solid var(--l2);border-radius:5px;background:linear-gradient(180deg,var(--l0),var(--l1));color:var(--l3);box-shadow:0 2px 4px #34274740,inset 0 1px 0 #fff9;font:600 clamp(9px,3.5cqw,12px)/1.2 "VT323",monospace!important;padding:4px 9px}
+html.color body .lcd .np-seek-pop{border:1px solid var(--l2);border-radius:5px;background:linear-gradient(180deg,var(--l0),var(--l1));color:var(--l3);box-shadow:0 2px 4px #34274740,inset 0 1px 0 #fff9;font:600 clamp(9px,3.5cqw,12px)/1.2 "VT323",monospace!important;padding:4px 9px}
 html.color body .lcd .np-seek-pop .seek-glyph{color:var(--l3)}
 /* Nokia Classic: restrained bevel and blue system softkey chrome. */
-html.nokia-display:not(.aero-display) body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.2,.7,.3,1);--seek-travel:10px;background:linear-gradient(#709fca,#416d97 49%,#305a85 51%,#4d82ad);border:1px solid #274c75;border-radius:3px;box-shadow:inset 0 1px 0 #d0e8ff99,0 2px 4px #10294755;color:#fff;padding:5px 9px;font:600 clamp(9px,3.35cqw,11px)/1.2 Tahoma,Arial,sans-serif!important}
+html.nokia-display:not(.aero-display) body .lcd .np-seek-pop{background:linear-gradient(#709fca,#416d97 49%,#305a85 51%,#4d82ad);border:1px solid #274c75;border-radius:3px;box-shadow:inset 0 1px 0 #d0e8ff99,0 2px 4px #10294755;color:#fff;padding:5px 9px;font:600 clamp(9px,3.35cqw,11px)/1.2 Tahoma,Arial,sans-serif!important}
  /* Aero: compact glossy cyan glass against approved lime controls. */
-html.aero-display.nokia-display body .lcd .np-seek-pop{--seek-ease:cubic-bezier(.18,.75,.3,1);--seek-travel:13px;background:linear-gradient(180deg,#f5ffff 0%,#d6f6ff 46%,#a2ddeb 49%,#b9eaf2 78%,#dcfcff 100%);border:1px solid #64b4cc;border-radius:6px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #e6fdff,0 2px 5px #16495b55;color:#153e53;padding:5px 9px;font:600 clamp(9px,3.4cqw,11px)/1.2 Arial,Tahoma,sans-serif!important}
+html.aero-display.nokia-display body .lcd .np-seek-pop{background:linear-gradient(180deg,#f5ffff 0%,#d6f6ff 46%,#a2ddeb 49%,#b9eaf2 78%,#dcfcff 100%);border:1px solid #64b4cc;border-radius:6px;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #e6fdff,0 2px 5px #16495b55;color:#153e53;padding:5px 9px;font:600 clamp(9px,3.4cqw,11px)/1.2 Arial,Tahoma,sans-serif!important}
 html.aero-display.nokia-display body .lcd .np-seek-pop .seek-glyph{color:#316d29}
 /* The tiny scrubber uses CSS geometry, never a platform emoji. */
 html body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:var(--l3);border-color:var(--l3);--seek-arrow:var(--l0)}
@@ -3144,7 +3144,7 @@ html.color body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-pro
 html.nokia-display:not(.aero-display) body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:linear-gradient(#96c2eb,#386b9b);border-color:#2b537c;--seek-arrow:#fff}
 html.aero-display.nokia-display body .lcd :is(#np-seekbar,#gal-prog).pulse :is(#np-seek-knob,#gal-prog-knob){background:linear-gradient(#e2ffc9,#a8ed85 48%,#65b83e 52%,#9bde6b);border-color:#508527;--seek-arrow:#244918}
 /* Feedback sits over the waveform rather than the title or artwork. */
-html body .lcd #np-seek-pop{left:68%;top:55%;max-width:50%}
+html body .lcd #np-seek-pop{left:68%;top:55%;max-width:46%}
 html body .lcd #gal-seek-pop{top:27%}
 @media(prefers-reduced-motion:reduce){
  html body .lcd .np-seek-pop:is(.fwd,.back){animation:pocket-seek-stamp .72s steps(1,end) both}
@@ -4962,6 +4962,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]},
  {"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]},
  {version:100,items:["Full logical LCD fit on compact screens keeps the Home footer, Files, Gallery, Music and storage panels visible.","Compact portrait/landscape controls and emoji keys fit; dynamic Home status labels stay readable.","To-do rows fit fully; Classic/Aero selection and compact Nokia quick-menu labels align.","Visual caret stays on its intended wrapped line while moving up or down.","Open lists refresh on resize; hidden file pickers do not ghost through the bezel. Web only."]},
  {version:99,items:["Web stability update: robust saved-state recovery without resetting valid data.","Fixed damaged bookmark and calendar time handling; edit invalid dates safely.","Notes title editing tolerates malformed saved titles.","Aero proportions and all five themes retained; APK unchanged."]},
@@ -16239,8 +16240,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v102-theme-seek-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v102__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v103-smooth-seek-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v103__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
