@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v99-stress-stability-web">
+<meta name="pocket-shell-version" content="v100-ui-fit-web">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -769,7 +769,7 @@ try{var initialTheme=JSON.parse(localStorage.getItem("greyreader.theme")||'"colo
   .dpad button,.ab button,.pills button,.menuwrap button{touch-action:none;-webkit-user-select:none;user-select:none}
   /* file picker: input DOM mein rendered rakho — display:none (hidden) par
      iOS picker khulta hi nahi. 1px, lagbhag invisible, par rendered. */
-  .file-input{position:absolute;left:6px;top:6px;width:1px;height:1px;opacity:.01;border:0;padding:0}
+  .file-input{position:absolute;left:6px;top:6px;width:1px;height:1px;opacity:0;border:0;padding:0}
   /* jab A/START ka kaam picker kholna ho, button ke upar asli <label for=input>
      aa jata hai: user ka asli tap seedha label par padta hai aur iOS khud
      native Files/Photos khol deta hai (JS input.click() iOS par bharosemand nahi) */
@@ -3022,7 +3022,76 @@ html.aero-display.nokia-display body .lcd #storage-overlay #storage-title{min-he
 html.aero-display.nokia-display body .lcd #storage-title::before{width:clamp(32px,15.0cqw,48px);height:clamp(20px,9.22cqw,29.5px)}
 html.aero-display.nokia-display body .lcd #storage-details{gap:2px}
 html.aero-display.nokia-display body .lcd #storage-details .aero-storage-row{padding:2px 11px!important;min-height:clamp(13px,5.6cqw,18px)}
-</style></head>
+</style><style id="pocket-compact-viewport-fix">
+/* A 4:3 LCD remains a complete 320x240 logical interface rather than collapsing
+   its fixed-height toolbars on physically small displays. Normal LCD is untouched. */
+@media (orientation:landscape) and (max-width:640px) and (max-height:440px){
+ .device{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5px 8px;padding:7px 8px}
+ .controls{gap:1px;padding:1px 1px 4px;min-width:0}
+ .dpad{width:clamp(50px,11.5vw,66px);height:clamp(50px,11.5vw,66px)}
+ .ab{width:clamp(68px,14vw,80px);height:clamp(50px,11.5vw,66px);transform:translateY(-2px) rotate(-9deg)}
+ .ab button{width:clamp(32px,6.2vw,36px);height:clamp(32px,6.2vw,36px);font-size:16px}
+ .pills{gap:8px;padding:0}
+ .pills button{width:clamp(42px,9vw,52px);height:19px;font-size:7px}
+ .menuwrap{margin-top:3px}
+ .menuwrap button{width:27px;height:27px;font-size:12px}
+ .bezel{min-width:0}
+}
+</style>
+<style id="pocket-todo-theme-consistency">
+html.nokia-display .lcd #todo-list .todo-row{background:var(--classic-card);color:#203f59;border:1px solid #a8bfd2;border-radius:3px}
+html.nokia-display .lcd #todo-list .todo-row.sel{background:var(--classic-select);color:white;border-color:#739fc4}
+html.nokia-display .lcd #view-todo #todo-plus:not(.sel){background:var(--classic-card);color:#203f59;border-color:#a8bfd2}
+html.nokia-display .lcd #view-todo #todo-plus.sel{background:var(--classic-select);color:white;border-color:#739fc4}
+html.nokia-display.aero-display body .lcd #view-todo #todo-plus:not(.sel){background:var(--aero-glass)!important;color:#183b52!important;border-color:#87ccdf}
+html.nokia-display.aero-display body .lcd #view-todo #todo-plus.sel{background:var(--aero-selected)!important;color:#173c18!important;border-color:#7cbb43}
+</style>
+<style id="pocket-note-stable-caret">
+/* A zero-width inline caret draws visually without creating a new wrapping
+   opportunity inside a word, so vertical navigation sees stable text lines. */
+.lcd #note-paper .note-cursor{display:inline;position:relative;width:0;height:auto;vertical-align:baseline;background:none;margin:0;outline:0}
+.lcd #note-paper .note-cursor::after{content:"";position:absolute;left:0;bottom:.05em;width:2px;height:.85em;background:currentColor;pointer-events:none}
+</style>
+<style id="pocket-tiny-portrait-key-fit">
+@media (orientation:portrait) and (max-width:270px){
+ .controls{gap:1px;padding:4px 1px 5px}
+ .dpad{width:54px;height:54px}
+ .ab{width:64px;height:54px;transform:translateY(-2px) rotate(-9deg)}
+ .ab button{width:30px;height:30px;font-size:15px}
+ .pills{gap:7px;padding:0}
+ .pills button{width:42px;height:17px;font-size:6.5px}
+ .menuwrap{margin-top:3px}
+ .menuwrap button{width:24px;height:24px;font-size:11px}
+ .pkeys{padding:4px 3px 6px}
+ .pkey-row{gap:2px}
+ .pkey{font-size:10px}
+ .pkey .alt{font-size:6px}
+ .pkey.wide,.pkey.caps,.pkey.space{font-size:8px}
+}
+/* Use a theme-coloured, code-drawn check instead of platform emoji. */
+#todo-list li .todo-check{flex:none;display:inline-block;box-sizing:border-box;width:clamp(8px,3.5cqw,11px);height:clamp(8px,3.5cqw,11px);border:1px solid currentColor;border-radius:1px;position:relative}
+#todo-list li .todo-check.done::after{content:"";position:absolute;left:24%;top:3%;width:32%;height:61%;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+</style>
+<style id="pocket-compact-emoji-fit">
+@media (orientation:landscape) and (max-width:640px) and (max-height:440px){
+ .pkey.emoji-key .main{font-size:clamp(12px,3vw,17px);line-height:1}
+ .pkey.emoji-key .alt{font-size:6.5px}
+}
+</style>
+<style id="pocket-classic-compact-menu-fit">
+/* WebKit's container query sizes under CSS zoom can shrink the Nokia quick
+   menu row below its text height. Reserve logical row height at compact LCD. */
+html.nokia-display:not(.aero-display) .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art{
+ height:19px;min-height:19px;align-items:center;align-content:center;padding-block:1px;font-size:12px
+}
+html.nokia-display:not(.aero-display) .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art>b{
+ font-size:12px;line-height:1.1
+}
+html.nokia-display:not(.aero-display) .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art>span{
+ font-size:10px;line-height:1.1
+}
+</style>
+</head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
   <section class="bezel">
@@ -4811,6 +4880,7 @@ var SET_CATEGORIES=[
 ];
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
+ {version:100,items:["Full logical LCD fit on compact screens keeps the Home footer, Files, Gallery, Music and storage panels visible.","Compact portrait/landscape controls and emoji keys fit; dynamic Home status labels stay readable.","To-do rows fit fully; Classic/Aero selection and compact Nokia quick-menu labels align.","Visual caret stays on its intended wrapped line while moving up or down.","Open lists refresh on resize; hidden file pickers do not ghost through the bezel. Web only."]},
  {version:99,items:["Web stability update: robust saved-state recovery without resetting valid data.","Fixed damaged bookmark and calendar time handling; edit invalid dates safely.","Notes title editing tolerates malformed saved titles.","Aero proportions and all five themes retained; APK unchanged."]},
  {version:97,items:["Matched Aero Home, Apps, Music and storage proportions to the approved concept.","Original glossy storage artwork and larger controls."]},
  {version:92,items:["Visible text selection in Notes, including select-all and title editing.","Refined Aero Home clock, shortcut spacing and status bar.","Restored layered responsive music waveform with actual audio signal."]},
@@ -13536,7 +13606,7 @@ function notePickCharacter(){if(!editingNow())return;var text=noteText();if(!tex
 function noteVisualVertical(dir,text){
  if(!paperNodes||!text||noteTitleReplace)return null;
  try{var caret=paperNodes.cur.getBoundingClientRect();if(!caret.height)return null;
- var before=paperNodes.text.nodeValue.length,selected=paperNodes.selected.textContent.length,tailStart=before+selected,ln=parseFloat(getComputedStyle($("note-paper")).lineHeight)||20,ty=caret.top+caret.height/2+(dir==="up"?-ln:ln),best=null,score=Infinity,range=document.createRange(),step=dir==="up"?-1:1;
+ var before=paperNodes.text.nodeValue.length,selected=paperNodes.selected.textContent.length,tailStart=before+selected,paper=$("note-paper"),scale=paper.offsetWidth?paper.getBoundingClientRect().width/paper.offsetWidth:1,ln=(parseFloat(getComputedStyle(paper).lineHeight)||20)*scale,ty=caret.top+caret.height/2+(dir==="up"?-ln:ln),best=null,score=Infinity,range=document.createRange(),step=dir==="up"?-1:1;
  var lo=Math.max(0,noteCaret-160),hi=Math.min(text.length,noteCaret+160);
  for(var pos=noteCaret+step;pos>=lo&&pos<=hi;pos+=step){if(pos>0&&/[\udc00-\udfff]/.test(text[pos]||"")&&/[\ud800-\udbff]/.test(text[pos-1]||""))continue;var node,off;if(pos<=before){node=paperNodes.text;off=pos;}else if(pos>=tailStart){node=paperNodes.tail;off=pos-tailStart;}else continue;
  if(off>node.nodeValue.length)continue;range.setStart(node,off);range.collapse(true);var r=range.getBoundingClientRect();if(!r.height)continue;var dy=Math.abs(r.top+r.height/2-ty);if(dy>ln*.57){if(best!==null&&((step<0&&r.top<ty-ln)||(step>0&&r.top>ty+ln)))break;continue;}var scoreNow=Math.abs(r.left-caret.left)+dy*3;if(scoreNow<score){score=scoreNow;best=pos;}}
@@ -13619,9 +13689,9 @@ function renderEditor(){
     requestAnimationFrame(function(){
       paperScrollQueued=false;
       if(noteTitleReplace){paper.scrollTop=0;drawListScroll("note-scroll",0,paper.clientHeight,paper.scrollHeight);return}
-      var c=(noteSelectedChar?paperNodes.selected:paperNodes.cur).getBoundingClientRect(),r=paper.getBoundingClientRect();
-      if(c.bottom>r.bottom-6)paper.scrollTop+=c.bottom-r.bottom+10;
-      else if(c.top<r.top+3)paper.scrollTop+=c.top-r.top-5;
+      var c=(noteSelectedChar?paperNodes.selected:paperNodes.cur).getBoundingClientRect(),r=paper.getBoundingClientRect(),scale=paper.offsetWidth?r.width/paper.offsetWidth:1;
+      if(c.bottom>r.bottom-6*scale)paper.scrollTop+=(c.bottom-r.bottom)/scale+10;
+      else if(c.top<r.top+3*scale)paper.scrollTop+=(c.top-r.top)/scale-5;
       drawListScroll("note-scroll",paper.scrollTop,paper.clientHeight,paper.scrollHeight);
     });
   }
@@ -14336,18 +14406,23 @@ function todoRender(){
  $("todo-count").textContent="CONFIRM";$("todo-delete-text").textContent=(all[todoDeleteIdx]||{}).text||"";
  $("todo-hint").textContent="A DELETE · B CANCEL";return}
  if(todoSel>=rows.length)todoSel=rows.length-1;if(todoSel< -1)todoSel=-1;
- var rh=Math.max(24,Math.min(31,Math.floor($("lcd").clientWidth*.10))),vis=listVisibleCount(list,rh,2,4);
+ // Footer text can wrap differently between editor, list, language and LCD size.
+ // Set it before measuring the available height so the final row is never cut.
+ $("todo-hint").textContent=todoSel<0?"A ADD · SEL FILTER · B BACK":"A DONE · START EDIT · HOLD B REMOVE";
+ var countLabel=(todoFilter?prettyDay(todoFilter)+" · ":"")+rows.filter(function(r){return !r.task.done}).length+"/"+rows.length;
+ $("todo-count").textContent=countLabel;
+ var rh=Math.max(24,Math.min(31,$("lcd").clientWidth*.10)),gap=parseFloat(getComputedStyle(list).rowGap)||2;
+ var vis=Math.max(1,Math.min(12,Math.floor((list.clientHeight+gap-.5)/(rh+gap))||1));
  todoOffset=clampListOffset(todoSel,todoOffset,vis,rows.length);
- $("todo-count").textContent=(todoFilter?prettyDay(todoFilter)+" · ":"")+rows.filter(function(r){return !r.task.done}).length+"/"+rows.length+scrollArrows(todoOffset,vis,rows.length);
+ $("todo-count").textContent=countLabel+scrollArrows(todoOffset,vis,rows.length);
  $("todo-plus").classList.toggle("sel",todoSel===-1);list.innerHTML="";
  for(var i=todoOffset;i<Math.min(rows.length,todoOffset+vis);i++){
- var r=rows[i],li=document.createElement("li");if(i===todoSel)li.className="sel";
- var mark=document.createElement("span");mark.textContent=r.task.done?"☑":"☐";li.appendChild(mark);
+ var r=rows[i],li=document.createElement("li");li.className="todo-row"+(i===todoSel?" sel":"");
+ var mark=document.createElement("span");mark.className="todo-check"+(r.task.done?" done":"");mark.setAttribute("aria-hidden","true");li.setAttribute("aria-label",(r.task.done?"Completed: ":"Task: ")+r.task.text);li.appendChild(mark);
  var info=document.createElement("div");info.className="todo-info";
  var name=document.createElement("b");name.textContent=String(r.task.text||"UNTITLED");if(r.task.done)name.style.textDecoration="line-through";info.appendChild(name);
  var date=document.createElement("small");date.textContent=prettyDay(r.task.due);info.appendChild(date);li.appendChild(info);if(r.task.priority===2||r.task.priority===0){var flag=document.createElement("span");flag.className="todo-priority";flag.textContent=r.task.priority===2?"⚑":"▽";li.appendChild(flag)}list.appendChild(li)}
  drawListScroll("todo-scroll",todoOffset,vis,rows.length);
- $("todo-hint").textContent=todoSel<0?"A ADD · SEL FILTER · B BACK":"A DONE · START EDIT · HOLD B REMOVE";
 }
 function todoEdit(row){
  todoMode="edit";todoEditIdx=row?row.index:-1;todoDraft=row?String(row.task.text||""):"";todoDue=row?row.task.due||null:todoFilter;todoPriority=row&&[0,1,2].includes(row.task.priority)?row.task.priority:1;todoRender();sfx("open")
@@ -15886,7 +15961,12 @@ function tickClock(){
     if(window.pocketReady){try{scheduleHomeCapacity();refreshHomeWeather(false)}catch(e){if(typeof logError==="function")logError("home-services",e)}}
     $("standby-day").classList.toggle("has-events",typeof eventsOn==="function"&&eventsOn(localDay(d)).some(e=>!e.done));
     var tasks=typeof petTaskList==="function"?petTaskList().filter(x=>!x.done):[],due=typeof petTimerList==="function"?petTimerList().filter(x=>x.at<=Date.now()):[];
-   var reminders=due.length+calendarDueCount();setText($("standby-info-main"),reminders?reminders+" REMINDER"+(reminders===1?"":"S")+" DUE":tasks.length?tasks.length+" TASK"+(tasks.length===1?"":"S")+" PENDING":"NO TASKS");
+   var reminders=due.length+calendarDueCount();
+   var main=$("standby-info-main"),full=reminders?reminders+" REMINDER"+(reminders===1?"":"S")+" DUE":tasks.length?tasks.length+" TASK"+(tasks.length===1?"":"S")+" PENDING":"NO TASKS";
+   // Preserve the original full status wherever it fits. For a short fixed
+   // chip use an explicit count rather than cutting a system label mid-word.
+   var compact=reminders?reminders+" DUE":tasks.length?tasks.length+" TASK"+(tasks.length===1?"":"S"):"NO TASKS",sig=full+"|"+main.clientWidth+"|"+theme;
+   if(main._fitSig!==sig){main._fitSig=sig;setText(main,full);if(main.clientWidth>0&&main.scrollWidth>main.clientWidth+1)setText(main,compact);main.setAttribute("aria-label",full);main.title=full;}
    var track=typeof musicCurTrack==="function"?musicCurTrack():null;
    setText($("standby-info-music"),track&&music.playing?track.title:"MUSIC OFF");
  }
@@ -15966,17 +16046,26 @@ if(navigator.getBattery){
 }else setBatteryUnknown();
 }
 var resizeTimer=0;
-window.addEventListener("resize",function(){
+function queuePocketLayoutRefresh(){
   clearTimeout(resizeTimer);
   resizeTimer=setTimeout(function(){
     if(current==="reader"&&readerMode==="reading"&&!deleteTarget){
       renderPage();
     }
     else if(current==="reader")renderLibrary();
-    else if(current==="notes"&&noteMode==="list")renderNotesList();
+    else if(current==="notes"&&noteMode==="list"){notesSig="";renderNotesList();}
     else if(current==="files")drawFiles();
+    else if(current==="todo"&&todoMode==="list")todoRender();
+    else if(current==="calendar"&&calMode!=="edit")calendarRender();
+    else if(current==="settings")drawSettings();
+    else if(current==="gallery"&&gal.mode==="grid"){galSig="";renderGallery();}
+    else if(current==="music"){musicSig="";musicLib.signature="";renderMusic();}
+    else if(current==="shortcuts")drawShortcutPicker();
+    if(recentOpen)drawRecents();
+    if(sysMenu.open)drawSysMenu();
   },180);
-});
+}
+window.addEventListener("resize",queuePocketLayoutRefresh);
 /* BOOT halka: home pehle paint se hi final hai (menu/keyboard/ghadi HTML
    mein bane hue). Sirf bhasha-label aur battery pehle frame ke baad idle
    mein — library/notes/cricket/pet/gallery/music/weather ka preload
@@ -16030,15 +16119,28 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
- function fitPocket(){var v=window.visualViewport;var h=v&&Math.abs(v.scale-1)<0.05?v.height:window.innerHeight;if(h>0)document.documentElement.style.setProperty('--pocket-visible',Math.floor(h)+'px');}
+ var compactLcdWidth=0,compactLcdHeight=0;
+ function fitPocket(){var v=window.visualViewport;var h=v&&Math.abs(v.scale-1)<0.05?v.height:window.innerHeight;if(h>0)document.documentElement.style.setProperty('--pocket-visible',Math.floor(h)+'px');
+   var lcd=document.getElementById('lcd');if(!lcd)return;
+   var w=window.innerWidth,roundedH=Math.floor(h||0);if(w===compactLcdWidth&&roundedH===compactLcdHeight)return;
+   compactLcdWidth=w;compactLcdHeight=roundedH;
+   lcd.style.removeProperty('zoom');lcd.style.removeProperty('width');lcd.style.removeProperty('max-width');lcd.classList.remove('pocket-compact-lcd');
+   // Measure the natural physical LCD after viewport change, before applying a
+   // logical canvas scale. Zoom participates in layout and preserves hit coordinates.
+   var natural=lcd.getBoundingClientRect().width;
+   if(natural>0&&natural<300&&typeof CSS!=='undefined'&&CSS.supports('zoom','0.75')){
+     lcd.style.width='320px';lcd.style.maxWidth='none';lcd.style.zoom=String(natural/320);lcd.classList.add('pocket-compact-lcd');
+   }
+   if(typeof queuePocketLayoutRefresh==='function')queuePocketLayoutRefresh();
+ }
  fitPocket();window.addEventListener('resize',fitPocket,{passive:true});
  if(window.visualViewport)window.visualViewport.addEventListener('resize',fitPocket,{passive:true});
 })();
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v99-stress-stability-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v99__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v100-ui-fit-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v100__",ROOT).href;
 var updateBusy=false;window.pocketUpdateReady=false;
 window.pocketHomeUpdate=function(available){
  ["standby-update-badge","apps-update-badge"].forEach(function(id){var n=$(id);if(n)n.hidden=!available;});
