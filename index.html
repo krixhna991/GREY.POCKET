@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v103-smooth-seek-web">
-<script id="pocket-update-notes" type="application/json">{"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]}</script>
+<meta name="pocket-shell-version" content="v104-alltheme-typography-web">
+<script id="pocket-update-notes" type="application/json">{"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3150,6 +3150,63 @@ html body .lcd #gal-seek-pop{top:27%}
  html body .lcd .np-seek-pop:is(.fwd,.back){animation:pocket-seek-stamp .72s steps(1,end) both}
 }
 </style>
+
+<style id="pocket-alltheme-type-v104">
+/* This is a fixed-resolution LCD. Safari text inflation can grow the second
+   line of compact lists until it clips. Preserve authored sizes, not system
+   auto-resizing, inside the simulated display; the outer device is untouched. */
+html body .lcd{-webkit-text-size-adjust:none;text-size-adjust:none}
+/* Keep the approved Aero grid. Other themes receive the same optical bottom
+   clearance without changing the icon artwork or their characteristic fonts. */
+html:not(.nokia-display) body .lcd #view-home #menu li{
+ padding:2px 1px 5px;gap:1px;grid-template-rows:minmax(0,1fr) clamp(10px,3.75cqw,12px)
+}
+html:not(.nokia-display) body .lcd #view-home #menu li .app-name{
+ font-size:clamp(6.6px,2.22cqw,7.8px);line-height:1.18;
+ align-self:center;justify-self:center;max-width:100%;font-weight:400;
+ -webkit-text-size-adjust:none;text-size-adjust:none
+}
+html:not(.nokia-display) body .lcd #view-home #menu li :is(.pocket-icon,canvas){min-height:0;max-height:100%}
+html:not(.nokia-display).pocket-hide-labels body .lcd #view-home #menu li{
+ grid-template-rows:minmax(0,1fr);padding:3px 1px;gap:0
+}
+html.nokia-display:not(.aero-display) body .lcd #view-home #menu li{
+ padding:2px 2px 5px;gap:1px;grid-template-rows:minmax(0,1fr) clamp(11px,4.05cqw,14px)
+}
+html.nokia-display:not(.aero-display) body .lcd #view-home #menu li .app-name{
+ font-size:clamp(8px,3cqw,11px);line-height:1.2;align-self:center;justify-self:center;font-weight:400;
+ -webkit-text-size-adjust:none;text-size-adjust:none
+}
+html.nokia-display:not(.aero-display).pocket-hide-labels body .lcd #view-home #menu li{
+ grid-template-rows:minmax(0,1fr);padding:3px 2px;gap:0
+}
+/* The four Music Library cards must fit at every logical viewport. Scale
+   their two-line captions to the measured row, rather than clipping. */
+html.nokia-display body .lcd #view-music #music-list[data-music-page="menu"] .music-lib-row{padding:.5px 4px}
+html.nokia-display body .lcd #view-music #music-list[data-music-page="menu"] .music-lib-row .music-name{
+ font-size:min(clamp(9px,3.65cqw,12px),calc(var(--music-row-h,24px)*.46));line-height:1.05
+}
+html.nokia-display body .lcd #view-music #music-list[data-music-page="menu"] .music-lib-row .music-meta{
+ font-size:min(clamp(8px,2.95cqw,10px),calc(var(--music-row-h,24px)*.36));line-height:1.08
+}
+html.nokia-display body .lcd #view-music #music-list[data-music-page="menu"] .classic-music-art{
+ width:min(100%,calc(var(--music-row-h,24px) - 3px));height:calc(var(--music-row-h,24px) - 3px)
+}
+/* WebKit can impose a minimum logical font size at smaller CSS zoom.
+   Give a two-line task row enough height in every theme. Keep the six
+   classic-style quick-menu rows complete inside compact scaled displays. */
+html body .lcd #todo-list li.todo-row{height:31px;min-height:31px}
+html.nokia-display .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art{
+ height:19px;min-height:19px;align-items:center;align-content:center;padding-block:1px;font-size:12px
+}
+html.nokia-display .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art>b{font-size:12px;line-height:1.1}
+html.nokia-display .lcd.pocket-compact-lcd #sysmenu-rows li.classic-menu-art>span{font-size:10px;line-height:1.1}
+/* Subtle LCD texture rather than a noisy overlay on small text. Retain pixel
+   artwork, palette and vignette; E-Ink and both glass themes are untouched. */
+html:not(.eink):not(.color):not(.nokia-display) body .lcd::after{opacity:.78}
+html.color body .lcd::after{opacity:.52}
+</style>
+
 </head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -4696,7 +4753,7 @@ function recentRemember(id){recentApps=recentApps.filter(function(x){return x!==
 function drawRecents(){
  var list=$("recent-list"),total=recentApps.length;
  recentSel=Math.max(0,Math.min(total-1,recentSel));
- var itemH=Math.max(16,Math.min(23,Math.floor($("lcd").clientWidth*.067))),vis=listVisibleCount(list,itemH,2,6);
+ var itemH=Math.max(16,Math.min(23,$("lcd").clientWidth*.067)),vis=fullRowsFit(list,itemH,2,6);
  recentOffset=clampListOffset(recentSel,recentOffset,vis,total);
  $("recent-count").textContent=total?(recentSel+1)+"/"+total+scrollArrows(recentOffset,vis,total):"0 APPS";
  list.innerHTML="";
@@ -4962,6 +5019,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]},
  {"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]},
  {"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]},
  {version:100,items:["Full logical LCD fit on compact screens keeps the Home footer, Files, Gallery, Music and storage panels visible.","Compact portrait/landscape controls and emoji keys fit; dynamic Home status labels stay readable.","To-do rows fit fully; Classic/Aero selection and compact Nokia quick-menu labels align.","Visual caret stays on its intended wrapped line while moving up or down.","Open lists refresh on resize; hidden file pickers do not ghost through the bezel. Web only."]},
@@ -5024,15 +5082,21 @@ function drawSettings(){
   $("set-capacity-val").textContent="◀ "+quotaLabel()+" ▶";
   $("set-storage-val").textContent=hi?"A = DEKHO ▶":"A = VIEW ▶";
   $("set-report-val").textContent=hi?"A = BHEJO ▶":"A = SEND ▶";$("set-reset-val").textContent="A = OPEN ▶";
-  var notes=[tr("setNote"),tr("soundNote"),"System volume",tr("testNote"),tr("themeNote"),hi?"CLASSIC ya GRAPHITE body. Screen theme wahi rahegi.":"Classic or graphite shell; LCD theme stays independent.",tr("tempNote"),
-    hi?"Sab data ek backup file mein save karo.":"Save all app data in one backup file.",
-    hi?"Backup file chuno aur data restore karo.":"Choose a backup file to restore your data.",
-    hi?"Storage aur file size dekho.":"View storage and file sizes.",
-    hi?"Error report export karo; personal data nahi.":"Export an error report without personal data."];
+  var notes={
+    lang:hi?"English ya Hinglish chuno.":"Choose English or Hinglish.",
+    sound:hi?"Click sound chuno, ya OFF.":"Choose a click sound, or Off.",
+    test:hi?"A se sound test karo. Silent mode aur volume check karo.":"A tests the click sound. Check silent mode and volume.",
+    theme:tr("themeNote"),
+    skin:hi?"Phone ki body badlo; screen theme wahi rahegi.":"Choose the handset body; display theme stays the same.",
+    temp:hi?"Weather mein °C ya °F chuno.":"Choose °C or °F for weather.",
+    backup:hi?"Local backup file save karo.":"Save a local backup file.",
+    restore:hi?"Restore ke liye backup file chuno.":"Choose a backup file to restore.",
+    storage:hi?"File type ke hisab se storage dekho.":"View storage by file type."
+  };
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
   $("set-version-val").textContent=isGlossTheme(theme)?"v2.6.1 ›":"v2.6.1 ▶";
   $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A WHAT'S NEW ▶":"A CHECK ▶";
-  $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A shows what is new; review before restart.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[setSel]||"";
+  $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A shows what is new; review before restart.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[SET_ROWS[setSel]]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
   if(typeof syncPickerLabels==="function")syncPickerLabels();
 }
@@ -5404,6 +5468,13 @@ function libMsg(text,ms){
 }
 /* list window: kitni rows asal mein dikhengi (row ki asli unchai se),
    selection hamesha window ke andar, kinare par scrollbar + ▲▼ nishan */
+function preciseListHeight(el){
+  if(!el||!el.clientHeight)return 0;
+  var h=parseFloat(getComputedStyle(el).height);return Number.isFinite(h)&&h>0?Math.min(h,el.clientHeight):el.clientHeight;
+}
+function fullRowsFit(el,rowH,gap,fallback,limit){
+  var h=preciseListHeight(el);return h>0?Math.max(1,Math.min(limit||12,Math.floor((h+gap-.25)/(rowH+gap)))):fallback;
+}
 function listVisibleCount(el,rowH,gap,fallback){
   var h=el?el.clientHeight:0;
   if(!(h>0))return fallback; /* chhupi screen par andaza, khulte hi sahi ginni */
@@ -9259,7 +9330,7 @@ function musicLibraryPress(btn){
   }else if(btn==="left"||btn==="b")musicLibraryBack();
 }
 function renderMusicLibrary(){
-  var list=$("music-list"),rows=musicLibraryRows(),page=musicLib.page;
+  var list=$("music-list"),rows=musicLibraryRows(),page=musicLib.page;list.dataset.musicPage=page;
   if(musicLib.sel>=rows.length)musicLib.sel=Math.max(0,rows.length-1);
   $("music-title").textContent=musicLibraryTitle();
   $("music-count").textContent=music.loaded?(page==="songs"?music.tracks.length+" LOCAL SONGS":rows.length+" ITEMS"):"LOADING…";
@@ -9269,9 +9340,10 @@ function renderMusicLibrary(){
   $("hint-music").textContent=hint;
   $("music-mode-label").textContent=page==="playlist"||page==="favorites"?"OFFLINE COLLECTION":page==="songs"?"LOCAL AUDIO":"OFFLINE LIBRARY";
   /* Library root always keeps ADD and all three folders visible. */
-  var rowH=page==="menu"?Math.max(12,Math.min(26,Math.floor((list.clientHeight+2)/4)-2)):Math.max(17,Math.min(26,Math.floor(list.clientHeight/3)-2));
+  var listH=preciseListHeight(list),rowGap=isGlossTheme(theme)?3:2;
+  var rowH=page==="menu"?Math.max(12,Math.min(26,Math.floor((listH+rowGap-.25)/4-rowGap))):Math.max(17,Math.min(26,Math.floor(listH/3)-rowGap));
   list.style.setProperty("--music-row-h",rowH+"px");
-  var visible=page==="menu"?4:Math.max(1,Math.min(8,Math.floor((list.clientHeight+2)/(rowH+2))||3));
+  var visible=page==="menu"?4:fullRowsFit(list,rowH,rowGap,3,8);
   musicLib.offset=page==="menu"?0:clampListOffset(musicLib.sel,musicLib.offset,visible,rows.length);
   drawListScroll("music-scroll",musicLib.offset,visible,rows.length);
   var sig=JSON.stringify([lang,theme,page,musicLib.sel,musicLib.offset,visible,rows.map(function(r){return [r.text,r.meta,r.icon]}),music.playing,musicLib.naming,musicLib.erase]);
@@ -14403,7 +14475,9 @@ function calendarRender(){
   calSel=Math.max(0,Math.min(rows.length-1,calSel));var picked=rows[calSel];
   preview.hidden=!picked.event;preview.textContent=picked.event?(picked.event.kind==="reminder"?(picked.event.done?"DONE":picked.event.alerted?"ALERTED":"PENDING")+" · "+picked.event.text:picked.event.text):"";
   $("cal-agenda-summary").textContent=calLabelStats(stat);
-  var rh=Math.max(16,Math.min(23,Math.floor($("lcd").clientWidth*.067))),vis=listVisibleCount(list,rh,1,5);
+  // The helper can wrap to two lines when a reminder is selected. Set it first.
+  $("cal-hint").textContent=picked.event?(picked.event.kind==="reminder"?"A EDIT · START "+(picked.event.done?"REOPEN":"DONE")+"\nHOLD B DEL · B MONTH":"A EDIT · HOLD B DEL · B MONTH"):"A OPEN · B MONTH";
+  var rh=Math.max(16,Math.min(23,$("lcd").clientWidth*.067)),vis=fullRowsFit(list,rh,1,5);
   calOffset=clampListOffset(calSel,calOffset,vis,rows.length);
   list.replaceChildren();for(var i=calOffset;i<Math.min(rows.length,calOffset+vis);i++){
    var row=rows[i],li=document.createElement("li");li.className=(i===calSel?"sel ":"")+(row.event&&row.event.done?"done":"");li.dataset.row=String(i);
@@ -14411,7 +14485,7 @@ function calendarRender(){
    var label=document.createElement("span");label.className="cal-row-label";label.textContent=row.event?row.label:row.kind==="note"?"New date note":row.kind==="reminder"?"New reminder":"To-do list";
    li.append(prefix,label);list.appendChild(li)
   }
-  drawListScroll("cal-scroll",calOffset,vis,rows.length);$("cal-hint").textContent=picked.event?(picked.event.kind==="reminder"?"A EDIT · START "+(picked.event.done?"REOPEN":"DONE")+"\nHOLD B DEL · B MONTH":"A EDIT · HOLD B DEL · B MONTH"):"A OPEN · B MONTH";return;
+  drawListScroll("cal-scroll",calOffset,vis,rows.length);return;
  }
  // 42 days share one indexed month grid. Day navigation only changes the selected style.
  var idx=new Map();function slot(k){if(!idx.has(k))idx.set(k,{notes:0,rem:0,task:0});return idx.get(k)}
@@ -14512,8 +14586,8 @@ function todoRender(){
  $("todo-hint").textContent=todoSel<0?"A ADD · SEL FILTER · B BACK":"A DONE · START EDIT · HOLD B REMOVE";
  var countLabel=(todoFilter?prettyDay(todoFilter)+" · ":"")+rows.filter(function(r){return !r.task.done}).length+"/"+rows.length;
  $("todo-count").textContent=countLabel;
- var rh=Math.max(24,Math.min(31,$("lcd").clientWidth*.10)),gap=parseFloat(getComputedStyle(list).rowGap)||2;
- var vis=Math.max(1,Math.min(12,Math.floor((list.clientHeight+gap-.5)/(rh+gap))||1));
+ var rh=31,gap=parseFloat(getComputedStyle(list).rowGap)||2;
+ var vis=fullRowsFit(list,rh,gap,1);
  todoOffset=clampListOffset(todoSel,todoOffset,vis,rows.length);
  $("todo-count").textContent=countLabel+scrollArrows(todoOffset,vis,rows.length);
  $("todo-plus").classList.toggle("sel",todoSel===-1);list.innerHTML="";
@@ -15924,7 +15998,7 @@ var FOLDER_PIXELS={books:["..............",".XXXXX.XXXXX..",".X...X.X...X..",".X
 function fileFolderIcon(id){var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),path=document.createElementNS("http://www.w3.org/2000/svg","path"),d="";svg.setAttribute("viewBox","0 0 14 9");svg.setAttribute("shape-rendering","crispEdges");svg.setAttribute("class","folder-pixel");svg.setAttribute("aria-hidden","true");(FOLDER_PIXELS[id]||FOLDER_PIXELS.notes).forEach(function(row,y){Array.from(row.replace(/ /g,"")).forEach(function(pixel,x){if(pixel==="X")d+="M"+x+" "+y+"h1v1h-1z"})});path.setAttribute("d",d);svg.append(path);return svg;}
 function fileGridMove(btn){var i=fm.sel;if(btn==="left")return i<3?(i+2)%3:3+(i-3+1)%2;if(btn==="right")return i<3?(i+1)%3:3+(i-3+1)%2;return [3,3,4,0,2][i]||0;}
 function renderFilesRows(el,rows,sel,offset){
- var fileList=el.id==="files-list",grid=fileList&&!fm.page,rh=fileList?Math.max(26,Math.min(35,Math.floor($("lcd").clientWidth*.085)+4)):Math.max(27,Math.min(36,Math.floor($("lcd").clientWidth*.08)+2));el.classList.toggle("root-folders",grid);if(fileList)el.style.setProperty("--files-row-h",rh+"px");var vis=grid?5:fileList?Math.max(1,Math.min(8,el.clientHeight>0?Math.floor((el.clientHeight+2)/(rh+2)):4)):Math.max(1,Math.min(6,Math.floor(el.clientHeight/rh)||4));if(fileList)el.classList.toggle("has-rail",!grid&&rows.length>vis);offset=clampListOffset(sel,offset,vis,rows.length);
+ var fileList=el.id==="files-list",grid=fileList&&!fm.page,rh=fileList?Math.max(26,Math.min(35,Math.floor($("lcd").clientWidth*.085)+4)):Math.max(24,Math.min(34,$("lcd").clientWidth*.08));el.classList.toggle("root-folders",grid);if(fileList)el.style.setProperty("--files-row-h",rh+"px");var vis=grid?5:fileList?Math.max(1,Math.min(8,el.clientHeight>0?Math.floor((el.clientHeight+2)/(rh+2)):4)):fullRowsFit(el,rh,2,4,6);if(fileList)el.classList.toggle("has-rail",!grid&&rows.length>vis);offset=clampListOffset(sel,offset,vis,rows.length);
  if(el.id==="files-list"){var prev=el._fileWindow;var isGrid=!fm.page;if(prev&&prev.rows===rows&&prev.offset===offset&&prev.vis===vis&&prev.grid===isGrid&&prev.theme===theme&&rows.length){if(prev.sel!==sel){var old=el.children[prev.sel-offset],next=el.children[sel-offset];if(old&&old.tagName==="LI"){old.classList.remove("sel");old.setAttribute("aria-current","false")}if(next&&next.tagName==="LI"){next.classList.add("sel");next.setAttribute("aria-current","true")}prev.sel=sel}return offset}el._fileWindow={rows:rows,offset:offset,vis:vis,sel:sel,grid:isGrid,theme:theme}}
  el.replaceChildren();
  if(el.id==="files-list"&&!fm.page){rows.forEach(function(row,i){var li=document.createElement("li"),info=document.createElement("div"),name=document.createElement("b"),meta=document.createElement("small");li.classList.toggle("sel",i===sel);li.setAttribute("aria-current",i===sel?"true":"false");info.className="file-info";name.textContent=row.name;meta.textContent=row.meta.replace(/ FILES? · 0 KB$/, " FILES").replace(/ FILES? · /," · ");info.append(name,meta);li.append(fileFolderIcon(row.id),info);el.append(li)});return 0;}
@@ -16146,10 +16220,8 @@ if(navigator.getBattery){
   }).catch(setBatteryUnknown);
 }else setBatteryUnknown();
 }
-var resizeTimer=0;
-function queuePocketLayoutRefresh(){
-  clearTimeout(resizeTimer);
-  resizeTimer=setTimeout(function(){
+var resizeTimer=0,resizeFrame=0;
+function refreshPocketLayout(){
     if(current==="reader"&&readerMode==="reading"&&!deleteTarget){
       renderPage();
     }
@@ -16164,7 +16236,14 @@ function queuePocketLayoutRefresh(){
     else if(current==="shortcuts")drawShortcutPicker();
     if(recentOpen)drawRecents();
     if(sysMenu.open)drawSysMenu();
-  },180);
+}
+function queuePocketLayoutRefresh(){
+  // Reflow visible lists on the next painted frame, and again after browser
+  // viewport/zoom state settles. Keep page/PDF rendering debounced.
+  if(!resizeFrame&&!(current==="reader"&&readerMode==="reading")){
+    resizeFrame=requestAnimationFrame(function(){resizeFrame=0;refreshPocketLayout();});
+  }
+  clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){resizeTimer=0;refreshPocketLayout();},180);
 }
 window.addEventListener("resize",queuePocketLayoutRefresh);
 /* BOOT halka: home pehle paint se hi final hai (menu/keyboard/ghadi HTML
@@ -16220,10 +16299,10 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
- var compactLcdWidth=0,compactLcdHeight=0;
- function fitPocket(){var v=window.visualViewport;var h=v&&Math.abs(v.scale-1)<0.05?v.height:window.innerHeight;if(h>0)document.documentElement.style.setProperty('--pocket-visible',Math.floor(h)+'px');
+ var compactLcdWidth=0,compactLcdHeight=0,fitFrame=0,fitRetry=0;
+ function fitPocket(force){var v=window.visualViewport;var h=v&&Math.abs(v.scale-1)<0.05?v.height:window.innerHeight;if(h>0)document.documentElement.style.setProperty('--pocket-visible',Math.floor(h)+'px');
    var lcd=document.getElementById('lcd');if(!lcd)return;
-   var w=window.innerWidth,roundedH=Math.floor(h||0);if(w===compactLcdWidth&&roundedH===compactLcdHeight)return;
+   var w=window.innerWidth,roundedH=Math.floor(h||0);if(!force&&w===compactLcdWidth&&roundedH===compactLcdHeight)return;
    compactLcdWidth=w;compactLcdHeight=roundedH;
    lcd.style.removeProperty('zoom');lcd.style.removeProperty('width');lcd.style.removeProperty('max-width');lcd.classList.remove('pocket-compact-lcd');
    // Measure the natural physical LCD after viewport change, before applying a
@@ -16234,14 +16313,40 @@ window.pocketNativeBack=function(){
    }
    if(typeof queuePocketLayoutRefresh==='function')queuePocketLayoutRefresh();
  }
- fitPocket();window.addEventListener('resize',fitPocket,{passive:true});
- if(window.visualViewport)window.visualViewport.addEventListener('resize',fitPocket,{passive:true});
+ function resizeFitPocket(){
+   fitPocket(false);
+   // Some WebKit viewport changes arrive in separate layout stages. Recheck
+   // natural LCD width after the frame and after the final resize event.
+   if(!fitFrame)fitFrame=requestAnimationFrame(function(){fitFrame=0;fitPocket(true);});
+   clearTimeout(fitRetry);fitRetry=setTimeout(function(){fitRetry=0;fitPocket(true);},90);
+ }
+ fitPocket(false);window.addEventListener('resize',resizeFitPocket,{passive:true});
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',resizeFitPocket,{passive:true});
+ // A layout observer covers WebKit rotations whose viewport events arrive late.
+ // Observe the outer device and logical display only; refreshing a list does
+ // not change their size, preventing a content/observer feedback loop.
+ if(typeof ResizeObserver!=="undefined"){
+   var device=document.querySelector(".device"),screen=document.getElementById("lcd");
+   var lastDeviceW=0,lastDeviceH=0;
+   if(device&&screen){
+     var initial=device.getBoundingClientRect();lastDeviceW=initial.width;lastDeviceH=initial.height;
+     var observer=new ResizeObserver(function(){
+       var d=device.getBoundingClientRect(),r=screen.getBoundingClientRect();
+       var changed=Math.abs(d.width-lastDeviceW)>1||Math.abs(d.height-lastDeviceH)>1;
+       lastDeviceW=d.width;lastDeviceH=d.height;
+       var needsCompact=!screen.classList.contains("pocket-compact-lcd")&&r.width>0&&r.width<300&&typeof CSS!=="undefined"&&CSS.supports("zoom","0.75");
+       if(changed||needsCompact){fitPocket(true);resizeFitPocket();}
+       else if(typeof queuePocketLayoutRefresh==="function")queuePocketLayoutRefresh();
+     });
+     observer.observe(device);observer.observe(screen);
+   }
+ }
 })();
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v103-smooth-seek-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v103__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v104-alltheme-typography-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v104__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
