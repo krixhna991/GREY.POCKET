@@ -7,7 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v100-ui-fit-web">
+<meta name="pocket-shell-version" content="v101-grid-update-notes-web">
+<script id="pocket-update-notes" type="application/json">{"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3005,7 +3006,9 @@ html.aero-display.nokia-display body .lcd #view-standby .standby-shortcuts .stan
 html.aero-display.nokia-display body .lcd #view-standby .standby-apps{width:clamp(60px,25cqw,80px);min-height:clamp(19px,7.3cqw,24px);padding:2px 5px;justify-content:center;font-size:clamp(11px,4.4cqw,15px)}
 html.aero-display.nokia-display body .lcd #view-home .home-title{padding:1px 22px;margin-bottom:1px;min-height:clamp(12px,4.7cqw,16px)}
 html.aero-display.nokia-display body .lcd #view-home #menu{gap:3px 3px;margin-right:8px}
-html.aero-display.nokia-display body .lcd #view-home #menu li{padding:1px 2px 2px;gap:1px;grid-template-rows:minmax(0,1fr) clamp(10px,3.5cqw,12px)}
+html.aero-display.nokia-display body .lcd #view-home #menu li{padding:2px 2px 5px;gap:1px;grid-template-rows:minmax(0,1fr) clamp(11px,4.15cqw,14px)}
+html.aero-display.nokia-display body .lcd #view-home #menu li .app-name{font-size:clamp(8px,3.2cqw,10.5px);line-height:1.2;font-weight:600;align-self:center;justify-self:center;-webkit-text-size-adjust:none;text-size-adjust:none}
+html.aero-display.nokia-display body .lcd #view-home #menu li.sel .app-name{font-weight:600}
 html.aero-display.nokia-display body .lcd #view-home #menu li .pocket-icon,
 html.aero-display.nokia-display body .lcd #view-home #menu li canvas{width:min(100%,40px);height:min(100%,40px);aspect-ratio:1;object-fit:contain;background-size:contain!important;background-position:center!important}
 html.aero-display.nokia-display body .lcd #view-home #menu li .pocket-icon{width:min(100%,40px);height:min(100%,40px);background-size:auto 110%!important}
@@ -4880,6 +4883,7 @@ var SET_CATEGORIES=[
 ];
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
+ JSON.parse(document.getElementById("pocket-update-notes").textContent),
  {version:100,items:["Full logical LCD fit on compact screens keeps the Home footer, Files, Gallery, Music and storage panels visible.","Compact portrait/landscape controls and emoji keys fit; dynamic Home status labels stay readable.","To-do rows fit fully; Classic/Aero selection and compact Nokia quick-menu labels align.","Visual caret stays on its intended wrapped line while moving up or down.","Open lists refresh on resize; hidden file pickers do not ghost through the bezel. Web only."]},
  {version:99,items:["Web stability update: robust saved-state recovery without resetting valid data.","Fixed damaged bookmark and calendar time handling; edit invalid dates safely.","Notes title editing tolerates malformed saved titles.","Aero proportions and all five themes retained; APK unchanged."]},
  {version:97,items:["Matched Aero Home, Apps, Music and storage proportions to the approved concept.","Original glossy storage artwork and larger controls."]},
@@ -4903,11 +4907,12 @@ var POCKET_RELEASE_NOTES=[
  {version:74,items:["New: System Version opens installed release notes.","What's New is available offline, even without an update check."]},
  {version:73,items:["Categorized Settings, About and live storage meter.","Notes cursor, letter selection, Select All and smarter headlines.","Minimal Home, optional labels and aligned icons.","Improved music player and richer internal Color themes.","Color theme defaults on new installs.","Shorter update check notifications."]}
 ];
-var releaseNotesOpen=false,releaseNotesIndex=0;
-function renderReleaseNotes(){var entry=POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===90?"V2.6 WEB":entry.version===88?"V2.5.4 WEB":entry.version===87?"V2.5.3 WEB":entry.version===86?"V2.5.2 WEB":entry.version===85?"V2.5.1 WEB":entry.version===84?"V2.5 WEB":entry.version===83?"V2.4.3 WEB":entry.version===82?"V2.4.2 WEB":entry.version===81?"V2.4.1 WEB":entry.version===80?"V2.4 WEB":entry.version===79?"V2.3":entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
-function openReleaseNotes(){releaseNotesOpen=true;releaseNotesIndex=0;$("release-notes-overlay").hidden=false;renderReleaseNotes();sfx("open");}
-function closeReleaseNotes(){releaseNotesOpen=false;$("release-notes-overlay").hidden=true;sfx("back");}
-function releaseNotesPress(btn){if(btn==="b"||btn==="menu"||btn==="select"){closeReleaseNotes();return;}if(btn==="left"||btn==="right"){releaseNotesIndex=(releaseNotesIndex+(btn==="right"?1:-1)+POCKET_RELEASE_NOTES.length)%POCKET_RELEASE_NOTES.length;renderReleaseNotes();sfx("move");}else if(btn==="up"||btn==="down"){$("release-notes-items").scrollTop+=(btn==="down"?1:-1)*24;sfx("move");}}
+var releaseNotesOpen=false,releaseNotesIndex=0,pendingReleaseNotes=null;
+function renderReleaseNotes(){var entry=pendingReleaseNotes||POCKET_RELEASE_NOTES[releaseNotesIndex],list=$("release-notes-items");$("release-notes-version").textContent=entry.version===90?"V2.6 WEB":entry.version===88?"V2.5.4 WEB":entry.version===87?"V2.5.3 WEB":entry.version===86?"V2.5.2 WEB":entry.version===85?"V2.5.1 WEB":entry.version===84?"V2.5 WEB":entry.version===83?"V2.4.3 WEB":entry.version===82?"V2.4.2 WEB":entry.version===81?"V2.4.1 WEB":entry.version===80?"V2.4 WEB":entry.version===79?"V2.3":entry.version===78?"V2.2":entry.version===77?"V2.1":entry.version===76?"V2.0":"V"+entry.version;$("release-notes-current").textContent=pendingReleaseNotes?"UPDATE AVAILABLE":releaseNotesIndex===0?"INSTALLED VERSION":"PREVIOUS RELEASE";$("release-notes-page").textContent=pendingReleaseNotes?"":(releaseNotesIndex+1)+"/"+POCKET_RELEASE_NOTES.length;$("release-notes-overlay").setAttribute("aria-label",pendingReleaseNotes?"Incoming update release notes":"Installed release notes");$("release-notes-overlay").querySelector("footer").textContent=pendingReleaseNotes?"▲▼ SCROLL · A UPDATE · B LATER":"‹ › VERSION · ▴ ▾ SCROLL · B BACK";list.replaceChildren();entry.items.forEach(function(item){var li=document.createElement("li");li.textContent=item;list.append(li)});list.scrollTop=0;}
+function openReleaseNotes(){pendingReleaseNotes=null;releaseNotesOpen=true;releaseNotesIndex=0;$("release-notes-overlay").hidden=false;renderReleaseNotes();sfx("open");}
+function openPendingReleaseNotes(entry){if(!entry||current!=="settings")return;pendingReleaseNotes=entry;releaseNotesOpen=true;releaseNotesIndex=0;$("release-notes-overlay").hidden=false;renderReleaseNotes();sfx("open");}
+function closeReleaseNotes(){pendingReleaseNotes=null;releaseNotesOpen=false;$("release-notes-overlay").hidden=true;sfx("back");}
+function releaseNotesPress(btn){if(pendingReleaseNotes){if(btn==="a"){closeReleaseNotes();window.pocketApplyPreparedUpdate();return;}if(btn==="b"||btn==="menu"||btn==="select"){closeReleaseNotes();return;}if(btn==="up"||btn==="down"){$("release-notes-items").scrollTop+=(btn==="down"?1:-1)*24;sfx("move");}return;}if(btn==="b"||btn==="menu"||btn==="select"){closeReleaseNotes();return;}if(btn==="left"||btn==="right"){releaseNotesIndex=(releaseNotesIndex+(btn==="right"?1:-1)+POCKET_RELEASE_NOTES.length)%POCKET_RELEASE_NOTES.length;renderReleaseNotes();sfx("move");}else if(btn==="up"||btn==="down"){$("release-notes-items").scrollTop+=(btn==="down"?1:-1)*24;sfx("move");}}
 
 function setCategoryIcon(pattern){var svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),path=document.createElementNS("http://www.w3.org/2000/svg","path"),d="";svg.setAttribute("viewBox","0 0 10 7");svg.setAttribute("class","set-cat-icon");svg.setAttribute("shape-rendering","crispEdges");svg.setAttribute("aria-hidden","true");pattern.forEach((row,y)=>Array.from(row).forEach((v,x)=>{if(v==="X")d+="M"+x+" "+y+"h1v1h-1z"}));path.setAttribute("d",d);svg.append(path);return svg;}
 function settingsRoot(reset){setCategory=-1;setSel=-1;setOffset=0;if(reset)setCategorySel=0;drawSettings();}
@@ -4946,8 +4951,8 @@ function drawSettings(){
     hi?"Error report export karo; personal data nahi.":"Export an error report without personal data."];
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
   $("set-version-val").textContent=isGlossTheme(theme)?"v2.6.1 ›":"v2.6.1 ▶";
-  $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A RESTART ▶":"A CHECK ▶";
-  $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A restarts the app; saved files stay.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[setSel]||"";
+  $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A WHAT'S NEW ▶":"A CHECK ▶";
+  $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A shows what is new; review before restart.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[setSel]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
   if(typeof syncPickerLabels==="function")syncPickerLabels();
 }
@@ -16139,9 +16144,19 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v100-ui-fit-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v100__",ROOT).href;
-var updateBusy=false;window.pocketUpdateReady=false;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v101-grid-update-notes-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v101__",ROOT).href;
+var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
+var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
+function incomingRelease(html,build){
+ var m=html.match(/<script id="pocket-update-notes" type="application\/json">([\s\S]*?)<\/script>/);
+ try{var entry=JSON.parse(m&&m[1]);if(entry&&entry.version===build&&Array.isArray(entry.items)&&entry.items.length>0&&entry.items.length<=30&&entry.items.every(x=>typeof x==="string"&&x.trim()&&x.length<=500))return entry;}catch(e){}
+ return {version:build,items:["Release notes are unavailable for this build.","You can update now or return and update later."]};
+}
+window.pocketApplyPreparedUpdate=function(){
+ if(!window.pocketUpdateReady||!preparedRelease)return;
+ if(typeof flushNoteSave==="function")flushNoteSave();if(typeof musicSaveResume==="function")musicSaveResume();location.reload();
+};
 window.pocketHomeUpdate=function(available){
  ["standby-update-badge","apps-update-badge"].forEach(function(id){var n=$(id);if(n)n.hidden=!available;});
 };
@@ -16164,7 +16179,9 @@ async function detectUpgrade(){
    if(!navigator.serviceWorker.controller)return false;
    var keys=await caches.keys();
    var next=keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE);
-   for(var k of next){var c=await caches.open(k),v=await c.match(ROOT);if(v){var h=await v.text();if(h.includes("pocket-shell-version")&&Number((h.match(/name="pocket-shell-version" content="v(\d+)/)||[])[1])>=79&&!h.includes('content="'+VERSION+'"')){window.pocketUpdateReady=true;window.pocketHomeUpdate(true);if(typeof current!=="undefined"&&current==="settings")drawSettings();return true;}}}
+   var newest=null;
+   for(var k of next){var c=await caches.open(k),v=await c.match(ROOT);if(v){var h=await v.text(),build=Number((h.match(/name="pocket-shell-version" content="v(\d+)/)||[])[1]);if(build>installedBuild&&(!newest||build>newest.version))newest=incomingRelease(h,build);}}
+   if(newest){preparedRelease=newest;window.pocketUpdateReady=true;window.pocketHomeUpdate(true);if(typeof current!=="undefined"&&current==="settings")drawSettings();return true;}
  }catch(e){}
  return false;
 }
@@ -16173,13 +16190,13 @@ if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("contro
 });
 window.pocketCheckSoftware=async function(){
  if(window.PocketAndroid){sysToast("GREY.POCKET v2.6.1 · OFFLINE APK");return}
- if(window.pocketUpdateReady){if(typeof flushNoteSave==="function")flushNoteSave();if(typeof musicSaveResume==="function")musicSaveResume();location.reload();return}
+ if(window.pocketUpdateReady&&preparedRelease){openPendingReleaseNotes(preparedRelease);return}
  if(updateBusy)return;
  if(!navigator.onLine){updateToast("OFFLINE · TRY AGAIN",1200);return}
  updateBusy=true;updateToast("CHECKING FOR UPDATE…",9000);
  try{
   var reg=await navigator.serviceWorker.getRegistration();if(!reg)throw Error("missing worker");await reg.update();
-  for(var i=0;i<18;i++){if(await detectUpgrade()){updateToast("UPDATE READY · A RESTART",1500);return;}if(!reg.installing&&!reg.waiting&&i>2)break;await new Promise(r=>setTimeout(r,350));}
+  for(var i=0;i<18;i++){if(await detectUpgrade()){$("sys-toast").hidden=true;if(current==="settings"&&SET_ROWS[setSel]==="software")openPendingReleaseNotes(preparedRelease);else updateToast("UPDATE READY · ABOUT",1500);return;}if(!reg.installing&&!reg.waiting&&i>2)break;await new Promise(r=>setTimeout(r,350));}
   updateToast("UP TO DATE",1200);
  }catch(e){updateToast("CHECK UNAVAILABLE",1300)}
  finally{updateBusy=false;if(current==="settings")drawSettings()}
