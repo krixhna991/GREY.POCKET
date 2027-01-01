@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v105-camera-reader-web">
-<script id="pocket-update-notes" type="application/json">{"version": 105, "items": ["Camera starts with a lightweight camera stream immediately when opened, waits for the first real preview frame and avoids duplicate camera requests after switching apps or flipping the camera.", "Clear permission/warming/retry states with photo import still available. Camera is released outside the app.", "Reader SELECT: Saved bookmarks and highlights now open on their own clean, opaque screen in all five themes; empty messages and navigation keep their proper spacing.", "Web only. Existing saved data, offline access and Android APK are unchanged."]}</script>
+<meta name="pocket-shell-version" content="v106-weather-notes-web">
+<script id="pocket-update-notes" type="application/json">{"version": 106, "items": ["Weather: fresh, verified device location; explicit Celsius and UTC weather observation time. Old-location readings cannot appear as the current temperature. Accurate \u00b0C/\u00b0F conversion and stale/location/service status.", "Notes: padded and aligned word/character counter and cursor-mode label in every theme. Empty body and title caret starts at the real insertion point, not after the placeholder.", "Web only. Previous camera/Reader fixes, offline saves and Android APK unchanged."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3232,6 +3232,18 @@ html body .lcd #hl-overlay #hl-hint{flex:0 0 auto}
 #cam-video{position:absolute;width:1px;height:1px;top:0;left:0;opacity:0;pointer-events:none;object-fit:cover}
 </style>
 
+<style id="pocket-weather-notes-v106">
+html body .lcd #standby-weather,html body .lcd #standby-wx-text{white-space:nowrap;overflow:hidden}
+html body .lcd #standby-wx-text{text-overflow:ellipsis;max-width:100%}
+html body .lcd #note-editor .note-count{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;
+ padding:2px 6px;margin:1px 0 0;align-items:center;min-width:0;box-sizing:border-box;line-height:1.15
+}
+html body .lcd #note-editor #note-count{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .lcd #note-editor #note-kb-mode{min-width:0;text-align:right;white-space:nowrap}
+html body .lcd #note-paper .np-placeholder{padding-inline-start:4px;pointer-events:none;user-select:none}
+</style>
+
 </head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -4175,7 +4187,7 @@ function firstPressBoot(){
   if(soundOn)unlockAudio();
   if($("grey-boot"))$("grey-boot").hidden=true;
   bootPlayed=true;
-  if(typeof refreshHomeWeather==="function")setTimeout(function(){if(current==="standby")refreshHomeWeather(true)},700);
+  if(typeof refreshHomeWeather==="function")setTimeout(function(){if(current==="standby")refreshHomeWeather(false)},700);
   /* data pakka rakho: browser purani save khud saaf na kare (APK/web dono) */
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   if(soundOn){sfx("boot");suppressSfxUntil=Date.now()+240}
@@ -4412,7 +4424,7 @@ en:{homeHint:"A OPEN · START SOUND ",readerKeys:"◀▶ PAGE · START WORD · B
  dinoOver:"PRESS A - RUN AGAIN",dinoStart:"PRESS A, JUMP!",snakeOver:"PRESS A - PLAY AGAIN",
  dayparts:{morning:"MORNING",day:"DAY",evening:"EVENING",night:"NIGHT",midnight:"MIDNIGHT"},
  setTitle:"SETTINGS",setLang:"LANGUAGE",setSound:"SOUND",setTheme:"THEME",setTest:"SOUND TEST",setTemp:"TEMP UNIT",
- tempNote:"Village weather will show in this unit — °C or °F, your pick.",
+ tempNote:"Home and Village weather use your chosen °C or °F.",
  testVal:"PRESS A ▶",testNote:"Press A for a loud tik-tik. No sound? Check silent switch + volume.",
  testDone:"TIK-TIK! Heard it? If not, check the silent switch.",
  soundNote:"Choose Aero (Aero theme), Click, Soft, Snap, Beep, Classic or Off.",
@@ -5050,6 +5062,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 105, "items": ["Camera starts with a lightweight camera stream immediately when opened, waits for the first real preview frame and avoids duplicate camera requests after switching apps or flipping the camera.", "Clear permission/warming/retry states with photo import still available. Camera is released outside the app.", "Reader SELECT: Saved bookmarks and highlights now open on their own clean, opaque screen in all five themes; empty messages and navigation keep their proper spacing.", "Web only. Existing saved data, offline access and Android APK are unchanged."]},
  {"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]},
  {"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]},
  {"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]},
@@ -10633,24 +10646,26 @@ var village={timer:0,preview:null,frame:0};
 function realDayPart(){return villagePhaseAt(new Date())}
 function dayPart(){return village.preview||realDayPart()}
 
-/* ---------- MAUSAM: geolocation (ek baar puchega) + Open-Meteo (free, bina key) ----------
-   Net/location na mile toh nakli mausam kabhi nahi: purana cached mausam
-   "PURANA" nishan ke saath, warna seedha "WEATHER: NET CHAHIYE".
-   Location mana kar diya toh baar-baar nahi puchega — Village mein ▲
-   dabane par hi phir puchega. Coordinates 3 decimal tak hi save hote hain. */
-var WX_STALE_MS=30*60*1000;
-var weatherState={status:"idle",tempC:null,code:null,isDay:true,
-  lat:null,lon:null,fetchedAt:0,fetching:false,asking:false};
-(function(){ /* purana cached mausam pehle se load, offline mein bhi dikhe */
-  var c=store.get("weather.cache",null);
-  if(c&&isFinite(c.tempC)&&isFinite(c.lat)&&isFinite(c.lon)&&isFinite(c.fetchedAt)){
-    weatherState.tempC=c.tempC;weatherState.code=c.code;
-    weatherState.isDay=c.isDay!==false;
-    weatherState.lat=c.lat;weatherState.lon=c.lon;
-    weatherState.fetchedAt=c.fetchedAt;weatherState.status="ok";
-  }
+/* Actual model weather, only from a recently verified device location.
+   Send coarse (~1km) coordinates; keep old data labelled, not current. */
+var WX_STALE_MS=30*60*1000,WX_LOC_MS=15*60*1000,WX_RETRY_MS=5*60*1000;
+var WX_CODES=[0,1,2,3,45,48,51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99];
+var weatherState={status:"idle",tempC:null,code:null,isDay:true,lat:null,lon:null,accuracy:null,
+ fetchedAt:0,observedAt:0,lastPositionAt:0,locationVerified:false,fetching:false,asking:false};
+var wxSeq=0,wxAbort=null,wxPermission="unknown";
+function wxCoordinates(lat,lon){return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180}
+function wxTemperature(t){return Number.isFinite(t)&&t>=-100&&t<=70}
+function wxKnown(){return wxTemperature(weatherState.tempC)&&WX_CODES.includes(weatherState.code)}
+(function(){
+ var c=store.get("weather.cache",null);
+ if(c&&wxTemperature(c.tempC)&&WX_CODES.includes(c.code)&&wxCoordinates(c.lat,c.lon)&&Number.isFinite(c.fetchedAt)&&c.fetchedAt>0){
+  Object.assign(weatherState,{tempC:c.tempC,code:c.code,isDay:c.isDay!==false,lat:c.lat,lon:c.lon,
+   accuracy:Number.isFinite(c.accuracy)?c.accuracy:null,fetchedAt:c.fetchedAt,
+   observedAt:Number.isFinite(c.observedAt)&&c.observedAt>0?c.observedAt:c.fetchedAt,status:"cached"});
+ }
 })();
-function wxStale(){return !weatherState.fetchedAt||Date.now()-weatherState.fetchedAt>WX_STALE_MS}
+function wxStale(){return !wxKnown()||!weatherState.locationVerified||weatherState.status!=="ok"||
+ navigator.onLine===false||!weatherState.observedAt||Date.now()-weatherState.observedAt>WX_STALE_MS||weatherState.observedAt>Date.now()+15*60000}
 function fmtTemp(tempC){ /* Settings wali unit mein; andar hamesha °C save rehta hai */
   var v=tempUnit==="F"?tempC*9/5+32:tempC;
   return Math.round(v)+"°"+tempUnit;
@@ -10669,10 +10684,13 @@ function wxKind(code){
 function weatherLabel(code,isDay){
   var hi=lang==="hi";
   if(code===0)return isDay?(hi?"DHUP":"SUNNY"):(hi?"SAAF RAAT":"CLEAR");
-  if(code===1||code===2)return hi?"HALKE BADAL":"PARTLY CLOUDY";
+  if(code===1)return hi?"ZYADATAR SAAF":"MOSTLY CLEAR";
+  if(code===2)return hi?"HALKE BADAL":"PARTLY CLOUDY";
   if(code===3)return hi?"BADAL":"CLOUDY";
   if(code===45||code===48)return hi?"KOHRA":"FOG";
   if(code===51||code===53||code===55)return hi?"HALKI BARISH":"DRIZZLE";
+  if(code===56||code===57)return hi?"THANDI BOONDEIN":"FREEZING DRIZZLE";
+  if(code===66||code===67)return hi?"JAMTI BARISH":"FREEZING RAIN";
   if(code===71||code===73||code===75||code===77||code===85||code===86)return hi?"BARF":"SNOW";
   if(code===95)return hi?"BIJLI-BARISH":"THUNDER";
   if(code===96||code===99)return hi?"OLE":"HAIL";
@@ -10742,149 +10760,155 @@ function drawWxIcon(kind,target){
   }
 }
 function wxAgeText(){
-  var mins=Math.max(1,Math.round((Date.now()-weatherState.fetchedAt)/60000));
-  if(mins<60)return mins+tr("wxMinAgo");
-  var hrs=Math.round(mins/60);
-  if(hrs<24)return hrs+tr("wxHourAgo");
-  return Math.round(hrs/24)+tr("wxDayAgo");
+ var mins=Math.max(0,Math.round((Date.now()-(weatherState.observedAt||weatherState.fetchedAt))/60000));
+ if(mins<60)return mins+tr("wxMinAgo");var hrs=Math.round(mins/60);return hrs<24?hrs+tr("wxHourAgo"):Math.round(hrs/24)+tr("wxDayAgo");
 }
 var homeWxNext=0;
-function renderHomeWeather(){
-  var node=$("standby-wx-text");if(!node)return;
-  var known=Number.isFinite(weatherState.tempC)&&Number.isFinite(weatherState.code);
-  var stale=wxStale()||weatherState.status==="offline"||navigator.onLine===false;
-  var label,kind="unknown";
-  if(known){
-    kind=weatherState.code===0&&!weatherState.isDay?"moon":wxKind(weatherState.code);
-    var shortLabel=weatherLabel(weatherState.code,weatherState.isDay);
-    if(shortLabel==="PARTLY CLOUDY")shortLabel="PARTLY CLD";
-    label=fmtTemp(weatherState.tempC)+" "+shortLabel+(stale?" · OLD":"");
-  }else if(weatherState.asking||weatherState.fetching||weatherState.status==="loading")label=lang==="hi"?"MAUSAM LOAD...":"WEATHER LOADING";
-  else if(navigator.onLine===false)label=lang==="hi"?"MAUSAM OFFLINE":"WEATHER OFFLINE";
-  else if(weatherState.status==="denied")label=lang==="hi"?"VILLAGE: LOCATION":"WX: VILLAGE LOCATION";
-  else label=lang==="hi"?"MAUSAM: LOCATION":"WEATHER: LOCATION";
-  if(theme==="aero"&&!known&&!weatherState.asking&&!weatherState.fetching&&navigator.onLine!==false)label=lang==="hi"?"LOCATION CHAHIYE":weatherState.status==="denied"?"LOCATION OFF":"LOCATION NEEDED";
-  setText(node,label);drawWxIcon(kind,"standby-wx-icon");
+function wxStatusLabel(compact){
+ var hi=lang==="hi",s=weatherState.status;
+ if(navigator.onLine===false||s==="offline")return "WX OFFLINE";
+ if(weatherState.asking)return compact?"LOC WAIT":hi?"LOCATION CHECK…":"LOCATING…";
+ if(weatherState.fetching)return compact?"WX LOAD":hi?"MAUSAM LOAD…":"WX LOADING…";
+ if(s==="denied")return compact?"LOC OFF":hi?"LOCATION BAND":"LOCATION OFF";
+ if(s==="inaccurate")return compact?"LOC RETRY":hi?"LOCATION GALAT":"LOCATION INEXACT";
+ if(s==="geoUnavailable")return compact?"LOC RETRY":hi?"LOCATION NAHI MILI":"LOCATION UNAVAILABLE";
+ if(s==="service")return compact?"WX RETRY":hi?"MAUSAM NAHI MILA":"WX UNAVAILABLE";
+ if(s==="oldData")return "WX DATA OLD";
+ return compact?"LOC NEEDED":hi?"LOCATION CHAHIYE":"LOCATION NEEDED";
 }
+function wxDisplayKind(){return weatherState.code<=1&&!weatherState.isDay?"moon":wxKind(weatherState.code)}
+function wxSuffix(){
+ if(!weatherState.locationVerified||navigator.onLine===false)return "LAST LOC";
+ if(wxStale())return lang==="hi"?"PURANA":"OLD";
+ return weatherState.accuracy>5000?"APPROX":"";
+}
+function renderHomeWeather(){
+ var n=$("standby-wx-text");if(!n)return;
+ var label,compact,full,kind="unknown";
+ if(wxKnown()){
+  kind=wxDisplayKind();var temp=fmtTemp(weatherState.tempC),cond=weatherLabel(weatherState.code,weatherState.isDay),suffix=wxSuffix();
+  var short=({"PARTLY CLOUDY":"PARTLY CLD","MOSTLY CLEAR":"M CLEAR","FREEZING DRIZZLE":"FZ DRIZZLE","FREEZING RAIN":"FZ RAIN","ZYADATAR SAAF":"SAAF"})[cond]||cond;
+  full=temp+" "+cond+(suffix?" · "+suffix:"");label=temp+" "+short+(suffix?" · "+suffix:"");
+  compact=suffix?temp+" · "+suffix:temp+" "+short.split(" ").pop();
+ }else{full=label=wxStatusLabel(false);compact=wxStatusLabel(true)}
+ setText(n,label);if(n.clientWidth>0&&n.scrollWidth>n.clientWidth+1)setText(n,compact);
+ n.title=full+(wxKnown()?" · Open-Meteo model weather":" · Village ↑ to retry");n.setAttribute("aria-label",n.title);
+ drawWxIcon(kind,"standby-wx-icon");
+}
+function wxNeedsRefresh(){return wxStale()||!weatherState.lastPositionAt||Date.now()-weatherState.lastPositionAt>WX_LOC_MS}
 function refreshHomeWeather(force){
-  renderHomeWeather();
-  if(document.hidden||navigator.onLine===false||weatherState.fetching||weatherState.asking)return;
-  if(store.get("weather.geoDenied",false)&&weatherState.lat===null)return;
-  if(!wxStale()&&weatherState.status==="ok")return;
-  if(!force&&Date.now()<homeWxNext)return;
-  if(weatherState.lat===null&&!userPressed)return;
-  // Retry network failures at most every five minutes; use the same coarse-location weather service.
-  homeWxNext=Date.now()+5*60*1000;
-  ensureWeather(false);
+ renderHomeWeather();
+ if(document.hidden||navigator.onLine===false||weatherState.asking||weatherState.fetching)return;
+ if(!force&&(Date.now()<homeWxNext||!wxNeedsRefresh()))return;
+ if(!userPressed&&wxPermission!=="granted")return;
+ ensureWeather(false,force);
 }
 function renderWeather(){
-  renderHomeWeather();
-  var txt=$("village-weather-text"),note=$("village-wx-note");
-  if(!txt||!note)return;
-  var noteText="";
-  if(weatherState.tempC!==null&&weatherState.code!==null){
-    drawWxIcon(wxKind(weatherState.code));
-    setText(txt,fmtTemp(weatherState.tempC)+" · "+
-      weatherLabel(weatherState.code,weatherState.isDay));
-    if(wxStale()||weatherState.status==="offline"||navigator.onLine===false)
-      noteText=tr("wxStale")+" · "+wxAgeText();
-  }else{
-    drawWxIcon("unknown");
-    if(weatherState.status==="loading"||weatherState.asking)
-      setText(txt,tr("wxLoading"));
-    else if(weatherState.status==="denied"){
-      setText(txt,tr("wxDenied"));noteText=tr("wxAskAgain");
-    }else setText(txt,lang==="hi"?"NET CHAHIYE":"NO INTERNET");
-  }
-  setText(note,noteText);note.hidden=!noteText;
+ renderHomeWeather();var txt=$("village-weather-text"),note=$("village-wx-note");if(!txt||!note)return;
+ var msg="";
+ if(wxKnown()){
+  drawWxIcon(wxDisplayKind());setText(txt,fmtTemp(weatherState.tempC)+" · "+weatherLabel(weatherState.code,weatherState.isDay));
+  var suffix=wxSuffix();msg=suffix?suffix+(wxStale()?" · "+wxAgeText()+" · ▲ RETRY":" · OPEN-METEO"):"OPEN-METEO";
+  txt.title="Open-Meteo model weather · "+(wxStale()?"last reading":"current estimate");
+ }else{
+  drawWxIcon("unknown");setText(txt,wxStatusLabel(false));if(!weatherState.asking&&!weatherState.fetching)msg="▲ RETRY";txt.title="";
+ }
+ setText(note,msg);note.hidden=!msg;
 }
-function fetchWeather(lat,lon){
-  /* mausam ke liye takreeban jagah hi kaafi hai: bhejne se pehle hi
-     coordinates 3 decimal (~100m) tak round, poori GPS precision nahi jati */
-  lat=Math.round(lat*100)/100;lon=Math.round(lon*100)/100; /* ~1km tak hi: mausam ke liye kaafi, sahi jagah bahar nahi jaati */
-  if(weatherState.fetching)return;
-  if(navigator.onLine===false){
-    weatherState.status=weatherState.tempC!==null?"offline":"nonet";
-    renderWeather();return;
-  }
-  weatherState.fetching=true;
-  if(weatherState.tempC===null){weatherState.status="loading";renderWeather()}
-  var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+
-    "&longitude="+lon+"&current=temperature_2m,weather_code,is_day&timezone=auto";
-  var ctrl=window.AbortController?new AbortController():null;
-  var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):0;
-  fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
-    if(!r.ok)throw new Error("wx "+r.status);
-    return r.json();
-  }).then(function(j){
-    clearTimeout(timer);weatherState.fetching=false;
-    var cur=j&&j.current;
-    if(!cur||!isFinite(cur.temperature_2m)||!isFinite(cur.weather_code))
-      throw new Error("wx bad data");
-    weatherState.tempC=cur.temperature_2m;
-    weatherState.code=cur.weather_code;
-    weatherState.isDay=cur.is_day!==0;
-    weatherState.lat=Math.round(lat*1000)/1000;
-    weatherState.lon=Math.round(lon*1000)/1000;
-    weatherState.fetchedAt=Date.now();weatherState.status="ok";
-    store.set("weather.cache",{tempC:weatherState.tempC,code:weatherState.code,
-      isDay:weatherState.isDay,lat:weatherState.lat,lon:weatherState.lon,
-      fetchedAt:weatherState.fetchedAt});
-    renderWeather();
-    /* auto ambient abhi bhi auto hai toh barish par BARISH track khud lage */
-    if(current==="village"&&ambientChoice===null&&
-       (wxKind(weatherState.code)==="rain"||wxKind(weatherState.code)==="thunder")&&
-       ambient.track!=="barish")startAmbient();
-  }).catch(function(){
-    clearTimeout(timer);weatherState.fetching=false;
-    weatherState.status=weatherState.tempC!==null?"offline":"nonet";
-    renderWeather();
-  });
+function wxActive(seq){return seq===wxSeq&&navigator.onLine!==false}
+function wxFailure(seq,status){
+ if(seq!==wxSeq)return;
+ weatherState.asking=false;weatherState.fetching=false;weatherState.locationVerified=false;weatherState.status=status;
+ homeWxNext=Date.now()+WX_RETRY_MS;renderWeather();
 }
-function ensureWeather(force){
-  if(weatherState.fetching||weatherState.asking)return;
-  if(navigator.onLine===false){
-    weatherState.status=weatherState.tempC!==null?"offline":"nonet";
-    renderWeather();return;
+function fetchWeather(lat,lon,accuracy,seq){
+ if(!wxActive(seq)||!wxCoordinates(lat,lon))return;
+ lat=Math.round(lat*100)/100;lon=Math.round(lon*100)/100;
+ weatherState.asking=false;weatherState.fetching=true;weatherState.status="loading";renderWeather();
+ var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+
+   "&current=temperature_2m,weather_code,is_day&temperature_unit=celsius&timezone=UTC&timeformat=unixtime";
+ var ctrl=window.AbortController?new AbortController():null,done=false;wxAbort=ctrl;
+ var timer=setTimeout(function(){
+  if(done)return;done=true;if(ctrl)ctrl.abort();if(wxActive(seq)){wxAbort=null;wxFailure(seq,"service")}
+ },10000);
+ fetch(url,ctrl?{signal:ctrl.signal,cache:"no-store"}:{cache:"no-store"}).then(function(r){
+  if(!r.ok)throw new Error("wx "+r.status);return r.json();
+ }).then(function(j){
+  if(done||!wxActive(seq))return;
+  var c=j&&j.current,u=j&&j.current_units,now=Date.now(),observed=c&&c.time*1000;
+  if(!c||!u||u.temperature_2m!=="°C"||u.time!=="unixtime"||!wxTemperature(c.temperature_2m)||
+    !WX_CODES.includes(c.weather_code)||!(c.is_day===0||c.is_day===1)||!Number.isFinite(c.time)||!Number.isFinite(observed)||
+    observed<=0||observed>now+15*60000)throw new Error("wx invalid sample");
+  done=true;clearTimeout(timer);wxAbort=null;
+  if(now-observed>WX_STALE_MS){wxFailure(seq,"oldData");return}
+  Object.assign(weatherState,{tempC:c.temperature_2m,code:c.weather_code,isDay:c.is_day===1,lat:lat,lon:lon,
+    accuracy:accuracy,fetchedAt:now,observedAt:observed,locationVerified:true,status:"ok",fetching:false});
+  homeWxNext=now+WX_RETRY_MS;
+  store.set("weather.cache",{tempC:weatherState.tempC,code:weatherState.code,isDay:weatherState.isDay,
+    lat:lat,lon:lon,accuracy:accuracy,fetchedAt:now,observedAt:observed});
+  renderWeather();
+  if(current==="village"&&ambientChoice===null&&["rain","thunder"].includes(wxKind(weatherState.code))&&ambient.track!=="barish")startAmbient();
+ }).catch(function(){if(done)return;done=true;clearTimeout(timer);if(wxActive(seq)){wxAbort=null;wxFailure(seq,"service")}});
+}
+function ensureWeather(force,refreshNow){
+ if(weatherState.asking||weatherState.fetching)return;
+ if(navigator.onLine===false){weatherState.status="offline";weatherState.locationVerified=false;renderWeather();return}
+ if(!force&&!refreshNow&&(!wxNeedsRefresh()||Date.now()<homeWxNext)){renderWeather();return}
+ if(!force&&(wxPermission==="denied"||wxPermission==="unknown"&&store.get("weather.geoDenied",false))){
+  weatherState.status="denied";weatherState.locationVerified=false;renderWeather();return;
+ }
+ var seq=++wxSeq;
+ if(!navigator.geolocation){wxFailure(seq,"geoUnavailable");return}
+ weatherState.asking=true;weatherState.locationVerified=false;weatherState.status="loading";renderWeather();
+ homeWxNext=Date.now()+WX_RETRY_MS;
+ function locate(precise){
+  if(!wxActive(seq))return;
+  var settled=false,timer=setTimeout(function(){
+   if(settled||!wxActive(seq))return;settled=true;wxFailure(seq,"geoUnavailable");
+  },precise?15000:13000);
+  function finish(){if(settled||!wxActive(seq))return false;settled=true;clearTimeout(timer);return true}
+  function fail(e){
+   if(!finish())return;
+   if(e&&e.code===1){wxPermission="denied";store.set("weather.geoDenied",true);wxFailure(seq,"denied");return}
+   if(!precise){locate(true);return}wxFailure(seq,"geoUnavailable");
   }
-  if(!force&&weatherState.tempC!==null&&!wxStale()){renderWeather();return}
-  var denied=store.get("weather.geoDenied",false);
-  if(denied&&!force){
-    if(weatherState.lat!==null)fetchWeather(weatherState.lat,weatherState.lon);
-    else{weatherState.status="denied";renderWeather()}
-    return;
+  try{navigator.geolocation.getCurrentPosition(function(pos){
+   if(!finish())return;
+   var c=pos&&pos.coords,stamp=pos&&pos.timestamp,now=Date.now();
+   var valid=c&&wxCoordinates(c.latitude,c.longitude)&&Number.isFinite(c.accuracy)&&c.accuracy>=0&&c.accuracy<=25000&&
+     Number.isFinite(stamp)&&stamp>=now-120000&&stamp<=now+30000;
+   if(!valid||c.accuracy>10000&&!precise){if(!precise){locate(true);return}wxFailure(seq,"inaccurate");return}
+   wxPermission="granted";store.set("weather.geoDenied",false);
+   weatherState.lastPositionAt=stamp;fetchWeather(c.latitude,c.longitude,c.accuracy,seq);
+  },fail,{enableHighAccuracy:precise,timeout:precise?12000:10000,maximumAge:precise?0:60000})}catch(e){fail(e)}
+ }
+ locate(false);
+}
+function watchWeatherPermission(){
+ if(!navigator.permissions||typeof navigator.permissions.query!=="function")return;
+ navigator.permissions.query({name:"geolocation"}).then(function(p){
+  function changed(){
+   var old=wxPermission;wxPermission=p.state;
+   if(p.state==="granted"){store.set("weather.geoDenied",false);if(old!=="granted"&&!document.hidden&&(current==="standby"||current==="village"))ensureWeather(false,true)}
+   else if(p.state==="denied"){store.set("weather.geoDenied",true);++wxSeq;if(wxAbort)wxAbort.abort();wxAbort=null;wxFailure(wxSeq,"denied")}
   }
-  if(!navigator.geolocation){
-    if(weatherState.lat!==null)fetchWeather(weatherState.lat,weatherState.lon);
-    else{weatherState.status="nonet";renderWeather()}
-    return;
-  }
-  weatherState.asking=true;
-  if(weatherState.tempC===null){weatherState.status="loading";renderWeather()}
-  navigator.geolocation.getCurrentPosition(function(pos){
-    weatherState.asking=false;
-    store.set("weather.geoDenied",false);
-    fetchWeather(pos.coords.latitude,pos.coords.longitude);
-  },function(err){
-    weatherState.asking=false;
-    if(err&&err.code===1){ /* mana kiya: yaad rakho, baar-baar mat pucho */
-      store.set("weather.geoDenied",true);
-      if(weatherState.lat!==null)fetchWeather(weatherState.lat,weatherState.lon);
-      else{weatherState.status="denied";renderWeather()}
-    }else if(weatherState.lat!==null)fetchWeather(weatherState.lat,weatherState.lon);
-    else{weatherState.status="nonet";renderWeather()}
-  },{timeout:8000,maximumAge:30*60*1000});
+  changed();if(p.addEventListener)p.addEventListener("change",changed);else p.onchange=changed;
+ }).catch(function(){});
 }
 window.addEventListener("online",function(){
-  if(current==="village")ensureWeather(false);
-  else if(current==="standby")refreshHomeWeather(true);
-  else if(weatherState.lat!==null&&wxStale())
-    fetchWeather(weatherState.lat,weatherState.lon);
+ if(current==="village")ensureWeather(false,true);else if(current==="standby")refreshHomeWeather(true);
 });
 window.addEventListener("offline",function(){
-  weatherState.status=weatherState.tempC!==null?"offline":"nonet";
-  renderWeather();
+ ++wxSeq;if(wxAbort)wxAbort.abort();wxAbort=null;weatherState.asking=false;weatherState.fetching=false;
+ weatherState.locationVerified=false;weatherState.status="offline";renderWeather();
 });
+var wxHiddenAt=0;
+document.addEventListener("visibilitychange",function(){
+ if(document.hidden){wxHiddenAt=Date.now();return}
+ if(!wxHiddenAt||Date.now()-wxHiddenAt<2*60000)return;wxHiddenAt=0;
+ if(current==="standby")refreshHomeWeather(true);else if(current==="village")ensureWeather(false,true);
+});
+setTimeout(watchWeatherPermission,0);
 
 /* ---------- AMBIENT: bina file ke WebAudio se bani shaant awaazein + dhunein ----------
    ◀▶ / A se track badlo. Pehle se kuch na chuna ho toh time/mausam ke
@@ -10901,7 +10925,7 @@ var ambientChoice=store.get("village.ambient",null);
 if(!AMBIENT_TRACKS.some(function(t){return t.id===ambientChoice}))ambientChoice=null;
 var ambient={track:null,gain:null,nodes:[],timers:[],step:0,noiseBuf:null};
 function autoAmbient(){
-  if(weatherState.code!==null&&
+  if(!wxStale()&&
      (wxKind(weatherState.code)==="rain"||wxKind(weatherState.code)==="thunder"))
     return "barish";
   var h=new Date().getHours();
@@ -11650,7 +11674,8 @@ function petDeviceLine(includeSound){ /* pet ko battery/awaaz ki bhi khabar hai 
   return null;
 }
 function petWeatherLine(){ /* pet ko mausam ki bhi khabar hai */
-  if(weatherState.tempC===null||weatherState.code===null)return null;
+  if(!wxKnown())return null;
+  if(wxStale())return lang==="hi"?("Aakhri mausam: "+fmtTemp(weatherState.tempC)+" ("+wxAgeText()+"). Naya mausam Village me check karo."):"Last weather: "+fmtTemp(weatherState.tempC)+" ("+wxAgeText()+"). Refresh in Village for current conditions.";
   var t=weatherState.tempC,kind=wxKind(weatherState.code),
       temp=fmtTemp(t),label=weatherLabel(weatherState.code,weatherState.isDay),
       stale=wxStale()?(lang==="hi"?" (purana mausam hai bro)":" (that's the old reading bro)"):"";
@@ -13923,14 +13948,14 @@ function renderEditor(){
     var cur=document.createElement("span");
     cur.className="note-cursor";cur.setAttribute("aria-hidden","true");
     var tail=document.createTextNode("");var selected=document.createElement("span");selected.className="note-selected-char";
-    paper.appendChild(ph);paper.appendChild(tn);paper.appendChild(cur);paper.appendChild(selected);paper.appendChild(tail);
+    paper.appendChild(tn);paper.appendChild(cur);paper.appendChild(selected);paper.appendChild(tail);paper.appendChild(ph);
     paperNodes={ph:ph,text:tn,tail:tail,cur:cur,selected:selected};
   }
   noteCaret=Math.max(0,Math.min(text.length,noteCaret));
   var end=noteSelectedChar?noteBoundary(text,noteCaret,1):noteCaret;var whole=!!(noteTitleReplace&&text),before=whole?"":text.slice(0,noteCaret),after=whole?"":text.slice(end);paperNodes.selected.textContent=whole?text:noteSelectedChar?text.slice(noteCaret,end):"";paperNodes.selected.classList.toggle("note-all-selected",whole);paperNodes.cur.style.display=noteSelectedChar||whole?"none":"";
   if(paperNodes.text.nodeValue!==before)paperNodes.text.nodeValue=before;
   if(paperNodes.tail.nodeValue!==after)paperNodes.tail.nodeValue=after;
-  var phText=text?"":titleEditing?(lang==="hi"?"Apna headline likho. Khaali = auto.":"Type your headline. Blank = auto."):tr("notePlaceholder")+" ";
+  var phText=text?"":titleEditing?(lang==="hi"?"Apna headline likho. Khaali = auto.":"Type your headline. Blank = auto."):tr("notePlaceholder");
   if(paperNodes.ph.textContent!==phText)paperNodes.ph.textContent=phText;
   paperNodes.ph.style.display=text?"none":"";
   if(!paperScrollQueued){
@@ -13944,7 +13969,7 @@ function renderEditor(){
       drawListScroll("note-scroll",paper.scrollTop,paper.clientHeight,paper.scrollHeight);
     });
   }
-  setTextCached("note-count",noteWords(text)+" "+tr("wordsWord")+" · "+Array.from(text).length+" "+tr("charsWord"));
+  var words=noteWords(text),chars=Array.from(text).length;setTextCached("note-count",words+" "+(lang!=="hi"&&words===1?"WORD":tr("wordsWord"))+" · "+chars+" "+(lang!=="hi"&&chars===1?"CHAR":tr("charsWord")));
   setTextCached("note-kb-mode",noteTitleReplace?"ALL SELECTED":noteSelectedChar?"LETTER SELECTED":noteCaretMode?"CURSOR":emojiActive()?"EMOJI ON":kbSym?tr("symLabel")+" ON":(kbCaps?tr("capsLabel")+" ON":tr("capsLabel")+" OFF"));
   setTextCached("hint-note-editor",noteTitleReplace?"DEL CLEAR · TYPE REPLACE · D-PAD CANCEL":noteSelectedChar?"DEL REMOVE · TYPE REPLACE · A CANCEL":noteCaretMode?"D-PAD MOVE · A SELECT\nSTART TITLE · SEL SAVE · HOLD B EXIT":"HOLD SEL CURSOR · HOLD DEL ALL · SEL SAVE");
   renderKb();
@@ -16208,6 +16233,7 @@ function tickClock(){
  if(pocketClockDate!==dateKey){pocketClockDate=dateKey;
  setText($("standby-date"),d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"long",year:"numeric"}).toUpperCase());
  setText($("standby-month"),d.toLocaleDateString("en-IN",{month:"short"}).toUpperCase());setText($("standby-day"),String(d.getDate()));}
+ if(current==="village"&&window.pocketReady){try{ensureWeather(false)}catch(e){if(typeof logError==="function")logError("village-weather",e)}}
  if(current==="standby"){
     if(window.pocketReady){try{scheduleHomeCapacity();refreshHomeWeather(false)}catch(e){if(typeof logError==="function")logError("home-services",e)}}
     $("standby-day").classList.toggle("has-events",typeof eventsOn==="function"&&eventsOn(localDay(d)).some(e=>!e.done));
@@ -16422,8 +16448,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v105-camera-reader-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v105__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v106-weather-notes-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v106__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
