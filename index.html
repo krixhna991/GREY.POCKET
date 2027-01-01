@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v104-alltheme-typography-web">
-<script id="pocket-update-notes" type="application/json">{"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]}</script>
+<meta name="pocket-shell-version" content="v105-camera-reader-web">
+<script id="pocket-update-notes" type="application/json">{"version": 105, "items": ["Camera starts with a lightweight camera stream immediately when opened, waits for the first real preview frame and avoids duplicate camera requests after switching apps or flipping the camera.", "Clear permission/warming/retry states with photo import still available. Camera is released outside the app.", "Reader SELECT: Saved bookmarks and highlights now open on their own clean, opaque screen in all five themes; empty messages and navigation keep their proper spacing.", "Web only. Existing saved data, offline access and Android APK are unchanged."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3207,6 +3207,31 @@ html:not(.eink):not(.color):not(.nokia-display) body .lcd::after{opacity:.78}
 html.color body .lcd::after{opacity:.52}
 </style>
 
+<style id="pocket-camera-reader-v105">
+/* Saved annotations are a standalone page, not a dimmer over the book.
+   Keep the underlying reading layout measurable for pagination, but remove
+   it visually and from pointer/focus hit testing while the saved pane is open. */
+html body .lcd #view-reader.saved-open > :is(#reading,#pdf-screen,#library){visibility:hidden;pointer-events:none}
+html body .lcd #view-reader #hl-overlay{
+ background:var(--l0)!important;isolation:isolate;overflow:hidden;
+}
+html.nokia-display body .lcd #view-reader #hl-overlay{
+ background:linear-gradient(#edf6fe,#c7dced)!important;color:#1f3b55
+}
+html.aero-display.nokia-display body .lcd #view-reader #hl-overlay{
+ background:linear-gradient(#f0f9ff,#c5e1f3)!important;color:var(--l3)
+}
+html body .lcd #hl-overlay #hl-title{flex:0 0 auto}
+html body .lcd #hl-overlay #hl-list{min-height:0}
+html body .lcd #hl-overlay #hl-list .hl-empty{
+ height:auto;min-height:0;padding:7px 5px;white-space:normal;
+ font-size:clamp(11px,4cqw,15px);line-height:1.35;
+ border:none;background:transparent;box-shadow:none;text-align:center
+}
+html body .lcd #hl-overlay #hl-hint{flex:0 0 auto}
+#cam-video{position:absolute;width:1px;height:1px;top:0;left:0;opacity:0;pointer-events:none;object-fit:cover}
+</style>
+
 </head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -3606,7 +3631,7 @@ html.color body .lcd::after{opacity:.52}
   <input class="file-input" type="file" id="backup-file" accept=".json,.greybackup,application/json" tabindex="-1" aria-hidden="true">
   <input class="file-input" type="file" id="music-file" accept="audio/*,.mp3,.m4a,.m4b,.aac,.wav,.ogg,.opus,.flac,.aif,.aiff,.caf,.amr,.webm,.wma" multiple tabindex="-1" aria-hidden="true">
   <audio id="music-audio" preload="metadata" playsinline hidden></audio>
-  <video id="cam-video" playsinline muted hidden></video>
+  <video id="cam-video" autoplay playsinline muted aria-hidden="true" tabindex="-1"></video>
 </main>
 <div class="photo-overlay" id="photo-overlay" hidden>
   <img id="photo-full" alt="GREY CAMERA photo">
@@ -4236,7 +4261,10 @@ hi:{homeHint:"A KHOLO · START AWAAZ ",readerKeys:"◀▶ PAGE · START WORD · 
  camShareHint:"Share sheet mein 'Save Image' dabao, photo gallery mein chali jayegi!",
  camLongPress:"Photo ko dabaye rakho, phir 'Save Image' chuno — gallery mein save ho jayegi.",
  camPhotoClose:"B = BAND KARO",
- camOpening:"CAMERA KHUL RAHA…<br>Permission Allow karo.",
+ camOpening:"CAMERA KHUL RAHA…",
+ camWaiting:"CAMERA KA INTEZAAR…<br>Permission Allow karo.",
+ camWarming:"PREVIEW TAIYAAR HO RAHA…",
+ camRetry:"CAMERA TAIYAAR NAHI.<br>START se retry karo.",
  camNoCam:"CAMERA NAHI KHULA.<br>A se photo import karo.",
  camDenied:"CAMERA PERMISSION BAND.<br>A se photo import karo.",
  villageHint:"A HUD · ◀▶ SOUND · START PREVIEW",petHint:"A KHILAO · B KHELO · C CHAT\nSTART SLEEP",
@@ -4369,7 +4397,10 @@ en:{homeHint:"A OPEN · START SOUND ",readerKeys:"◀▶ PAGE · START WORD · B
  camShareHint:"Tap 'Save Image' in the share sheet and the photo goes to your gallery!",
  camLongPress:"Press and hold the photo, then choose 'Save Image' to save it to your gallery.",
  camPhotoClose:"B = CLOSE",
- camOpening:"OPENING CAMERA…<br>Allow camera access.",
+ camOpening:"OPENING CAMERA…",
+ camWaiting:"WAITING FOR CAMERA…<br>Allow camera access.",
+ camWarming:"STARTING PREVIEW…",
+ camRetry:"CAMERA NOT READY.<br>Press START to retry.",
  camNoCam:"CAMERA UNAVAILABLE.<br>Press A to import a photo.",
  camDenied:"CAMERA ACCESS DENIED.<br>Press A to import a photo.",
  villageHint:"A HUD · ◀▶ SOUND · START PREVIEW",petHint:"A FEED · B PLAY · C CHAT\nSTART SLEEP",
@@ -5019,6 +5050,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]},
  {"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]},
  {"version": 102, "items": ["Music and Gallery video: theme-matched forward and backward seek effects in all five display themes.", "Distinct smooth glass Aero, classic Nokia blue, pixel Retro, crisp E-Ink and app-color animations.", "Responsive directional feedback, rapid repeat handling and reduced-motion support.", "UI click effects request an ambient audio session rather than media playback. Music, video and microphone keep their real audio roles.", "Existing media, UI and offline data retained. Web only."]},
  {"version": 101, "items": ["Aero Applications: centered icon and label spacing, consistent font baseline and more bottom padding.", "Software Update: preview the incoming release notes in a theme-matched What\u2019s New screen before restarting.", "A applies a prepared update; B returns without restarting. Saved files and offline capability are preserved.", "Web only. Android APK unchanged."]},
@@ -6939,10 +6971,10 @@ function openHlList(tab){
   if(!physicalPdf())pauseAutoOnPress();
   hlList.open=true;hlList.sel=0;hlList.offset=0;
   hlList.tab=physicalPdf()?"bookmark":tab||hlList.tab||"bookmark";
-  $("hl-overlay").hidden=false;sfx("select");renderHlList();
+  $("view-reader").classList.add("saved-open");$("hl-overlay").hidden=false;sfx("select");renderHlList();
 }
 function closeHlList(){
-  hlList.open=false;var ov=$("hl-overlay");if(ov)ov.hidden=true;
+  hlList.open=false;var ov=$("hl-overlay");if(ov)ov.hidden=true;$("view-reader").classList.remove("saved-open");
 }
 function savedTab(tab){
   if(!hlList.open)return;
@@ -6958,7 +6990,7 @@ function renderHlList(){
   $("reader-saved-bookmarks").textContent="★ BOOKMARKS "+bookmarkEntries().length;
   $("reader-saved-highlights").textContent="HIGHLIGHTS "+(pdf?0:(bookHighlights[book.id]||[]).length);
   $("hl-title").textContent="SAVED";
-  $("hl-hint").textContent=pdf?"A OPEN · DEL REMOVE · B BACK":"◀▶ TAB · A OPEN · DEL REMOVE";
+  $("hl-hint").textContent=pdf?"A OPEN · DEL REMOVE · B BACK":"◀▶ TAB · A OPEN · DEL · B BACK";
   ul.innerHTML="";
   if(!list.length){
     var empty=document.createElement("li");empty.className="hl-empty";
@@ -7733,7 +7765,14 @@ function camLoop(){
   cam.raf=requestAnimationFrame(camLoop);
   if(document.hidden||sysMenu.open)return;
   var v=$("cam-video");
-  if(v.readyState>=2&&v.videoWidth>0&&(performance.now()-(cam.lastFrameAt||0)>45)){cam.lastFrameAt=performance.now();processFrame(v,v.videoWidth,v.videoHeight);cam.frameReady=true;
+  if(v.readyState>=2&&v.videoWidth>0&&(!cam.frameReady||performance.now()-(cam.lastFrameAt||0)>45)){
+    cam.lastFrameAt=performance.now();
+    try{processFrame(v,v.videoWidth,v.videoHeight)}catch(e){
+      if(cam.videoRequestToken===cam.openToken)cameraStartupFailed(cam.openToken,false);
+      else logError("camera-frame",e);
+      return;
+    }
+    if(!cam.frameReady){cam.frameReady=true;if(cam.videoRequestToken===cam.openToken){clearTimeout(cam.startTimer);cam.videoRequestToken=null;$("cam-msg").style.display="none";cameraLoadLast(cam.openToken)}}
     if(cam.pendingShot&&cam.pendingShot.token===cam.openToken&&cam.mode==="live"){var q=cam.pendingShot;cam.pendingShot=null;clearTimeout(q.timer);capturePhoto();}
   }
 }
@@ -7788,9 +7827,8 @@ function pocketReleaseCameraVideo(){
 }
 function startCamera(){
   pocketCamResume=false;pocketCamPreviewResume=false;pocketCancelCameraMic();
-  camCancelCount();camCancelReview();clearTimeout(cam.savedChipT);$("cam-saved-chip").hidden=true;cam.optOpen=false;$("cam-opts").hidden=true;cam.adjust="zoom";loadGallery(()=>{if(current==="camera")camLastUpdate()});var camToken=++cam.openToken;cam.frameReady=false;cam.lastFrameAt=0;if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;cam.micRequest=null;cancelAnimationFrame(cam.raf);
-  if(cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}
-  $("cam-video").srcObject=null;
+  camCancelCount();camCancelReview();clearTimeout(cam.savedChipT);$("cam-saved-chip").hidden=true;cam.optOpen=false;$("cam-opts").hidden=true;cam.adjust="zoom";clearTimeout(cam.startTimer);clearTimeout(cam.lastLoadTimer);var camToken=++cam.openToken;cam.videoRequestToken=null;cam.openFailed=false;cam.frameReady=false;cam.lastFrameAt=0;if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;cam.micRequest=null;cancelAnimationFrame(cam.raf);
+  pocketReleaseCameraVideo();
   $("cam-actions").hidden=true;cam.shot=null;cam.shotUrl=null;cam.shotBlob=null;
   cam.videoBlob=null;hideCamPreview();
   $("cam-rec").hidden=true;
@@ -7804,33 +7842,71 @@ function startCamera(){
   x.fillStyle=SHADES[2];
   for(var i=0;i<160;i+=8)for(var j=0;j<96;j+=8)if((i+j)%16===0)x.fillRect(i,j,4,4);
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    cam.mode="idle";
-    camMessage(tr("camNoCam"),true);
+    cam.mode="idle";cam.openFailed=true;
+    camMessage(tr("camNoCam"),true);$("hint-camera").textContent="A IMPORT · START RETRY";syncPickerLabels();cameraLoadLast(camToken);
     return;
   }
   camMessage(tr("camOpening"),true);cam.videoRequestToken=camToken;
-  requestAnimationFrame(function(){setTimeout(function(){
-  if(current!=="camera"||camToken!==cam.openToken||document.hidden){if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cam.facing}},audio:false})
-  .then(function(stream){
-    if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;
-    if(current!=="camera"||camToken!==cam.openToken||document.hidden){stream.getTracks().forEach(function(t){t.stop()});return}
-    if(cam.stream)cam.stream.getTracks().forEach(function(t){t.stop()});
-    cam.stream=stream;cam.mode="live";cam.source="live";updateCamModeUI();
-    var v=$("cam-video");v.srcObject=stream;
-    var playback=v.play();if(playback&&playback.catch)playback.catch(function(){});$("cam-msg").style.display="none";camLoop();syncPickerLabels();
-    $("hint-camera").textContent=camHintText();
-  })
-   .catch(function(){
-    if(cam.videoRequestToken===camToken)cam.videoRequestToken=null;
-    if(current!=="camera"||camToken!==cam.openToken||document.hidden)return;
-    cam.mode="idle";
-    camMessage(tr("camDenied"),true);syncPickerLabels();
-  });
-  },0)});
+  // Request in the original user gesture, not one frame + a timeout later.
+  // The LCD consumes small frames; modest ideal dimensions avoid costly
+  // high-resolution sensor startup without strict hardware requirements.
+  cameraAcquire(camToken);
+  cam.startTimer=setTimeout(function(){
+    if(cameraOpenActive(camToken)&&!cam.stream)camMessage(tr("camWaiting"),true);
+  },2200);
+  // Never gate the first preview on a potentially large gallery read.
+  cam.lastLoadTimer=setTimeout(function(){cameraLoadLast(camToken)},1200);
+  syncPickerLabels();
+}
+function cameraOpenActive(token){
+ return token!=null&&current==="camera"&&!document.hidden&&cam.openToken===token&&cam.videoRequestToken===token;
+}
+function cameraLoadLast(token){
+ clearTimeout(cam.lastLoadTimer);cam.lastLoadTimer=0;
+ if(current!=="camera"||cam.openToken!==token)return;
+ loadGallery(function(){if(current==="camera"&&cam.openToken===token)camLastUpdate()});
+}
+function cameraStartupFailed(token,denied){
+ if(!cameraOpenActive(token))return;
+ clearTimeout(cam.startTimer);cam.videoRequestToken=null;cam.openFailed=true;cam.mode="idle";cam.frameReady=false;
+ if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;
+ pocketReleaseCameraVideo();updateCamModeUI();
+ camMessage(tr(denied?"camDenied":"camRetry"),true);
+ $("hint-camera").textContent="A IMPORT · START RETRY";syncPickerLabels();cameraLoadLast(token);
+}
+function cameraAcquire(token){
+ // getUserMedia cannot be aborted. Keep one acquisition in flight; a reopen
+ // reuses its result for the current token/facing, while a flip waits for the
+ // previous request to settle. Stale streams are always stopped.
+ if(!cameraOpenActive(token)||cam.videoAcquire)return;
+ var facing=cam.facing,req={facing:facing};cam.videoAcquire=req;
+ var acquisition;
+ try{acquisition=navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}},audio:false})}
+ catch(e){acquisition=Promise.reject(e)}
+ function nextToken(){if(cam.videoAcquire===req)cam.videoAcquire=null;return cam.videoRequestToken}
+ Promise.resolve(acquisition).then(function(stream){
+   var next=nextToken();
+   if(!cameraOpenActive(next)||cam.facing!==facing){
+     stream.getTracks().forEach(t=>t.stop());if(cameraOpenActive(next))cameraAcquire(next);return;
+   }
+   clearTimeout(cam.startTimer);pocketReleaseCameraVideo();
+   cam.stream=stream;cam.mode="live";cam.source="live";updateCamModeUI();
+   var v=$("cam-video");v.muted=true;v.playsInline=true;v.srcObject=stream;
+   camMessage(tr("camWarming"),false);$("hint-camera").textContent=camHintText();syncPickerLabels();
+   function playPreview(){try{var playback=v.play();if(playback&&playback.catch)playback.catch(function(){})}catch(e){}}
+   playPreview();camLoop();
+   // A second play attempt after metadata arrives helps mobile playback.
+   if(!cam.frameReady)v.addEventListener("loadedmetadata",function(){if(cameraOpenActive(next)&&cam.stream===stream)playPreview()},{once:true});
+   if(cameraOpenActive(next))cam.startTimer=setTimeout(function(){cameraStartupFailed(next,false)},7000);
+ }).catch(function(error){
+   var next=nextToken();
+   if(!cameraOpenActive(next))return;
+   if(cam.facing!==facing){cameraAcquire(next);return}
+   cameraStartupFailed(next,error&&["NotAllowedError","PermissionDeniedError","SecurityError"].includes(error.name));
+ });
 }
 function stopCamera(){
-  pocketCamResume=false;pocketCamPreviewResume=false;cam.videoRequestToken=null;pocketCancelCameraMic();
+  pocketCamResume=false;pocketCamPreviewResume=false;cam.videoRequestToken=null;clearTimeout(cam.startTimer);clearTimeout(cam.lastLoadTimer);pocketCancelCameraMic();
   camCancelCount();camCancelReview();clearTimeout(cam.savedChipT);$("cam-saved-chip").hidden=true;cam.optOpen=false;$("cam-opts").hidden=true;cam.openToken++;cam.frameReady=false;if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;cam.micRequest=null;
   hidePhotoOverlay();
   cancelAnimationFrame(cam.raf);
@@ -7986,7 +8062,7 @@ function pocketSuspendCamera(){
   if(cam.mode==="recording")stopRecording();
   // Review/shot/recording completion stays intact; only an active preview is reopened.
   if(cam.mode==="live"||cam.mode==="idle"&&cam.videoRequestToken!=null){
-    pocketCamResume=true;cam.openToken++;cam.videoRequestToken=null;cam.mode="idle";cam.frameReady=false;
+    pocketCamResume=true;cam.openToken++;cam.videoRequestToken=null;clearTimeout(cam.startTimer);clearTimeout(cam.lastLoadTimer);cam.mode="idle";cam.frameReady=false;
     if(cam.pendingShot)clearTimeout(cam.pendingShot.timer);cam.pendingShot=null;cam.captureBusy=false;
   }
   pocketReleaseCameraVideo();
@@ -14378,7 +14454,7 @@ function syncPickerLabels(){
   if(sig===pickerSig)return; /* badlaav na ho toh DOM mat chhuo */
   pickerSig=sig;
   [[ "pick-book-a","book-file",inLib&&libSel===-1],["pick-book-start","book-file",inLib],
-    ["pick-photo-a","photo-file",camUpload],["pick-photo-start","photo-file",camUpload&&!cam.lastId],
+    ["pick-photo-a","photo-file",camUpload],["pick-photo-start","photo-file",false],
     ["pick-music-a","music-file",musicAdd],["pick-gal-a","gal-file",galAdd],["pick-backup-a","backup-file",backupAdd]].forEach(function(e){
     var el=$(e[0]);el.classList.toggle("on",e[2]);if(e[2])el.setAttribute("for",e[1]);else el.removeAttribute("for");
   });
@@ -14842,7 +14918,7 @@ function pressTapInner(btn){
     else if(btn==="up"){cam.adjust="zoom";setCamAdjustment(1);}    /* ▲ zoom */
     else if(btn==="down"){cam.adjust="zoom";setCamAdjustment(-1);} /* ▼ brightness kam */
     else if(btn==="left"||btn==="right")toggleCamKind(); /* ◀▶ PHOTO/VIDEO */
-    else if(btn==="start"&&(cam.mode==="live"||cam.mode==="idle")){cam.facing=cam.facing==="user"?"environment":"user";startCamera();sfx("confirm");}
+    else if(btn==="start"&&(cam.mode==="live"||cam.mode==="idle")){if(!cam.openFailed)cam.facing=cam.facing==="user"?"environment":"user";startCamera();sfx("confirm");}
     else if(btn==="a"||btn==="start"){
       if(cam.kind==="video"&&cam.mode==="live")startRecording();
       else captureWithTimer(); /* A shoots, or opens the photo picker if no camera */
@@ -16234,6 +16310,7 @@ function refreshPocketLayout(){
     else if(current==="gallery"&&gal.mode==="grid"){galSig="";renderGallery();}
     else if(current==="music"){musicSig="";musicLib.signature="";renderMusic();}
     else if(current==="shortcuts")drawShortcutPicker();
+    if(current==="reader"&&hlList.open)renderHlList();
     if(recentOpen)drawRecents();
     if(sysMenu.open)drawSysMenu();
 }
@@ -16345,8 +16422,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v104-alltheme-typography-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v104__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v105-camera-reader-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v105__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
