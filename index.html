@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v107-cricket-match-web">
-<script id="pocket-update-notes" type="application/json">{"version": 107, "items": ["Cricket: complete two-innings limited-overs matches with coin toss, 1/2/5/10 overs, batting and bowling, AI opponent, legal-ball score and wickets, target chase and final result.", "Original perspective stadium with moving players, bounce and shadow, timing meters for batting/release, directional shots and defensive blocks; themed for all five LCD styles.", "START pauses; hold START for a new match. B/SELECT guarded exit; returning to Cricket resumes from pause. Offline play, previous saves and APK unchanged."]}</script>
+<meta name="pocket-shell-version" content="v108-cricket-hidpi-web">
+<script id="pocket-update-notes" type="application/json">{"version": 108, "items": ["Cricket: native high-DPI canvas resolution for crisp fonts and smooth perspective scenery on modern handheld displays.", "Refined original pixel-art player figures with realistic helmets, pads, batting/bowling poses and multi-tone team shading; clean typography and score labels across all five themes.", "Same full matches, timing and offline controls. One-over wording fixed; previous local saves and APK unchanged."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3244,12 +3244,20 @@ html body .lcd #note-editor #note-kb-mode{min-width:0;text-align:right;white-spa
 html body .lcd #note-paper .np-placeholder{padding-inline-start:4px;pointer-events:none;user-select:none}
 </style>
 
-<style id="pocket-cricket-v107">
-#view-cricket .scorebar{gap:3px;letter-spacing:0;font-family:Arial,sans-serif;font-weight:700;font-size:clamp(7px,2.65cqw,9px);line-height:1.2;white-space:nowrap}
+<style id="pocket-cricket-v108">
+#view-cricket .scorebar{
+ gap:4px;letter-spacing:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ font-weight:650;font-size:clamp(8px,3cqw,10px);line-height:1.25;white-space:nowrap;
+ text-shadow:none;-webkit-font-smoothing:antialiased
+}
 #view-cricket .scorebar>span{flex:0 0 auto;max-width:44%;overflow:hidden;text-overflow:ellipsis}
 #view-cricket .scorebar>span:nth-child(2){flex:1 1 auto;text-align:center}
-#view-cricket #hint-cricket{font-family:Arial,sans-serif;font-size:clamp(7px,2.6cqw,9px);line-height:1.2;letter-spacing:0;white-space:nowrap;text-align:center}
-#view-cricket canvas.game{min-height:0;max-width:100%;object-fit:contain;image-rendering:pixelated}
+#view-cricket #hint-cricket{
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ font-size:clamp(8px,2.8cqw,9.5px);font-weight:500;line-height:1.2;letter-spacing:0;
+ white-space:nowrap;text-align:center;text-shadow:none;-webkit-font-smoothing:antialiased
+}
+#view-cricket canvas.game{min-height:0;max-width:100%;object-fit:contain;aspect-ratio:8/5;image-rendering:auto!important}
 </style>
 </head>
 <body>
@@ -3481,7 +3489,7 @@ html body .lcd #note-paper .np-placeholder{padding-inline-start:4px;pointer-even
       <div class="view" id="view-cricket">
         <div class="scorebar" aria-label="Cricket scoreboard"><span id="cricket-score">CRICKET</span><span id="cricket-target">2 OVERS</span><span id="cricket-balls">MATCH</span></div>
         <canvas class="game" id="cricket-canvas" width="320" height="200"></canvas>
-        <div class="hint" id="hint-cricket">◀ ▶ OVERS · A NEXT</div>
+        <div class="hint" id="hint-cricket">← → OVERS · A NEXT</div>
       </div>
 
       <!-- PET -->
@@ -5069,6 +5077,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 107, "items": ["Cricket: complete two-innings limited-overs matches with coin toss, 1/2/5/10 overs, batting and bowling, AI opponent, legal-ball score and wickets, target chase and final result.", "Original perspective stadium with moving players, bounce and shadow, timing meters for batting/release, directional shots and defensive blocks; themed for all five LCD styles.", "START pauses; hold START for a new match. B/SELECT guarded exit; returning to Cricket resumes from pause. Offline play, previous saves and APK unchanged."]},
  {"version": 106, "items": ["Weather: fresh, verified device location; explicit Celsius and UTC weather observation time. Old-location readings cannot appear as the current temperature. Accurate \u00b0C/\u00b0F conversion and stale/location/service status.", "Notes: padded and aligned word/character counter and cursor-mode label in every theme. Empty body and title caret starts at the real insertion point, not after the placeholder.", "Web only. Previous camera/Reader fixes, offline saves and Android APK unchanged."]},
  {"version": 105, "items": ["Camera starts with a lightweight camera stream immediately when opened, waits for the first real preview frame and avoids duplicate camera requests after switching apps or flipping the camera.", "Clear permission/warming/retry states with photo import still available. Camera is released outside the app.", "Reader SELECT: Saved bookmarks and highlights now open on their own clean, opaque screen in all five themes; empty messages and navigation keep their proper spacing.", "Web only. Existing saved data, offline access and Android APK are unchanged."]},
  {"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]},
@@ -5147,7 +5156,7 @@ function drawSettings(){
     storage:hi?"File type ke hisab se storage dekho.":"View storage by file type."
   };
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
-  $("set-version-val").textContent=(window.PocketAndroid?"v2.6.1":"WEB 107")+(isGlossTheme(theme)?" ›":" ▶");
+  $("set-version-val").textContent=(window.PocketAndroid?"v2.6.1":"WEB 108")+(isGlossTheme(theme)?" ›":" ▶");
   $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A WHAT'S NEW ▶":"A CHECK ▶";
   $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A shows what is new; review before restart.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[SET_ROWS[setSel]]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
@@ -12503,7 +12512,7 @@ function drawPet(){
 }
 
 
-/* ================= CRICKET — Full perspective match v107 ================= */
+/* ================= CRICKET — Full perspective match v108 ================= */
 /* GREY.POCKET Cricket: deterministic local match engine.
  * Pure state + input + time; no DOM, storage, audio, timers, or network.
  * All deliveries are legal; no extras, super overs, or real team data.
@@ -12936,12 +12945,13 @@ function drawPet(){
   });
 });
 
-/* GREY.POCKET cricket • original low-resolution perspective renderer.
+/* GREY.POCKET cricket • original high-density retro perspective renderer.
    No DOM, no timers, no random side effects: draw consumes model state only.
    Coordinate system: 320 x 200, near/far depth with screen-scale geometry. */
 (function (root) {
   "use strict";
   var W = 320, H = 200, WORLD_H = 164;
+  var drawingDpr=1, smoothGeometry=true;
   var BASE = ["#f2f0ba","#8cc6ed","#3a9350","#243a55"];
   var clamp = function(v,lo,hi){return Math.max(lo,Math.min(hi,v));};
   var num = function(v,d){return typeof v === "number" && isFinite(v) ? v : d;};
@@ -12987,35 +12997,48 @@ function drawPet(){
       mono:mono
     };
   }
+  // Align fills to physical pixels, not an enlarged 320px raster. Geometry
+  // stays in the same logical LCD coordinates at every device scale.
+  function snap(v){return Math.round(v*drawingDpr)/drawingDpr;}
   function rect(c,x,y,w,h,col) {
     if(w<=0||h<=0)return;
-    c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
+    var xx=snap(x),yy=snap(y);
+    c.fillStyle=col;c.fillRect(xx,yy,Math.max(1/drawingDpr,snap(x+w)-xx),Math.max(1/drawingDpr,snap(y+h)-yy));
   }
   function poly(c,pts,col) {
     if(!pts.length)return;
-    c.fillStyle=col;c.beginPath();c.moveTo(Math.round(pts[0][0]),Math.round(pts[0][1]));
-    for(var i=1;i<pts.length;i++)c.lineTo(Math.round(pts[i][0]),Math.round(pts[i][1]));
+    c.fillStyle=col;c.beginPath();c.moveTo(snap(pts[0][0]),snap(pts[0][1]));
+    for(var i=1;i<pts.length;i++)c.lineTo(snap(pts[i][0]),snap(pts[i][1]));
     c.closePath();c.fill();
   }
   function line(c,x1,y1,x2,y2,col,w) {
-    c.strokeStyle=col;c.lineWidth=w||1;c.beginPath();c.moveTo(Math.round(x1)+.5,Math.round(y1)+.5);c.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);c.stroke();
+    c.strokeStyle=col;c.lineWidth=Math.max(.6,w||1);
+    c.beginPath();c.moveTo(snap(x1),snap(y1));c.lineTo(snap(x2),snap(y2));c.stroke();
   }
   function oval(c,x,y,rx,ry,col) {
     if(rx<=0||ry<=0)return;
-    c.fillStyle=col;c.beginPath();c.ellipse(Math.round(x),Math.round(y),Math.max(.5,rx),Math.max(.5,ry),0,0,Math.PI*2);c.fill();
+    c.fillStyle=col;c.beginPath();c.ellipse(snap(x),snap(y),Math.max(.35,rx),Math.max(.35,ry),0,0,Math.PI*2);c.fill();
+  }
+  function rounded(c,x,y,w,h,r,col) {
+    if(w<=0||h<=0)return;
+    if(!smoothGeometry||!c.roundRect){rect(c,x,y,w,h,col);return;}
+    c.fillStyle=col;c.beginPath();c.roundRect(snap(x),snap(y),snap(w),snap(h),r);c.fill();
   }
   function text(c,v,x,y,size,col,align,bold,maxW) {
-    c.font=(bold?"bold ":"")+size+"px system-ui,Arial,sans-serif";
+    // Native screen typography remains clean even in the Retro theme; the
+    // small block-art accents are geometry, never a rasterized pixel font.
+    var fs=size<10?size+.35:size;
+    c.font=(bold?"600 ":"400 ")+fs+"px Arial, system-ui, sans-serif";
     c.fillStyle=col;c.textAlign=align||"left";c.textBaseline="middle";
     var t=String(v==null?"":v);
     if(maxW&&c.measureText(t).width>maxW) {
       while(t.length>1&&c.measureText(t+"…").width>maxW)t=t.slice(0,-1);
       t+="…";
     }
-    c.fillText(t,Math.round(x),Math.round(y));
+    c.fillText(t,snap(x),snap(y));
   }
   function shadeRect(c,x,y,w,h,color,edge) {
-    rect(c,x,y,w,h,edge);rect(c,x+1,y+1,w-2,h-2,color);
+    rounded(c,x,y,w,h,2.5,edge);rounded(c,x+1,y+1,w-2,h-2,1.7,color);
   }
   function project(x,z) {
     z=clamp(z,-.07,1.22);
@@ -13044,16 +13067,20 @@ function drawPet(){
     // Pixel crowd banks, with rows and gangways, deterministic color pattern.
     for(var row=0;row<4;row++){
       var yy=32+row*5;
-      for(var x=3;x<W-3;x+=5){
+      for(var x=3;x<W-3;x+=6){
         if(Math.floor(x/40)%2===1&&x%40<8)continue;
-        var n=((x*17+row*31)^(x>>2))%9,col=n<3?p.dark:n<6?p.light:p.mid;
-        rect(c,x,yy+(n%2),2,2,col);
+        var n=((x*17+row*31)^(x>>2))%9,col=n<3?mix(p.dark,p.stand,.20):n<6?p.light:p.mid;
+        if(p.mono){rect(c,x,yy+(n%2),1.5,1.5,col);}
+        else {
+          oval(c,x+.8,yy+(n%2)+.6,.8,.75,col);
+          rounded(c,x-.4,yy+(n%2)+1.2,2.4,1.2,.4,mix(col,p.stand,.25));
+        }
       }
     }
     // Pavilion sight screen; two floodlight gantries.
     shadeRect(c,112,23,96,28,p.panel,p.dark);
     rect(c,115,26,90,16,p.deep);
-    text(c,"GREY  STADIUM",160,34,9,p.light,"center",true,84);
+    text(c,"GREY STADIUM",160,34,9.5,p.light,"center",true,84);
     for(var s=0;s<2;s++){
       var xx=s?291:29;
       line(c,xx,4,xx,52,p.dark,2);
@@ -13105,57 +13132,141 @@ function drawPet(){
     if(!broken)line(c,x-spread-1,y-h,x+spread+1,y-h,p.dark,2*s);
     else {line(c,x+6*s,y-h-4*s,x+11*s,y-h-1*s,p.dark,1.5*s);line(c,x-9*s,y-h+3*s,x-6*s,y-h+6*s,p.dark,1.5*s);}
   }
-  function person(c,p,x,z,team,role,action,progress,flip) {
-    var a=project(x,z),s=a.s*(role==="fielder"?.88:1.02);
-    var col=team===0?p.user:p.cpu, trim=team===0?p.userLight:p.cpuLight;
-    var face=flip?-1:1, step=action==="run"?Math.sin(progress*23)*4:action==="hit"?2:0;
+  // Articulated pocket-scale athletes: hand-drawn geometric silhouettes,
+  // athletic stance, shaded uniforms, caps/helmets and actual cricket equipment.
+  // Shape and joint coordinates are logical pixels, with depth-scaled limbs.
+  function person(c,p,x,z,team,role,action,progress,flip,holdBall) {
+    var a=project(x,z),s=a.s*(role==="fielder"?.92:1.12);
+    var col=role==="umpire"?p.white:team===0?p.user:p.cpu, trim=role==="umpire"?mix(p.white,p.dark,.23):team===0?p.userLight:p.cpuLight;
+    var shadow=mix(col,p.dark,.54),midtone=mix(col,trim,.29),rim=mix(col,trim,.57);
+    var outline=mix(p.dark,col,.15),pad=mix(p.white,p.light,.10),padShade=mix(p.white,p.dark,.24);
+    var face=flip?-1:1, running=action==="run",swing=action==="hit"?clamp(progress,0,1):0;
+    var release=action==="release", cycle=running?Math.sin(progress*23):0;
+    var crouch=role==="keeper"?4:role==="fielder"&&action==="ready"?2:role==="batter"?1:0;
+    var lean=release?face*(2+Math.sin(progress*Math.PI)*1.5):running?face*1.4:role==="batter"?face*(-.6+swing):0;
+    function P(xx,yy){return [a.x+xx*s,a.y+yy*s];}
     function r(xx,yy,w,h,color){rect(c,a.x+xx*s,a.y+yy*s,w*s,h*s,color);}
+    function q(pts,color){poly(c,pts.map(function(pt){return P(pt[0],pt[1]);}),color);}
+    function o(xx,yy,rx,ry,color){oval(c,a.x+xx*s,a.y+yy*s,rx*s,ry*s,color);}
     function l(x1,y1,x2,y2,color,w){line(c,a.x+x1*s,a.y+y1*s,a.x+x2*s,a.y+y2*s,color,w*s);}
-    oval(c,a.x+1,a.y,8.0*s,2.3*s,p.grassDark);
-    // Legs and boots with contrasting pixel trouser stripe.
-    if(role==="keeper"){r(-4,-8,4,7,col);r(1,-8,4,7,col);}
-    else{
-      l(-3,-11,-4-step,-2,p.dark,4);l(3,-11,3+step,-2,p.dark,4);
-      l(-3,-10,-4-step,-3,trim,2.5);l(3,-10,3+step,-3,trim,2.5);
+    function limb(pts,width,main,hi) {
+      c.strokeStyle=outline;c.lineWidth=(width+1.25)*s;c.lineCap="round";c.lineJoin="round";
+      c.beginPath();var start=P(pts[0][0],pts[0][1]);c.moveTo(start[0],start[1]);
+      for(var i=1;i<pts.length;i++){var pt=P(pts[i][0],pts[i][1]);c.lineTo(pt[0],pt[1]);}c.stroke();
+      c.strokeStyle=main;c.lineWidth=width*s;c.stroke();
+      if(hi){c.strokeStyle=hi;c.lineWidth=Math.max(.6,width*.30)*s;c.stroke();}
     }
-    r(-6-step,-2,5,2,p.dark);r(2+step,-2,5,2,p.dark);
-    // Torso shadow, shoulders, jersey and cap.
-    r(-6,-22,12,12,p.dark);r(-5,-21,10,10,col);
-    r(-4,-20,2,7,trim);r(-4,-12,8,1,p.white);
-    r(-4,-29,8,7,p.dark);r(-3,-29,6,6,p.skin);
-    r(-4,-31,8,3,col);r(-5,-28,10,2,trim);r(1,-25,2,2,p.skinShade);
-    if(role==="batter"){
-      // Front protection and a clearly readable bat silhouette.
-      r(-5-step,-10,4,8,p.dark);r(-4-step,-9,2,6,p.white);
-      r(2+step,-10,4,8,p.dark);r(3+step,-9,2,6,p.white);
-      var swing=action==="hit"?clamp(progress,0,1):0;
-      var handX=face*(5+3*swing),handY=-16-3*swing;
-      l(-face*4,-19,handX,handY,p.dark,4);l(-face*4,-18,handX,handY,col,2.5);
-      r(handX-2,handY-2,4,4,p.white);
-      var endX=face*(9+15*swing),endY=-3-27*swing;
-      l(handX,handY,endX,endY,p.dark,4.9);l(handX,handY,endX,endY,p.pitchLight,3.0);
-    }else if(role==="bowler"){
-      var arm=action==="release"?-20+Math.sin(progress*6)*5:action==="run"?-12+step:-10;
-      l(-4,-18,-8,-12-step,p.dark,4);l(-4,-18,-8,-12-step,col,2.2);
-      l(5,-18,8,arm,p.dark,4);l(5,-18,8,arm,col,2.2);
-      r(6,arm-2,4,4,p.skin);
-      if(action==="run"||action==="ready")r(7,arm-1,3,3,p.ball);
-    }else if(role==="keeper"){
-      l(-5,-18,-7,-9,p.dark,4);l(5,-18,7,-9,p.dark,4);
-      r(-9,-10,5,4,p.white);r(5,-10,5,4,p.white);
+    // Soft but compact contact shadow, widened for an athletic split stance.
+    o(1,0,9.7,2.1,mix(p.grassDark,p.dark,.12));
+    var hipY=-13+crouch*.55;
+    var leftX=-4-cycle*4-swing*2, rightX=5+cycle*4+swing*2;
+    var leftKnee=-4-cycle*2.5-swing*1.3,rightKnee=4+cycle*2.5+swing*1.2;
+    // Thigh, bent knee and lower leg; the contrasting edge is actual textile
+    // shading rather than two flat sticks.
+    limb([[-3.1,hipY],[leftKnee,-7.2],[leftX,-1.8]],4.5,role==="umpire"?p.dark:shadow,role==="umpire"?p.badge:midtone);
+    limb([[3.1,hipY],[rightKnee,-7.8],[rightX,-1.8]],4.6,role==="umpire"?p.dark:col,role==="umpire"?p.badge:midtone);
+    // Football-style boot silhouette is avoided; short cricket shoes with sole.
+    q([[leftX-3.3,-2.4],[leftX+2.3,-2.4],[leftX+3.3,-.4],[leftX-3.4,.0]],outline);
+    q([[leftX-2.5,-2.0],[leftX+1.9,-2.0],[leftX+2.5,-.8],[leftX-2.8,-.7]],p.white);
+    q([[rightX-2.1,-2.4],[rightX+3.3,-2.3],[rightX+4.0,-.6],[rightX-2.3,0]],outline);
+    q([[rightX-1.6,-2.0],[rightX+2.6,-2.0],[rightX+3.3,-.8],[rightX-1.6,-.7]],p.white);
+    // Shoulder/neck/waist are sloped and tapered; 3-tone shirt panels.
+    var shoulderY=-26+crouch,waistY=hipY;
+    q([[lean-5.7,shoulderY+1.0],[lean-2.6,shoulderY-1.1],[lean+2.3,shoulderY-1.1],[lean+6.1,shoulderY+1.5],
+       [lean+6.2,shoulderY+7],[4.2,waistY+1.5],[-4.4,waistY+1.5],[lean-6.0,shoulderY+6]],outline);
+    q([[lean-4.6,shoulderY+1.1],[lean+.2,shoulderY-.35],[lean+5.0,shoulderY+2],
+       [lean+4.8,shoulderY+7],[3.5,waistY+.65],[-3.6,waistY+.65],[lean-4.8,shoulderY+6]],col);
+    q([[lean-4.4,shoulderY+1.4],[lean-.8,shoulderY+.4],[lean-1.6,waistY-.4],
+       [-3.7,waistY+.3],[lean-4.7,shoulderY+5.9]],midtone);
+    q([[lean+3.1,shoulderY+1.2],[lean+5,shoulderY+2],[lean+4.7,shoulderY+7],[3.5,waistY+.5],[1.6,waistY+.4]],shadow);
+    // Side stitching, collar and small chest number/crest.
+    l(lean-4.4,shoulderY+2,lean-3.6,shoulderY+5,rim,.9);
+    q([[lean-1.7,shoulderY-.3],[lean+1.8,shoulderY-.3],[lean+.1,shoulderY+2.4]],trim);
+    r(lean-3.4,shoulderY+4.6,1.8,1.35,p.white);
+    r(-3.6,waistY-.3,7.1,1.15,shadow);
+    // Neck and face with jaw, nose and helmet/cap deliberately layered.
+    var hx=lean+face*.5,hy=shoulderY-5.1;
+    r(hx-1.7,hy+3.0,3.4,3.0,p.skinShade);
+    o(hx,hy,4.25,4.65,outline);
+    q([[hx-3.4,hy-2.7],[hx+2.7,hy-3.0],[hx+3.8*face,hy+.3],[hx+2.7*face,hy+3.3],
+       [hx-1.5*face,hy+4],[hx-3.4*face,hy+1.3]],p.skin);
+    o(hx-face*2.1,hy+.8,1.0,1.4,p.skinShade);
+    q([[hx+face*1.4,hy+.2],[hx+face*4.0,hy+.7],[hx+face*2.5,hy+1.65]],p.skin);
+    if(s>.62){
+      r(hx+face*1.5-.45,hy-.7,.9,.65,outline);
+      l(hx+face*.3,hy+2.2,hx+face*2.0,hy+2.65,p.skinShade,.55);
+    }
+    var helmet=role==="batter"||role==="keeper";
+    if(helmet){
+      o(hx-face*.2,hy-2.1,4.7,3.25,outline);
+      o(hx-face*.4,hy-2.45,4.05,2.6,col);
+      q([[hx-face*4.0,hy-2.8],[hx-face*2.2,hy-4.3],[hx+face*1.2,hy-4.2],[hx+face*.3,hy-3.25]],rim);
+      l(hx-face*3.7,hy-.5,hx+face*5.2,hy-.4,outline,1.25);
+      l(hx+face*4.5,hy-.3,hx+face*4.3,hy+3.5,outline,.85);
+      l(hx+face*4.3,hy+3.5,hx+face*.3,hy+4.2,outline,.85);
+      l(hx+face*2.4,hy+1.4,hx+face*4.0,hy+1.6,p.white,.55);
     }else{
-      l(-5,-18,-7,-11-step,p.dark,3);l(5,-18,7,-11+step,p.dark,3);
-      r(-8,-12-step,3,3,p.skin);r(6,-12+step,3,3,p.skin);
+      o(hx-face*.3,hy-2.5,4.3,2.6,outline);
+      o(hx-face*.55,hy-2.8,3.9,2.05,role==="umpire"?p.dark:col);
+      l(hx-face*3.5,hy-.9,hx+face*5,hy-.8,role==="umpire"?p.deep:shadow,1.7);
+      l(hx-face*2.7,hy-2.9,hx-face*.7,hy-4.0,rim,.85);
+    }
+    if(role==="batter"){
+      // Sculpted pads with seam/ridges, handle and broad willow blade.
+      function battingPad(knee,foot){
+        q([[knee-2.7,-8.9],[knee+2.6,-8.9],[foot+2.4,-1.9],[foot-2.4,-1.9]],outline);
+        q([[knee-2.0,-8.1],[knee+1.8,-8.1],[foot+1.8,-2.5],[foot-1.8,-2.5]],pad);
+        l(knee-.95,-7.6,foot-.8,-2.8,padShade,.7);
+        l(knee+.75,-7.6,foot+.85,-2.8,padShade,.7);
+        l(knee-1.8,-5.9,knee+1.7,-5.9,shadow,.55);
+      }
+      battingPad(leftKnee,leftX);battingPad(rightKnee,rightX);
+      var handX=face*(7+3*swing),handY=shoulderY+9-5*swing;
+      var elbowA=[lean-face*7.0,shoulderY+6.8],elbowB=[lean+face*7.2,shoulderY+5.0];
+      limb([[lean-face*4.4,shoulderY+2.6],elbowA,[handX-face*.8,handY+.7]],3.25,shadow,midtone);
+      limb([[lean+face*4.5,shoulderY+2.5],elbowB,[handX,handY]],3.45,col,midtone);
+      o(handX-face*.9,handY+.35,2.3,2.25,outline);o(handX-face*.8,handY,1.7,1.65,p.white);
+      o(handX+face*.9,handY-1.1,2.2,2.15,outline);o(handX+face*.85,handY-1.25,1.7,1.65,p.white);
+      // Bat is a slim wrapped handle and broad tapered blade, not a stick.
+      var endX=face*(11+14*swing),endY=-3-27*swing,dx=endX-handX,dy=endY-handY,len=Math.max(1,Math.hypot(dx,dy));
+      var bladeStart=[handX+dx*.36,handY+dy*.36],nx=-dy/len,ny=dx/len;
+      l(handX,handY,bladeStart[0],bladeStart[1],outline,2.2);
+      l(handX,handY,bladeStart[0],bladeStart[1],trim,1.05);
+      q([[bladeStart[0]+nx*1.4,bladeStart[1]+ny*1.4],[endX+nx*2.8,endY+ny*2.8],
+         [endX-nx*2.8,endY-ny*2.8],[bladeStart[0]-nx*1.4,bladeStart[1]-ny*1.4]],outline);
+      q([[bladeStart[0]+nx*.8,bladeStart[1]+ny*.8],[endX+nx*2.15-dx/len*.7,endY+ny*2.15-dy/len*.7],
+         [endX-nx*2.0-dx/len*.7,endY-ny*2.0-dy/len*.7],[bladeStart[0]-nx*.8,bladeStart[1]-ny*.8]],p.pitchLight);
+      l(bladeStart[0]+nx*.5,bladeStart[1]+ny*.5,endX+nx*.7-dx/len,endY+ny*.7-dy/len,p.pitchDark,.55);
+    }else if(role==="bowler"){
+      var armPhase=clamp(progress,0,1),arc=release?Math.sin(armPhase*Math.PI):0;
+      var rightHand=[lean+7+face*2*arc,shoulderY+10-(release?21*arc:running?cycle*4:0)];
+      var leftHand=[lean-7,shoulderY+10+(running?cycle*4:release?3:0)];
+      limb([[lean-4.6,shoulderY+2], [lean-7.3,shoulderY+7+cycle*2],leftHand],3.35,shadow,midtone);
+      limb([[lean+4.7,shoulderY+2], [lean+7.7,release?shoulderY-4*arc:shoulderY+6-cycle*2],rightHand],3.5,col,midtone);
+      o(leftHand[0],leftHand[1],1.55,1.8,p.skinShade);o(rightHand[0],rightHand[1],1.7,1.95,p.skin);
+      if(running||action==="ready"||holdBall){o(rightHand[0]+1.25,rightHand[1]-.65,1.9,1.9,outline);o(rightHand[0]+1.25,rightHand[1]-.65,1.55,1.55,p.ball);}
+    }else if(role==="keeper"){
+      var lh=[lean-8.0,shoulderY+13],rh=[lean+8.0,shoulderY+13];
+      limb([[lean-4.3,shoulderY+2],[lean-6.3,shoulderY+7],lh],3.3,shadow,midtone);
+      limb([[lean+4.3,shoulderY+2],[lean+6.3,shoulderY+7],rh],3.4,col,midtone);
+      o(lh[0],lh[1],3.2,2.5,outline);o(lh[0]-.4,lh[1]-.25,2.5,1.9,p.white);
+      o(rh[0],rh[1],3.2,2.5,outline);o(rh[0]-.4,rh[1]-.25,2.5,1.9,p.white);
+    }else{
+      var lh=[lean-7.8,shoulderY+12+cycle*3],rh=[lean+7.8,shoulderY+12-cycle*3];
+      limb([[lean-4.3,shoulderY+2],[lean-6.2,shoulderY+7],lh],3.2,shadow,midtone);
+      limb([[lean+4.3,shoulderY+2],[lean+6.2,shoulderY+7],rh],3.25,col,midtone);
+      o(lh[0],lh[1],1.5,1.6,p.skinShade);o(rh[0],rh[1],1.5,1.6,p.skin);
     }
   }
   function drawBall(c,p,x,z,height) {
     var a=project(x,z),r=clamp(1.65+a.s*.9,1.7,3.2);
-    oval(c,a.x,a.y+1,r*1.15,Math.max(1,r*.45),p.grassDark);
+    oval(c,a.x,a.y+1,r*1.18,Math.max(.8,r*.40),mix(p.grassDark,p.dark,.17));
     var y=a.y-height*a.s;
-    rect(c,a.x-r-1,y-r+1,r*2+2,r*2-1,p.dark);
-    rect(c,a.x-r+1,y-r,r*2-1,r*2+1,p.ball);
-    rect(c,a.x-r+1,y-r+1,1.1,2,p.white);
-    line(c,a.x,y-r+1,a.x+r-1,y+r-1,p.white,.8);
+    oval(c,a.x,y,r+.45,r+.45,p.dark);
+    oval(c,a.x,y,r,r,p.ball);
+    oval(c,a.x-r*.26,y-r*.27,r*.64,r*.60,mix(p.ball,p.light,.18));
+    line(c,a.x-r*.38,y-r*.82,a.x+r*.62,y+r*.51,p.white,.58);
+    oval(c,a.x-r*.48,y-r*.38,.50,.50,p.white);
   }
   function lengthName(k){return ["YORKER","GOOD","SHORT"][clamp(Math.round(num(k,1)),0,2)];}
   function aimName(k){return k<0?"LEG":k>0?"OFF":"STRAIGHT";}
@@ -13177,7 +13288,7 @@ function drawPet(){
     var bowlerAction=phase==="runup"?"run":phase==="delivery"?"release":phase==="result"&&bowling&&t<.42?"release":"ready";
     var runStart=bowling?-.035:1.13;
     var actualBowler=phase==="runup"?lerp(runStart,bowlerZ,t):phase==="ready"?runStart:bowlerZ;
-    ents.push({x:bowling?-.12:.07,z:actualBowler,team:fieldTeam,role:"bowler",action:bowlerAction,progress:t});
+    ents.push({x:bowling?-.12:.07,z:actualBowler,team:fieldTeam,role:"bowler",action:bowlerAction,progress:t,holdBall:bowling&&phase==="delivery"});
     var hit=(phase==="delivery"&&(g.shotDir!==null&&g.shotDir!==undefined||g.blocking))||phase==="result"&&g.lastResult&&!g.lastResult.wicket&&(!bowling||t>.43);
     ents.push({x:.14,z:batterZ,team:batTeam,role:"batter",action:hit?"hit":"ready",progress:hit?Math.max(.4,t):t,flip:bowling});
     ents.push({x:-.11,z:keeperZ,team:fieldTeam,role:"keeper",action:"ready",progress:t});
@@ -13190,14 +13301,7 @@ function drawPet(){
     ents.push({z:.88,wicket:true,broken:broken&&bowling},{z:.08,wicket:true,broken:broken&&!bowling});
     ents.sort(function(a,b){return b.z-a.z;}).forEach(function(e){
       if(e.wicket){wicket(c,p,e.z,e.broken);return;}
-      if(e.role==="umpire"){
-        var a=project(e.x,e.z);
-        oval(c,a.x,a.y,5*a.s,1.8*a.s,p.grassDark);
-        rect(c,a.x-3*a.s,a.y-12*a.s,6*a.s,11*a.s,p.dark);
-        rect(c,a.x-5*a.s,a.y-23*a.s,10*a.s,12*a.s,p.white);
-        rect(c,a.x-3*a.s,a.y-29*a.s,6*a.s,7*a.s,p.skin);
-        rect(c,a.x-5*a.s,a.y-29*a.s,10*a.s,3*a.s,p.dark);
-      }else person(c,p,e.x,e.z,e.team,e.role,e.action,e.progress,e.flip);
+      person(c,p,e.x,e.z,e.team,e.role,e.action,e.progress,e.flip,e.holdBall);
     });
     function flight(progress,len,lane){
       progress=clamp(progress,0,1.18);
@@ -13217,7 +13321,6 @@ function drawPet(){
         var b=[.86,.63,.44][clamp(Math.round(num(g.length,1)),0,2)],lane=num(g.aim,0);
         var a=project(lane*.10,lerp(bowlerZ,batterZ,b));
         oval(c,a.x,a.y,7*a.s,3*a.s,p.dark);oval(c,a.x,a.y,5*a.s,2*a.s,p.light);oval(c,a.x,a.y,2*a.s,1*a.s,p.dark);
-        drawBall(c,p,-.09,bowlerZ,18+Math.sin(t*Math.PI)*7);
       }else{
         // At ideal timing, the pitched delivery physically reaches the bat.
         var ideal=clamp(num(g.ideal,num(g.duration,1000)*.8)/Math.max(1,num(g.duration,1000)),.35,.95);
@@ -13261,20 +13364,24 @@ function drawPet(){
       rect(c,cursor,y-1,1,h+2,p.light);
       text(c,phase==="runup"?"RUN-UP":(bowling?"RELEASE ZONE":"HIT ZONE"),160,184,8.5,p.dark,"center",true,128);
     }else{
-      text(c,phase==="ready"?"READY":phase==="result"?"BALL COMPLETE":"MATCH",160,173,9,p.dark,"center",true,95);
+      text(c,phase==="ready"?"READY":phase==="result"?"BALL COMPLETE":"MATCH",160,173,9.5,p.dark,"center",true,95);
     }
     var hint=phase==="ready"?(bowling?"← → LINE   ▲▼ LENGTH   A START":"← ↑ → SHOT DIRECTION   A START"):
       phase==="runup"?"WATCH THE RUN-UP":
       phase==="delivery"?(bowling?"A RELEASE AT MARKER":"A HIT   ·   ▼ BLOCK AT MARKER"):
       phase==="result"?"A NEXT BALL":phase==="inningsBreak"?"A NEXT INNINGS":phase==="matchOver"?"A NEW MATCH":"A SELECT";
-    text(c,hint,160,194,9,p.dark,"center",true,306);
+    text(c,hint,160,194,9.6,p.dark,"center",true,306);
   }
   function boxed(c,p,title,sub,x,y,w,h) {
-    rect(c,x+3,y+3,w,h,p.deep);
-    shadeRect(c,x,y,w,h,p.panel,p.dark);
-    rect(c,x+1,y+1,w-2,23,p.deep);
-    text(c,title,x+w/2,y+12,13,p.light,"center",true,w-14);
-    if(sub)text(c,sub,x+w/2,y+35,10,p.dark,"center",false,w-14);
+    rounded(c,x+2.5,y+3,w,h,5,mix(p.deep,p.dark,.18));
+    rounded(c,x,y,w,h,5,p.dark);
+    rounded(c,x+1,y+1,w-2,h-2,4,p.panel);
+    if(smoothGeometry&&c.roundRect){
+      c.save();c.beginPath();c.roundRect(x+1,y+1,w-2,h-2,4);c.clip();
+      rect(c,x+1,y+1,w-2,23,p.deep);c.restore();
+    }else rect(c,x+1,y+1,w-2,23,p.deep);
+    text(c,title,x+w/2,y+12,14,p.light,"center",true,w-14);
+    if(sub)text(c,sub,x+w/2,y+35,11,p.dark,"center",false,w-14);
   }
   function choiceRow(c,p,choices,selected,x,y,w,h) {
     var n=choices.length,gap=5,ww=(w-gap*(n-1))/n;
@@ -13282,14 +13389,14 @@ function drawPet(){
       var left=x+i*(ww+gap),active=i===selected;
       shadeRect(c,left,y,ww,h,active?p.dark:p.panel,p.dark);
       if(active)rect(c,left+2,y+2,ww-4,2,p.mid);
-      text(c,label,left+ww/2,y+h/2,11.5,active?p.light:p.dark,"center",true,ww-5);
+      text(c,label,left+ww/2,y+h/2,12,active?p.light:p.dark,"center",true,ww-5);
     });
   }
   function summary(c,p,g,phase) {
     if(phase==="setup"){
       boxed(c,p,"GREY CRICKET","Choose match length",35,31,250,133);
       var choices=[1,2,5,10],selected=num(g.settings&&g.settings.selection,choices.indexOf(num(g.overs,g.settings&&g.settings.overs||2)));if(selected<0)selected=1;
-      choiceRow(c,p,choices.map(function(i){return i+" OV";}),selected,48,82,224,31);
+      choiceRow(c,p,choices.map(function(i){return i===1?"1 OVER":i+" OV";}),selected,48,82,224,31);
       text(c,"Two innings  •  Bat & bowl",160,127,10,p.dark,"center",false,225);
       text(c,"← → SELECT LENGTH      A CONFIRM",160,150,9,p.dark,"center",true,232);
     }else if(phase==="toss"){
@@ -13330,7 +13437,7 @@ function drawPet(){
     var b=String(r.kind||"").toLowerCase(),tone=r.wicket?p.dark:num(r.runs,0)>=4?p.good:p.panel;
     shadeRect(c,94,24,132,36,p.panel,p.deep);
     rect(c,95,25,130,17,tone);
-    text(c,label,160,33,11,r.wicket?p.light:p.dark,"center",true,125);
+    text(c,label,160,33,11.8,r.wicket?p.light:p.dark,"center",true,125);
     text(c,secondary||((num(r.runs,0)===1?"1 RUN":num(r.runs,0)+" RUNS")+(b==="dot"?" · DOT":"")),160,50,9,p.dark,"center",true,124);
   }
   function paused(c,p,guard) {
@@ -13338,13 +13445,39 @@ function drawPet(){
     boxed(c,p,"PAUSED",guard||"Match progress retained",72,62,176,76);
     text(c,"START  RESUME",160,116,11,p.dark,"center",true,164);
   }
+  var stadiumCache=null;
+  function staticStadium(c,p,theme,palette) {
+    // One small native-size backing only, regenerated for palette/theme/DPR;
+    // avoid redrawing seats, roof and field texture on every animation frame.
+    var key=theme+"|"+drawingDpr+"|"+(Array.isArray(palette)?palette.join(","):BASE.join(","));
+    if(!stadiumCache||stadiumCache.key!==key){
+      try{
+        var cv=typeof OffscreenCanvas!=="undefined"?new OffscreenCanvas(Math.round(W*drawingDpr),Math.round(H*drawingDpr)):
+          typeof document!=="undefined"?document.createElement("canvas"):null;
+        if(cv){
+          cv.width=Math.round(W*drawingDpr);cv.height=Math.round(H*drawingDpr);
+          var back=cv.getContext("2d");back.setTransform(drawingDpr,0,0,drawingDpr,0,0);
+          back.lineCap=smoothGeometry?"round":"butt";back.lineJoin=smoothGeometry?"round":"miter";
+          rect(back,0,0,W,H,p.bg);stadium(back,p);
+          stadiumCache={key:key,canvas:cv};
+        }
+      }catch(e){stadiumCache=null;}
+    }
+    if(stadiumCache&&stadiumCache.key===key){c.drawImage(stadiumCache.canvas,0,0,W,H);return;}
+    rect(c,0,0,W,H,p.bg);stadium(c,p);
+  }
   function draw(ctx,g,palette,options) {
     if(!ctx||!g)return;
-    var c=ctx, p=colors(palette,options&&options.theme||options&&options.name||"color");
+    var c=ctx, theme=options&&options.theme||options&&options.name||"color",p=colors(palette,theme);
+    drawingDpr=clamp(num(options&&options.dpr,num(c.canvas&&c.canvas.width,320)/320),1,3);
+    smoothGeometry=theme!=="retro";
     c.save();
-    c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;
-    rect(c,0,0,W,H,p.bg);
-    stadium(c,p);matchScene(c,p,g);hud(c,p,g);
+    c.setTransform(drawingDpr,0,0,drawingDpr,0,0);
+    c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
+    c.lineCap=smoothGeometry?"round":"butt";c.lineJoin=smoothGeometry?"round":"miter";
+    if("fontKerning" in c)c.fontKerning="normal";
+    if("textRendering" in c)c.textRendering="geometricPrecision";
+    staticStadium(c,p,theme,palette);matchScene(c,p,g);hud(c,p,g);
     var phase=g.phase||"setup";
     if(phase==="setup"||phase==="toss"||phase==="tossResult"||phase==="choice"||phase==="inningsBreak"||phase==="matchOver"){
       c.save();c.globalAlpha=.27;rect(c,0,0,W,WORLD_H,p.deep);c.restore();
@@ -13409,7 +13542,7 @@ function updateCricketBar(){
   if(!g||!g.scores)return;
   var active=g.scores[g.battingTeam]||g.scores[0],pre=["setup","toss","tossResult"].includes(g.phase);
   var left=pre?"CRICKET":(g.battingTeam===0?"YOU ":"CPU ")+active.runs+"/"+active.wickets;
-  var mid=pre?(g.overs+" OVERS"):(g.target==null?"INN "+(g.innings+1):"TGT "+g.target);
+  var mid=pre?(g.overs+(g.overs===1?" OVER":" OVERS")):(g.target==null?"INN "+(g.innings+1):"TGT "+g.target);
   var rr=active.balls?(active.runs*6/active.balls).toFixed(1):"0.0";
   var right=pre?"MATCH":cricketOvers(active.balls)+"/"+g.overs+" · RR "+rr;
   if(g.phase==="matchOver"){left="YOU "+g.scores[0].runs+"/"+g.scores[0].wickets;mid=g.winner===-1?"TIE":g.winner===0?"WIN":"LOSS";right="CPU "+g.scores[1].runs+"/"+g.scores[1].wickets}
@@ -13417,13 +13550,13 @@ function updateCricketBar(){
   var hint;
   if(g.guardMsg&&performance.now()<g.guardUntil)hint=g.guardMsg;
   else if(g.paused)hint="START RESUME · B HOME";
-  else if(g.phase==="setup")hint="◀ ▶ OVERS · A NEXT";
-  else if(g.phase==="toss"||g.phase==="tossResult")hint="◀ ▶ CHOOSE · A OK";
+  else if(g.phase==="setup")hint="← → OVERS · A NEXT";
+  else if(g.phase==="toss"||g.phase==="tossResult")hint="← → CHOOSE · A OK";
   else if(g.phase==="inningsBreak")hint="A NEXT INNINGS · B HOME";
   else if(g.phase==="matchOver")hint="A NEW MATCH · B HOME";
   else if(g.phase==="result")hint="A NEXT BALL · START PAUSE";
-  else if(g.battingTeam===0)hint=g.phase==="ready"?"◀ ▲ ▶ AIM · A BALL":"A HIT · ▼ BLOCK · ◀ ▲ ▶ AIM";
-  else hint=g.phase==="ready"?"◀ ▶ LINE · ▲ ▼ LENGTH · A GO":"A RELEASE IN ZONE";
+  else if(g.battingTeam===0)hint=g.phase==="ready"?"← ↑ → AIM · A BALL":"A HIT · ↓ BLOCK · ← ↑ → AIM";
+  else hint=g.phase==="ready"?"← → LINE · ↑ ↓ LENGTH · A GO":"A RELEASE IN ZONE";
   setText($("hint-cricket"),hint);
 }
 function cricketUpdateEvents(){
@@ -13460,12 +13593,18 @@ function cricketPress(btn){
     cricketUpdateEvents();drawCricket();
   });
 }
+/* Keep the 320×200 logical scene; rasterize at native handset density rather
+   than magnifying the original 320-pixel bitmap. Cap at 3x for mobile memory. */
+function cricketDpr(){return Math.max(1,Math.min(3,Math.ceil(Number(window.devicePixelRatio)||1)))}
 function drawCricket(){
-  if(!cricketCv){cricketCv=$("cricket-canvas");cricketCtx=cricketCv.getContext("2d")}
+  if(!cricketCv)cricketCv=$("cricket-canvas");
+  if(!cricketCtx)cricketCtx=cricketCv.getContext("2d");
   if(!cricketCtx)return;
-  cricketRenderSig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg].join("|");
+  var dpr=cricketDpr(),w=320*dpr,h=200*dpr;
+  if(cricketCv.width!==w||cricketCv.height!==h){cricketCv.width=w;cricketCv.height=h}
+  cricketRenderSig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg,dpr].join("|");
   updateCricketBar();
-  GreyCricketRender.draw(cricketCtx,cricket,SHADES,{theme:theme,lang:lang,guard:cricket.guardMsg&&performance.now()<cricket.guardUntil?cricket.guardMsg:""});
+  GreyCricketRender.draw(cricketCtx,cricket,SHADES,{theme:theme,lang:lang,dpr:dpr,guard:cricket.guardMsg&&performance.now()<cricket.guardUntil?cricket.guardMsg:""});
 }
 function cricketLoop(gen){
   if(!cricket.running||gen!==cricketGen||current!=="cricket")return;
@@ -13477,7 +13616,7 @@ function cricketLoop(gen){
     if(!cricket.paused&&timed&&raw>=0&&raw<=250)GreyCricketModel.tick(cricket,Math.min(50,raw));
     if(cricket.eventSeq!==before)cricketUpdateEvents();
     if(cricket.guardMsg&&now>=cricket.guardUntil){cricket.guardMsg="";cricket.guardBtn=null}
-    var sig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg].join("|");
+    var sig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg,cricketDpr()].join("|");
     if(sig!==cricketRenderSig||(!cricket.paused&&timed&&now-cricketRenderAt>=24)){
       cricketRenderAt=now;drawCricket();
     }
@@ -16737,8 +16876,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v107-cricket-match-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v107__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v108-cricket-hidpi-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v108__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
