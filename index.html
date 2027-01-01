@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GREY.POCKET">
-<meta name="pocket-shell-version" content="v106-weather-notes-web">
-<script id="pocket-update-notes" type="application/json">{"version": 106, "items": ["Weather: fresh, verified device location; explicit Celsius and UTC weather observation time. Old-location readings cannot appear as the current temperature. Accurate \u00b0C/\u00b0F conversion and stale/location/service status.", "Notes: padded and aligned word/character counter and cursor-mode label in every theme. Empty body and title caret starts at the real insertion point, not after the placeholder.", "Web only. Previous camera/Reader fixes, offline saves and Android APK unchanged."]}</script>
+<meta name="pocket-shell-version" content="v107-cricket-match-web">
+<script id="pocket-update-notes" type="application/json">{"version": 107, "items": ["Cricket: complete two-innings limited-overs matches with coin toss, 1/2/5/10 overs, batting and bowling, AI opponent, legal-ball score and wickets, target chase and final result.", "Original perspective stadium with moving players, bounce and shadow, timing meters for batting/release, directional shots and defensive blocks; themed for all five LCD styles.", "START pauses; hold START for a new match. B/SELECT guarded exit; returning to Cricket resumes from pause. Offline play, previous saves and APK unchanged."]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* THEME pehle paint se PEHLE: saved E-INK ho toh <html> par turant class —
    bada main script chalne tak RETRO dikhne wala 3-4 sec flash band. */
@@ -3244,6 +3244,13 @@ html body .lcd #note-editor #note-kb-mode{min-width:0;text-align:right;white-spa
 html body .lcd #note-paper .np-placeholder{padding-inline-start:4px;pointer-events:none;user-select:none}
 </style>
 
+<style id="pocket-cricket-v107">
+#view-cricket .scorebar{gap:3px;letter-spacing:0;font-family:Arial,sans-serif;font-weight:700;font-size:clamp(7px,2.65cqw,9px);line-height:1.2;white-space:nowrap}
+#view-cricket .scorebar>span{flex:0 0 auto;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+#view-cricket .scorebar>span:nth-child(2){flex:1 1 auto;text-align:center}
+#view-cricket #hint-cricket{font-family:Arial,sans-serif;font-size:clamp(7px,2.6cqw,9px);line-height:1.2;letter-spacing:0;white-space:nowrap;text-align:center}
+#view-cricket canvas.game{min-height:0;max-width:100%;object-fit:contain;image-rendering:pixelated}
+</style>
 </head>
 <body>
 <main class="device" id="device" aria-label="GREY.POCKET Graphite Edition">
@@ -3472,9 +3479,9 @@ html body .lcd #note-paper .np-placeholder{padding-inline-start:4px;pointer-even
 
       <!-- CRICKET -->
       <div class="view" id="view-cricket">
-        <div class="scorebar"><span id="cricket-score">0/0</span><span id="cricket-target">TARGET 32</span><span id="cricket-balls">BALL 12</span></div>
+        <div class="scorebar" aria-label="Cricket scoreboard"><span id="cricket-score">CRICKET</span><span id="cricket-target">2 OVERS</span><span id="cricket-balls">MATCH</span></div>
         <canvas class="game" id="cricket-canvas" width="320" height="200"></canvas>
-        <div class="hint" id="hint-cricket">◀ LEG · ▲ SEEDHA · ▶ OFF · A = MARO</div>
+        <div class="hint" id="hint-cricket">◀ ▶ OVERS · A NEXT</div>
       </div>
 
       <!-- PET -->
@@ -5062,6 +5069,7 @@ var SET_CATEGORIES=[
 var SET_VISIBLE=5,setOffset=0;
 var POCKET_RELEASE_NOTES=[
  JSON.parse(document.getElementById("pocket-update-notes").textContent),
+ {"version": 106, "items": ["Weather: fresh, verified device location; explicit Celsius and UTC weather observation time. Old-location readings cannot appear as the current temperature. Accurate \u00b0C/\u00b0F conversion and stale/location/service status.", "Notes: padded and aligned word/character counter and cursor-mode label in every theme. Empty body and title caret starts at the real insertion point, not after the placeholder.", "Web only. Previous camera/Reader fixes, offline saves and Android APK unchanged."]},
  {"version": 105, "items": ["Camera starts with a lightweight camera stream immediately when opened, waits for the first real preview frame and avoids duplicate camera requests after switching apps or flipping the camera.", "Clear permission/warming/retry states with photo import still available. Camera is released outside the app.", "Reader SELECT: Saved bookmarks and highlights now open on their own clean, opaque screen in all five themes; empty messages and navigation keep their proper spacing.", "Web only. Existing saved data, offline access and Android APK are unchanged."]},
  {"version": 104, "items": ["Applications: consistent icon and label spacing in Retro, E-Ink, Color and Classic; Aero layout retained.", "Slightly larger pixel captions and calmer LCD textures for eye comfort.", "Settings help now describes the selected setting; shorter, consistent wording.", "Recents, shortcut picker, calendar agenda and music library keep complete rows above the footer.", "Fixed compact Music/To-do text fit and Safari font auto-scaling inside the fixed LCD.", "Active lists reflow immediately and after viewport changes settle, keeping rotation clean.", "All five display themes, data, seek animations and previous fixes retained. Web only."]},
  {"version": 103, "items": ["Restored the smooth continuous directional seek motion for Music and Gallery video.", "All five approved themed popup styles and knob colors stay exactly the same. Reduced-motion mode remains stationary.", "The v102 audio-session correction and all previous fixes remain. Web only."]},
@@ -5139,7 +5147,7 @@ function drawSettings(){
     storage:hi?"File type ke hisab se storage dekho.":"View storage by file type."
   };
   $("set-labels-val").textContent="◀ "+(showAppLabels?"ON":"OFF")+" ▶";
-  $("set-version-val").textContent=isGlossTheme(theme)?"v2.6.1 ›":"v2.6.1 ▶";
+  $("set-version-val").textContent=(window.PocketAndroid?"v2.6.1":"WEB 107")+(isGlossTheme(theme)?" ›":" ▶");
   $("set-software-val").textContent=window.PocketAndroid?"A CHECK ▶":window.pocketUpdateReady?"A WHAT'S NEW ▶":"A CHECK ▶";
   $("set-note").textContent=SET_ROWS[setSel]==="software"?(window.PocketAndroid?"A checks for signed updates online.":window.pocketUpdateReady?"Update ready. A shows what is new; review before restart.":"A checks for updates online."):SET_ROWS[setSel]==="version"?"A views this version’s release notes offline.":SET_ROWS[setSel]==="screen"?"Original 320 × 240 LCD layout.":SET_ROWS[setSel]==="credits"?"Powered by prince_ntx.":SET_ROWS[setSel]==="restart"?"Close apps, clear temporary memory, restart safely.":SET_ROWS[setSel]==="reset"?"Reset preferences or erase all data (confirmation required).":SET_ROWS[setSel]==="labels"?"Show or hide names beneath app and folder icons.":SET_ROWS[setSel]==="capacity"?"Choose your app storage limit.":SET_ROWS[setSel]==="report"?"Export diagnostic report.":notes[SET_ROWS[setSel]]||"";
   $("batt-note").textContent=tr(batteryState.known?"battNoteKnown":"battNoteUnknown");
@@ -5224,7 +5232,7 @@ function applyLang(){
   if(current==="village"){renderWeather();renderAmbientChip()}
   $("set-note").textContent=tr("setNote");
   $("hint-settings").textContent=tr("setHint");
-  $("hint-cricket").textContent=tr("cricketHint");
+  if(typeof cricket!=="undefined")updateCricketBar();
   if(typeof renderMusic==="function"){musicSig="";if(current==="music")renderMusic()}
   $("hint-tetris").textContent=tr("tetrisHint");
   if(typeof cricket!=="undefined")updateCricketBar();
@@ -11622,6 +11630,10 @@ function petCricketNews(){ /* match ke baad pet coach: result + timing ki aadat 
   var n=store.get("pet.cricketNews",null);
   if(!n)return null;
   store.set("pet.cricketNews",null);
+  if(n.version===2){
+    var result=n.tie?(lang==="hi"?"Cricket match tie ho gaya!":"Cricket match tied!"):n.won?(lang==="hi"?"Cricket jeet gaye bro!":"You won the cricket match!"):lang==="hi"?"Cricket ka match haar gaye, agli baar pakka!":"Cricket match lost. Next time!";
+    return result+" "+n.score+"/"+n.wkts+" · CPU "+n.opponent+"/"+n.opponentWickets+".";
+  }
   var tip="";
   if(n.early>n.late+1)tip=lang==="hi"?" Tum shot jaldi maar dete ho — ball ko pitch par girne do, phir maro!"
                                    :" You swing early — let the ball bounce first, then hit!";
@@ -12491,688 +12503,987 @@ function drawPet(){
 }
 
 
-/* ================= CRICKET — Nokia/J2ME style side-view =================
-   Purane Nokia cricket jaisa: side se pitch, bowler daud kar aata hai,
-   delivery stride, batsman ka stance/backlift/swing, pitch par marker,
-   ball bounce hokar aati hai, timing meter par sweet zone, ◀ leg /
-   ▲ straight / ▶ off shot, fielder ball ke peeche bhaagta hai, crowd,
-   scorebug, commentary, FOUR/SIX/OUT celebration. 2 over chase, 3 wicket.
-   Canvas native 320x200 — har pixel integer par, blur nahi. */
-var cricket={raf:0,running:false,phase:"ready",score:0,wkts:0,balls:0,target:32,aim:0,
-  ballT:0,ballDur:950,ballLine:0,ballType:"fast",extra:null,runupT:0,swingAt:-9999,
-  result:"",resultT:0,shot:null,caught:false,bowled:false,commentary:"",timing:"",
-  freeHit:false,freeHitNext:false,overBreak:false,lastRuns:0,early:0,late:0,perfect:0,
-  hi:(function(){var v=store.get("cricket.hi",0);return isFinite(v)&&v>0?Math.floor(v):0})(),bestChase:(function(){var v=store.get("cricket.bestChase",0);return isFinite(v)&&v>0?Math.floor(v):0})(),frame:0,lastT:0};
-var CRICKET_COMM={
-hi:{six:["Kya shot hai! Stadium ke bahar!","Chhakka! Crowd pagal ho gaya!","Uda diya hawa mein!"],
- four:["Chauka! Kya timing hai!","Boundary! Fielder dekhta reh gaya!","Shot mein dum hai bro!"],
- runs:["Smart cricket, run le liya.","Gap mein khela, achha shot.","Scoreboard chalta rahe, yahi chahiye."],
- dot:["Dot ball, pressure badha.","Bowler ne bandh diya hai.","Ek ball gayi, koi run nahi."],
- out:["OUT! Bowler ne jaal bichhaya tha!","Wicket gir gaya, stadium chup!"],
- caught:["Catch pakda gaya! Fielder ki kya jump thi!","Hawa mein gaya aur seedha haath mein!"],
- bowled:["Bowled him! Stumps udd gaye!","Seedhi ball, stumps bikhar gaye!"],
- wide:["Wide ball! Muft ka run mila.","Umpire ne haath faila diye — wide!"],
- noball:["No-ball! Agli ball FREE HIT hai!","Pair line ke bahar — no-ball! FREE HIT!"],
- miss:["Miss ho gaya, kismat achhi thi!","Ball bat ko chhoo ke nikli!"],
- early:["Jaldi maar diya! Ball aayi hi nahi thi.","Early shot — timing gadbad!"],
- late:["Der ho gayi! Ball nikal gayi.","Late! Bat peeche reh gaya."],
- perfect:["PERFECT TIMING! Nokia wali feel!","Bat ke beechon-beech! Kya shot!"],
- freehit:["FREE HIT par bhi out nahi! Kismat saath hai!","Free hit ne bacha liya!"],
- over:["Over khatam! Bowler badla, speed badhi!","Ek over gaya — ab asli chase shuru!"]},
-en:{six:["What a shot! Out of the stadium!","Six! The crowd goes wild!","Launched into the stands!"],
- four:["Four! What timing!","Boundary! The fielder just watched!","Pure power in that shot!"],
- runs:["Smart cricket, runs taken.","Found the gap, good shot.","Keep the scoreboard moving."],
- dot:["Dot ball, pressure builds.","The bowler has tied him down.","One ball gone, no run."],
- out:["OUT! The bowler set a trap!","Wicket down, silence in the stands!"],
- caught:["Caught! What a jump by the fielder!","Up in the air and straight into the hands!"],
- bowled:["Bowled him! Stumps everywhere!","Straight ball, stumps shattered!"],
- wide:["Wide ball! A free run.","The umpire spreads his arms — wide!"],
- noball:["No-ball! Next ball is a FREE HIT!","Foot over the line — no-ball! FREE HIT!"],
- miss:["Missed it, lucky escape!","The ball whistled past the bat!"],
- early:["Too early! The ball hadn't arrived.","Early swing — timing off!"],
- late:["Too late! The ball was past.","Late! The bat stayed behind."],
- perfect:["PERFECT TIMING! Pure Nokia feel!","Right off the middle! What a shot!"],
- freehit:["Can't be out on a FREE HIT! Lucky!","The free hit saved him!"],
- over:["Over done! New bowler, more pace!","One over gone — now the real chase!"]}};
-function cricketComm(kind){
-  var a=CRICKET_COMM[lang][kind]||CRICKET_COMM[lang].dot;
-  return a[Math.floor(Math.random()*a.length)];
-}
-/* crowd ke dabbe pehle se gin kar rakhe — har frame random nahi */
-var CRICKET_CROWD=[];
-for(var ci0=0;ci0<110;ci0++)CRICKET_CROWD.push([(ci0*37)%316+2,4+(ci0*23)%34,ci0%3]);
-var cricketCv=null,cricketCtx=null;
-cricket.loopGen=0;cricket.overDone=false;cricket.guardMsg="";cricket.guardUntil=0;
-cricket.shotDir=0;cricket.blocking=false;cricket.recoverMsg="";
-/* ERROR BOUNDARY: cricket ke andar koi bhi galti ho, poori machine/home
-   crash nahi hoga — match saaf haalat mein cricket screen par hi wapas
-   aayega, sandesh ke saath. Loop bhi zinda rahega. */
-function cricketRecover(){
-  try{
-    var wasRunning=cricket.running;
-    resetCricket();
-    cricket.recoverMsg=lang==="hi"?"MATCH RESET HO GAYA — A DABAO, PHIR SE SHURU"
-                                  :"MATCH RESET — PRESS A TO START AGAIN";
-    cricket.running=wasRunning;
-    cricket.lastT=performance.now();
-    drawCricket();
-    cricket.loopGen++; /* purana loop chain mare, naya ek hi chale */
-    if(wasRunning&&current==="cricket")cricketLoop(cricket.loopGen);
-  }catch(_e){ /* recovery bhi fail ho toh kam se kam haalat saaf rakho */
-    cricket.phase="ready";cricket.result="";cricket.shot=null;
-    cricket.caught=false;cricket.bowled=false;
-    cricket.recoverMsg=lang==="hi"?"MATCH RESET HO GAYA — A DABAO, PHIR SE SHURU"
-                                  :"MATCH RESET — PRESS A TO START AGAIN";
+/* ================= CRICKET — Full perspective match v107 ================= */
+/* GREY.POCKET Cricket: deterministic local match engine.
+ * Pure state + input + time; no DOM, storage, audio, timers, or network.
+ * All deliveries are legal; no extras, super overs, or real team data.
+ */
+(function (root, factory) {
+  "use strict";
+  var model = factory();
+  if (typeof module === "object" && module.exports) module.exports = model;
+  if (root) root.GreyCricketModel = model;
+})(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : null, function () {
+  "use strict";
+  var OVERS = [1, 2, 5, 10];
+  var LENGTHS = ["yorker", "good", "short"];
+  var TEAM = ["YOU", "CPU"];
+  var WICKETS = 10;
+  var RUNUP_MS = 760;
+  var RESULT_MS = 1900;
+  var MIN_RESULT_MS = 500;
+  var max = Math.max, min = Math.min;
+  function clamp(n, a, b) { return min(b, max(a, n)); }
+  function choice(x, values) { return values.indexOf(x) >= 0 ? x : values[0]; }
+  function random(g) {
+    var n = Number(g._rng());
+    return Number.isFinite(n) ? clamp(n, 0, 0.999999999) : 0.5;
   }
-}
-function cricketSafe(fn){ /* cricket ka har raasta is ghare se guzre */
-  try{return fn()}catch(e){cricketRecover()}
-}
-function cricketStateOk(){
-  return isFinite(cricket.score)&&isFinite(cricket.wkts)&&
-    isFinite(cricket.balls)&&isFinite(cricket.target)&&cricket.target>0&&
-    cricket.balls>=0&&cricket.balls<=12&&cricket.wkts>=0&&cricket.wkts<=3&&
-    cricket.score>=0&&isFinite(cricket.ballDur)&&cricket.ballDur>0&&
-    isFinite(cricket.ballT)&&
-    (cricket.phase==="ready"||cricket.phase==="runup"||
-     cricket.phase==="bowling"||cricket.phase==="result"||cricket.phase==="over")&&
-    (cricket.ballType==="fast"||cricket.ballType==="slow"||
-     cricket.ballType==="yorker"||cricket.ballType==="bouncer");
-}
-function startCricket(){
-  cricket.loopGen++; /* purana loop chain yahin mar gaya */
-  cricketSafe(function(){
-    resetCricket();drawCricket();
-    cricket.running=true;cricket.lastT=performance.now();
-    cricketLoop(cricket.loopGen);
+  function pick(g, list) {
+    var n = random(g), sum = 0;
+    for (var i = 0; i < list.length; i++) {
+      sum += list[i][1];
+      if (n < sum) return list[i][0];
+    }
+    return list[list.length - 1][0];
+  }
+  function score() {
+    return {runs:0, wickets:0, balls:0, history:[], overs:"0.0", rate:0, wicketsLeft:WICKETS};
+  }
+  function oversText(balls) { return String(Math.floor(balls / 6)) + "." + String(balls % 6); }
+  function create(rng) {
+    var g = {
+      phase:"setup", paused:false, overs:2,
+      settings:{overs:2, selection:1, tossCall:"heads"},
+      toss:{call:"heads", result:null, winner:null, choice:"bat"},
+      innings:0, battingTeam:null, scores:[score(), score()],
+      aim:0, length:1, shotChoice:0, shotDir:null,
+      ballLine:0, ballLength:1, blocking:false,
+      elapsed:0, duration:0, ideal:0, window:0,
+      message:"CHOOSE MATCH LENGTH",
+      lastResult:null, lastEvent:{type:"setup",phase:"setup"},
+      eventSeq:0, target:null, winner:null,
+      resultText:"", winMargin:null, marginKind:null,
+      currentRate:0, requiredRate:null, need:null, remainingBalls:12,
+      firstBattingTeam:null, endPending:null,
+      matchComplete:false,
+      _lastBowls:[]
+    };
+    Object.defineProperty(g, "_rng", {value:typeof rng === "function" ? rng : Math.random, writable:false, enumerable:false});
+    return g;
+  }
+  function event(g, type, detail) {
+    g.eventSeq += 1;
+    g.lastEvent = Object.assign({type:type, phase:g.phase, team:g.battingTeam}, detail || {});
+  }
+  function phase(g, name, duration, message, detail) {
+    g.phase = name;
+    g.elapsed = 0;
+    g.duration = duration || 0;
+    g.message = message;
+    event(g, name, detail);
+  }
+  function reset(g) {
+    var overs = choice(g.overs, OVERS);
+    var seq = g.eventSeq;
+    Object.assign(g, create(g._rng));
+    g.overs = overs;
+    g.settings.overs = overs;
+    g.settings.selection = OVERS.indexOf(overs);
+    g.remainingBalls = overs * 6;
+    g.eventSeq = seq;
+    event(g, "reset");
+    return g;
+  }
+  function refresh(g) {
+    for (var i = 0; i < 2; i++) {
+      var s = g.scores[i];
+      s.overs = oversText(s.balls);
+      s.rate = s.balls > 0 ? s.runs * 6 / s.balls : 0;
+      s.wicketsLeft = WICKETS - s.wickets;
+    }
+    if (g.battingTeam === null) {
+      g.currentRate = 0;
+      g.remainingBalls = g.overs * 6;
+      g.need = g.requiredRate = null;
+      return;
+    }
+    var active = g.scores[g.battingTeam];
+    g.currentRate = active.rate;
+    g.remainingBalls = max(0, g.overs * 6 - active.balls);
+    g.need = g.target === null ? null : max(0, g.target - active.runs);
+    g.requiredRate = g.need === null ? null : g.need === 0 ? 0
+      : g.remainingBalls ? g.need * 6 / g.remainingBalls : null;
+  }
+  function ready(g) {
+    g.aim = 0;
+    g.length = 1;
+    g.shotChoice = 0;
+    g.shotDir = null;
+    g.blocking = false;
+    g.ballLine = 0;
+    g.ballLength = 1;
+    g.ideal = g.window = 0;
+    refresh(g);
+    phase(g, "ready", 0, g.battingTeam === 0 ? "A • FACE BALL" : "A • START RUN-UP");
+  }
+  function toss(g) {
+    g.toss.call = g.settings.tossCall;
+    g.toss.result = random(g) < 0.5 ? "heads" : "tails";
+    g.toss.winner = g.toss.call === g.toss.result ? 0 : 1;
+    // The CPU usually puts a score on the board, but sometimes elects to chase.
+    g.toss.choice = g.toss.winner === 0 ? "bat"
+      : random(g) < (g.overs <= 2 ? 0.48 : 0.65) ? "bat" : "bowl";
+    phase(g, "tossResult", 0, g.toss.winner === 0 ? "YOU WON THE TOSS" : "CPU WON THE TOSS", {winner:g.toss.winner});
+  }
+  function startMatch(g) {
+    var winner = g.toss.winner;
+    g.firstBattingTeam = g.toss.choice === "bat" ? winner : 1 - winner;
+    g.battingTeam = g.firstBattingTeam;
+    g.innings = 0;
+    g.target = null;
+    g.lastResult = null;
+    g._lastBowls = [];
+    ready(g);
+  }
+  function startRunup(g) {
+    // AI varies both lane and length. Selection is shown during the run-up.
+    if (g.battingTeam === 0) {
+      g.ballLine = pick(g, [[-1,0.34],[0,0.35],[1,0.31]]);
+      g.ballLength = pick(g, [[0,0.28],[1,0.46],[2,0.26]]);
+    } else {
+      g.ballLine = g.aim;
+      g.ballLength = g.length;
+    }
+    g.shotDir = null;
+    g.blocking = false;
+    g.ideal = g.window = 0;
+    phase(g, "runup", RUNUP_MS, "BOWLER RUN-UP");
+  }
+  function startDelivery(g) {
+    var base = g.battingTeam === 0
+      ? [1000,1160,1250][g.ballLength]
+      : [1050,1160,1200][g.ballLength];
+    var jitter = Math.floor(random(g) * 151) - 75;
+    var dur = base + jitter;
+    // A visible contact point near the batter, or release point before flight.
+    g.ideal = Math.round(dur * (g.battingTeam === 0
+      ? [0.84,0.80,0.77][g.ballLength] : 0.50));
+    g.window = g.battingTeam === 0 ? [120,145,150][g.ballLength] : 145;
+    phase(g, "delivery", dur, g.battingTeam === 0 ? "A HIT · ↓ BLOCK" : "A • RELEASE");
+  }
+  function timing(g, missed) {
+    if (missed) return {label:"MISS",error:null,tier:3};
+    var error = g.elapsed - g.ideal;
+    var distance = Math.abs(error);
+    if (distance <= g.window * 0.43) return {label:"PERFECT",error:error,tier:0};
+    if (distance <= g.window) return {label:"GOOD",error:error,tier:1};
+    return {label:error < 0 ? "EARLY" : "LATE",error:error,tier:distance <= g.window * 2 ? 2 : 3};
+  }
+  // Weight vectors correspond to wicket (represented internally by -1),
+  // dot, 1, 2, 3, 4 and 6. Every vector sums to one.
+  var OUTCOMES = [-1,0,1,2,3,4,6];
+  function weightedOutcome(g, probabilities) {
+    return pick(g, OUTCOMES.map(function (v,i) {return [v,probabilities[i]];}));
+  }
+  function battingOutcome(g, t, block, missed) {
+    if (missed) return weightedOutcome(g,[0.57,0.43,0,0,0,0,0]);
+    var tier = t.tier;
+    var mismatch = Math.abs(g.shotChoice - g.ballLine);
+    if (mismatch === 2 && tier < 3) tier++;
+    if (block) {
+      var def = [
+        [0.01,0.80,0.18,0.01,0,0,0],
+        [0.04,0.81,0.14,0.01,0,0,0],
+        [0.13,0.72,0.14,0.01,0,0,0],
+        [0.34,0.55,0.10,0.01,0,0,0]
+      ];
+      return weightedOutcome(g, def[tier]);
+    }
+    var attack = [
+      [0.02,0.03,0.11,0.17,0.05,0.43,0.19],
+      [0.07,0.13,0.27,0.22,0.05,0.22,0.04],
+      [0.23,0.31,0.25,0.12,0.02,0.06,0.01],
+      [0.53,0.35,0.08,0.03,0.00,0.01,0.00]
+    ];
+    return weightedOutcome(g, attack[tier]);
+  }
+  function bowlingOutcome(g, t, missed) {
+    var quality = missed ? 3 : t.tier;
+    var last = g._lastBowls;
+    var repeated = last.length >= 2 && last[last.length - 1] === last[last.length - 2]
+      && last[last.length - 1] === g.aim + ":" + g.length;
+    // Change line and length; the AI starts to anticipate repeated deliveries.
+    if (repeated && quality < 3) quality++;
+    last.push(g.aim + ":" + g.length);
+    if (last.length > 4) last.shift();
+    // AI pursues realistic scoring pressure: it takes risks when it needs
+    // boundaries, defends when wickets are scarce, and looks for the winning run.
+    var s = g.scores[1];
+    var ballsLeft = max(1, g.overs * 6 - s.balls);
+    var rate = g.target === null ? 1.25 : max(0,g.target - s.runs) / ballsLeft;
+    var aggressive = rate >= 1.75 || (g.target === null && ballsLeft <= 4 && s.wickets < 8);
+    var cautious = (g.target !== null && g.target - s.runs <= 3) || (s.wickets >= 8 && rate < 1.75);
+    var balanced = [
+      [0.27,0.35,0.22,0.09,0.01,0.055,0.015],
+      [0.16,0.29,0.27,0.14,0.02,0.095,0.025],
+      [0.09,0.22,0.28,0.16,0.03,0.175,0.045],
+      [0.045,0.13,0.23,0.19,0.04,0.26,0.105]
+    ];
+    var risk = [
+      [0.35,0.23,0.12,0.09,0.01,0.14,0.07],
+      [0.23,0.18,0.18,0.10,0.02,0.20,0.09],
+      [0.15,0.14,0.16,0.15,0.02,0.25,0.13],
+      [0.09,0.08,0.12,0.13,0.03,0.33,0.22]
+    ];
+    var safe = [
+      [0.13,0.47,0.33,0.06,0.005,0.005,0],
+      [0.07,0.36,0.40,0.125,0.015,0.025,0.005],
+      [0.045,0.26,0.43,0.16,0.02,0.07,0.015],
+      [0.025,0.18,0.44,0.20,0.025,0.10,0.03]
+    ];
+    return weightedOutcome(g,(aggressive ? risk : cautious ? safe : balanced)[quality]);
+  }
+  function wicketKind(g, missed) {
+    if (missed) return "bowled";
+    return pick(g,[["bowled",0.36],["caught",0.43],["lbw",0.16],["runout",0.05]]);
+  }
+  function runKind(runs) {
+    return {0:"dot",1:"single",2:"double",3:"triple",4:"four",6:"six"}[runs];
+  }
+  function resultMessage(kind) {
+    return {
+      dot:"DOT BALL",single:"1 RUN",double:"2 RUNS",triple:"3 RUNS",
+      four:"FOUR!",six:"SIX!",bowled:"BOWLED!",caught:"CAUGHT!",
+      lbw:"LBW!",runout:"RUN OUT!"
+    }[kind] || "RESULT";
+  }
+  function resolve(g, missed, block) {
+    if (g.phase !== "delivery") return false;
+    var active = g.scores[g.battingTeam];
+    var t = timing(g,missed);
+    var outcome = g.battingTeam === 0
+      ? battingOutcome(g,t,block,missed)
+      : bowlingOutcome(g,t,missed);
+    var wicket = outcome < 0;
+    var runs = wicket ? 0 : outcome;
+    // On a winning single/double/triple the chase stops at the winning run.
+    // Boundary allowances are always credited in full.
+    if (g.target !== null && runs < 4) runs = min(runs,max(0,g.target-active.runs));
+    var kind = wicket ? wicketKind(g, g.battingTeam === 0 && missed) : runKind(runs);
+    var ballBefore = active.balls;
+    g.shotDir = missed && g.battingTeam === 0 ? null
+      : g.battingTeam === 0 ? g.shotChoice : pick(g,[[-1,0.32],[0,0.36],[1,0.32]]);
+    g.blocking = !!block;
+    active.runs += runs;
+    active.wickets += wicket ? 1 : 0;
+    active.balls += 1;
+    var last = {
+      runs:runs, wicket:wicket, team:g.battingTeam, innings:g.innings,
+      over:Math.floor(ballBefore/6)+1, ball:ballBefore%6+1,
+      kind:kind, message:resultMessage(kind), timing:t.label,
+      error:t.error, quality:t.tier,
+      direction:g.shotDir, blocking:g.blocking,
+      line:g.ballLine, length:g.ballLength,
+      animation:{contact:g.elapsed,delivery:g.duration,ideal:g.ideal,window:g.window}
+    };
+    active.history.push(last);
+    g.lastResult = last;
+    refresh(g);
+    var exhausted = active.balls >= g.overs*6 || active.wickets >= WICKETS;
+    if (g.innings === 0) {
+      g.endPending = exhausted ? "inningsBreak" : null;
+    } else {
+      g.endPending = active.runs >= g.target || exhausted ? "matchOver" : null;
+    }
+    phase(g,"result",RESULT_MS,last.message,{result:last});
+    return true;
+  }
+  function finishMatch(g) {
+    var chasing = g.scores[g.battingTeam];
+    var battingFirst = g.scores[1-g.battingTeam];
+    g.matchComplete = true;
+    if (chasing.runs >= g.target) {
+      g.winner = g.battingTeam;
+      g.marginKind = "wickets";
+      g.winMargin = WICKETS-chasing.wickets;
+      g.resultText = TEAM[g.winner]+" WON BY "+g.winMargin+" WICKET"+(g.winMargin===1?"":"S");
+    } else if (chasing.runs === battingFirst.runs) {
+      g.winner = -1;
+      g.marginKind = "tie";
+      g.winMargin = 0;
+      g.resultText = "MATCH TIED";
+    } else {
+      g.winner = 1-g.battingTeam;
+      g.marginKind = "runs";
+      g.winMargin = battingFirst.runs-chasing.runs;
+      g.resultText = TEAM[g.winner]+" WON BY "+g.winMargin+" RUN"+(g.winMargin===1?"":"S");
+    }
+    g.endPending = null;
+    phase(g,"matchOver",0,g.resultText,{winner:g.winner,margin:g.winMargin,marginKind:g.marginKind});
+  }
+  function advanceResult(g) {
+    if (g.endPending === "inningsBreak") {
+      g.target = g.scores[g.battingTeam].runs+1;
+      g.endPending = null;
+      phase(g,"inningsBreak",0,"TARGET "+g.target,{target:g.target});
+    } else if (g.endPending === "matchOver") {
+      finishMatch(g);
+    } else {
+      ready(g);
+    }
+  }
+  function secondInnings(g) {
+    g.innings = 1;
+    g.battingTeam = 1-g.firstBattingTeam;
+    g._lastBowls = [];
+    g.lastResult = null;
+    ready(g);
+  }
+  function adjustOvers(g, delta) {
+    g.settings.selection = (g.settings.selection+delta+OVERS.length)%OVERS.length;
+    g.overs = OVERS[g.settings.selection];
+    g.settings.overs = g.overs;
+    refresh(g);
+    event(g,"selection");
+  }
+  function adjustBatting(g, btn) {
+    if (btn === "LEFT") g.shotChoice = -1;
+    else if (btn === "RIGHT") g.shotChoice = 1;
+    else if (btn === "UP") g.shotChoice = 0;
+    else return false;
+    g.aim = g.shotChoice;
+    event(g,"selection");
+    return true;
+  }
+  function input(g, raw) {
+    var btn = String(raw || "").toUpperCase();
+    if (btn === "START" && ["ready","runup","delivery","result","inningsBreak"].indexOf(g.phase) >= 0) {
+      g.paused = !g.paused;
+      event(g,g.paused?"pause":"resume");
+      return true;
+    }
+    if (g.paused) return false;
+    if (g.phase === "setup") {
+      if (btn === "LEFT" || btn === "UP") adjustOvers(g,-1);
+      else if (btn === "RIGHT" || btn === "DOWN") adjustOvers(g,1);
+      else if (btn === "A") phase(g,"toss",0,"CALL THE TOSS");
+      else return false;
+      return true;
+    }
+    if (g.phase === "toss") {
+      if (btn === "LEFT" || btn === "UP" || btn === "RIGHT" || btn === "DOWN") {
+        g.settings.tossCall = g.settings.tossCall === "heads" ? "tails" : "heads";
+        g.toss.call = g.settings.tossCall;
+        event(g,"selection");
+      } else if (btn === "A") toss(g);
+      else return false;
+      return true;
+    }
+    if (g.phase === "tossResult") {
+      if (g.toss.winner === 0 && ["LEFT","RIGHT","UP","DOWN"].indexOf(btn) >= 0) {
+        g.toss.choice = g.toss.choice === "bat" ? "bowl" : "bat";
+        event(g,"selection");
+      } else if (btn === "A") startMatch(g);
+      else return false;
+      return true;
+    }
+    if (g.phase === "ready") {
+      if (btn === "A") {startRunup(g);return true;}
+      if (g.battingTeam === 0) return adjustBatting(g,btn);
+      if (btn === "LEFT") g.aim = max(-1,g.aim-1);
+      else if (btn === "RIGHT") g.aim = min(1,g.aim+1);
+      else if (btn === "UP") g.length = (g.length+2)%3;
+      else if (btn === "DOWN") g.length = (g.length+1)%3;
+      else return false;
+      event(g,"selection");
+      return true;
+    }
+    if (g.phase === "runup" && g.battingTeam === 0) return adjustBatting(g,btn);
+    if (g.phase === "delivery") {
+      if (btn === "A") return resolve(g,false,false);
+      if (g.battingTeam === 0) {
+        if (btn === "DOWN") return resolve(g,false,true);
+        return adjustBatting(g,btn);
+      }
+      return false;
+    }
+    if (g.phase === "result" && btn === "A" && g.elapsed >= MIN_RESULT_MS) {
+      advanceResult(g);
+      return true;
+    }
+    if (g.phase === "inningsBreak" && btn === "A") {secondInnings(g);return true;}
+    if (g.phase === "matchOver" && btn === "A") {reset(g);return true;}
+    return false;
+  }
+  function tick(g, dt) {
+    dt = Number(dt);
+    if (!Number.isFinite(dt) || dt <= 0 || g.paused) return false;
+    dt = min(dt,60000);
+    var changed = false;
+    // Use any remaining elapsed time on deterministic automatic transitions.
+    // Never carry a tick into a new ball, since READY requires a fresh input.
+    for (var step = 0; step < 4 && dt > 0; step++) {
+      if (["runup","delivery","result"].indexOf(g.phase) < 0) break;
+      var rest = max(0,g.duration-g.elapsed);
+      var used = min(dt,rest);
+      g.elapsed += used;
+      dt -= used;
+      changed = changed || used > 0;
+      if (g.elapsed < g.duration) break;
+      if (g.phase === "runup") startDelivery(g);
+      else if (g.phase === "delivery") resolve(g,true,false);
+      else if (g.phase === "result") advanceResult(g);
+      changed = true;
+    }
+    return changed;
+  }
+  return Object.freeze({
+    create:create, input:input, tick:tick, reset:reset, oversText:oversText,
+    OVERS:Object.freeze(OVERS.slice()), LENGTHS:Object.freeze(LENGTHS.slice()),
+    WICKETS:WICKETS, TEAM:Object.freeze(TEAM.slice()),
+    RUNUP_MS:RUNUP_MS, RESULT_MS:RESULT_MS, MIN_RESULT_MS:MIN_RESULT_MS
   });
-}
-function stopCricket(){
-  cricket.running=false;cricket.loopGen++;
-  cancelAnimationFrame(cricket.raf);
+});
+
+/* GREY.POCKET cricket • original low-resolution perspective renderer.
+   No DOM, no timers, no random side effects: draw consumes model state only.
+   Coordinate system: 320 x 200, near/far depth with screen-scale geometry. */
+(function (root) {
+  "use strict";
+  var W = 320, H = 200, WORLD_H = 164;
+  var BASE = ["#f2f0ba","#8cc6ed","#3a9350","#243a55"];
+  var clamp = function(v,lo,hi){return Math.max(lo,Math.min(hi,v));};
+  var num = function(v,d){return typeof v === "number" && isFinite(v) ? v : d;};
+  var lerp = function(a,b,t){return a+(b-a)*t;};
+  function hexRgb(h) {
+    var m = /^#([0-9a-f]{6})$/i.exec(h||"");
+    var n = m ? parseInt(m[1],16) : 0;
+    return [n>>16&255,n>>8&255,n&255];
+  }
+  function mix(a,b,t) {
+    var aa=hexRgb(a),bb=hexRgb(b),c=aa.map(function(v,i){return Math.round(lerp(v,bb[i],t)).toString(16).padStart(2,"0");});
+    return "#"+c.join("");
+  }
+  function colors(shades,theme) {
+    var p=(Array.isArray(shades)&&shades.length>=4?shades:BASE);
+    var mono=theme==="retro"||theme==="eink"||theme==="e-ink";
+    var rich=!mono;
+    return {
+      bg:p[0],sky:rich?mix(p[1],p[0],.22):p[0],
+      skyLight:rich?mix(p[0],p[1],.16):p[0],
+      light:p[0],mid:p[1],dark:p[3],deep:rich?mix(p[3],"#0b151a",.24):p[3],
+      grass:p[2],grassLight:rich?mix(p[2],p[0],.14):p[1],
+      grassDark:rich?mix(p[2],p[3],.19):p[2],
+      roof:rich?mix(p[3],p[1],.30):p[3],
+      stand:rich?mix(p[3],p[1],.64):p[2],
+      standLight:rich?mix(p[1],p[0],.38):p[1],
+      pitch:rich?mix("#c4a271",p[0],.22):p[0],
+      pitchLight:rich?mix("#e5c995",p[0],.30):p[0],
+      pitchDark:rich?mix("#93754e",p[3],.16):p[2],
+      crease:rich?"#f9f7e9":p[3],
+      white:rich?"#f7f5ea":p[0],
+      badge:rich?mix(p[3],p[1],.22):p[3],
+      user:rich?(theme==="aero"?"#1464b5":theme==="nokia"||theme==="muse"?"#366f9b":"#1765a1"):p[3],
+      userLight:rich?"#82c4ea":p[0],
+      cpu:rich?"#b64e31":p[2],
+      cpuLight:rich?"#f3b96c":p[0],
+      skin:rich?"#dcb58c":p[1],
+      skinShade:rich?"#ac805d":p[2],
+      ball:rich?"#b62c36":p[3],
+      good:rich?"#91d88c":p[0],
+      caution:rich?"#e7b95d":p[1],
+      panel:rich?mix(p[0],"#ffffff",.78):p[0],
+      mono:mono
+    };
+  }
+  function rect(c,x,y,w,h,col) {
+    if(w<=0||h<=0)return;
+    c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
+  }
+  function poly(c,pts,col) {
+    if(!pts.length)return;
+    c.fillStyle=col;c.beginPath();c.moveTo(Math.round(pts[0][0]),Math.round(pts[0][1]));
+    for(var i=1;i<pts.length;i++)c.lineTo(Math.round(pts[i][0]),Math.round(pts[i][1]));
+    c.closePath();c.fill();
+  }
+  function line(c,x1,y1,x2,y2,col,w) {
+    c.strokeStyle=col;c.lineWidth=w||1;c.beginPath();c.moveTo(Math.round(x1)+.5,Math.round(y1)+.5);c.lineTo(Math.round(x2)+.5,Math.round(y2)+.5);c.stroke();
+  }
+  function oval(c,x,y,rx,ry,col) {
+    if(rx<=0||ry<=0)return;
+    c.fillStyle=col;c.beginPath();c.ellipse(Math.round(x),Math.round(y),Math.max(.5,rx),Math.max(.5,ry),0,0,Math.PI*2);c.fill();
+  }
+  function text(c,v,x,y,size,col,align,bold,maxW) {
+    c.font=(bold?"bold ":"")+size+"px system-ui,Arial,sans-serif";
+    c.fillStyle=col;c.textAlign=align||"left";c.textBaseline="middle";
+    var t=String(v==null?"":v);
+    if(maxW&&c.measureText(t).width>maxW) {
+      while(t.length>1&&c.measureText(t+"…").width>maxW)t=t.slice(0,-1);
+      t+="…";
+    }
+    c.fillText(t,Math.round(x),Math.round(y));
+  }
+  function shadeRect(c,x,y,w,h,color,edge) {
+    rect(c,x,y,w,h,edge);rect(c,x+1,y+1,w-2,h-2,color);
+  }
+  function project(x,z) {
+    z=clamp(z,-.07,1.22);
+    var t=clamp(1-z,0,1.08);
+    var scale=.42+.87*t;
+    return {x:160+x*120*scale,y:59+101*Math.pow(t,1.35),s:scale};
+  }
+  function point(x,z) {var a=project(x,z);return [a.x,a.y];}
+  function fieldShape(c,arr,col) {poly(c,arr.map(function(a){return point(a[0],a[1]);}),col);}
+  function fieldLine(c,a,b,col,w){var p=point(a[0],a[1]),q=point(b[0],b[1]);line(c,p[0],p[1],q[0],q[1],col,w);}
+  function stadium(c,p) {
+    // Skyline, stepped clouds and angular floodlights. No external art.
+    rect(c,0,0,W,60,p.sky);
+    rect(c,0,0,W,13,p.skyLight);
+    for(var i=0;i<5;i++){
+      var x=10+i*69+(i%2)*7,y=7+(i%3)*5;
+      rect(c,x,y,28,5,p.skyLight);rect(c,x+8,y-3,12,4,p.skyLight);
+    }
+    // Far pavilion roof, angled end stands and two crowd tiers.
+    poly(c,[[0,24],[62,19],[258,19],[320,24],[320,54],[0,54]],p.roof);
+    poly(c,[[0,25],[65,21],[255,21],[320,25],[320,30],[0,30]],p.deep);
+    rect(c,0,31,W,8,p.stand);
+    rect(c,0,40,W,2,p.deep);
+    rect(c,0,42,W,11,p.standLight);
+    rect(c,0,53,W,3,p.dark);
+    // Pixel crowd banks, with rows and gangways, deterministic color pattern.
+    for(var row=0;row<4;row++){
+      var yy=32+row*5;
+      for(var x=3;x<W-3;x+=5){
+        if(Math.floor(x/40)%2===1&&x%40<8)continue;
+        var n=((x*17+row*31)^(x>>2))%9,col=n<3?p.dark:n<6?p.light:p.mid;
+        rect(c,x,yy+(n%2),2,2,col);
+      }
+    }
+    // Pavilion sight screen; two floodlight gantries.
+    shadeRect(c,112,23,96,28,p.panel,p.dark);
+    rect(c,115,26,90,16,p.deep);
+    text(c,"GREY  STADIUM",160,34,9,p.light,"center",true,84);
+    for(var s=0;s<2;s++){
+      var xx=s?291:29;
+      line(c,xx,4,xx,52,p.dark,2);
+      rect(c,xx-12,4,24,8,p.deep);
+      for(var j=0;j<4;j++)rect(c,xx-10+j*6,5,4,5,p.light);
+    }
+    rect(c,0,56,W,4,p.light);
+    for(var k=0;k<16;k++){
+      rect(c,k*21+1,56,18,3,k%2?p.mid:p.dark);
+    }
+    // Perspective mow lanes. Near stripes spread naturally toward the player.
+    rect(c,0,60,W,WORLD_H-60,p.grass);
+    for(var i=0;i<11;i++){
+      var z0=i*.11-0.06,z1=z0+.10;
+      if(i%2===0)fieldShape(c,[[-2.0,z0],[2.0,z0],[2.0,z1],[-2.0,z1]],p.grassLight);
+    }
+    // Angular outfield boundary rope receding around the oval.
+    c.strokeStyle=p.light;c.lineWidth=1.4;c.beginPath();c.moveTo(10,163);
+    c.bezierCurveTo(-13,120,21,73,82,65);c.bezierCurveTo(130,55,190,55,238,65);
+    c.bezierCurveTo(299,73,333,120,310,163);c.stroke();
+    // Thin mower detail at the near edge, not touching player shadows.
+    for(var i=0;i<48;i++){
+      var xx=(i*67+11)%W, yy=116+(i*29)%48;
+      if(xx<102||xx>217)rect(c,xx,yy,2+(i%2),1,p.grassDark);
+    }
+    // Clay pitch and its raised edges / alternating wear strips and crease.
+    fieldShape(c,[[-.27,.015],[.27,.015],[.27,1.03],[-.27,1.03]],p.pitchDark);
+    fieldShape(c,[[-.247,.035],[.247,.035],[.247,1.02],[-.247,1.02]],p.pitch);
+    fieldShape(c,[[-.20,.045],[.20,.045],[.20,1.01],[-.20,1.01]],p.pitchLight);
+    fieldShape(c,[[-.082,.045],[.082,.045],[.082,1.01],[-.082,1.01]],p.pitch);
+    [0.14,.88].forEach(function(z){
+      fieldLine(c,[-.25,z],[.25,z],p.crease,2);
+      fieldLine(c,[-.18,z+.04],[-.18,z-.07],p.crease,1);
+      fieldLine(c,[.18,z+.04],[.18,z-.07],p.crease,1);
+    });
+    for(var i=0;i<18;i++){
+      var x=(i%4-1.5)*.095,z=.10+((i*19)%76)/100;
+      var at=project(x,z);rect(c,at.x,at.y,1+(at.s>.8?1:0),1,p.pitchDark);
+    }
+  }
+  function wicket(c,p,z,broken) {
+    var a=project(0,z),s=a.s,x=a.x,y=a.y,h=12*s,spread=4*s;
+    oval(c,x+2,y+1,6*s,2*s,mix(p.pitchDark,p.dark,.2));
+    for(var i=-1;i<=1;i++){
+      var xx=x+i*spread;
+      line(c,xx,y,xx+(broken&&i===1?4*s:0),y-h-(broken&&i===-1?2*s:0),p.dark,2.0*s);
+      line(c,xx-1,y-1,xx-1+(broken&&i===1?4*s:0),y-h,p.light,1.1*s);
+    }
+    if(!broken)line(c,x-spread-1,y-h,x+spread+1,y-h,p.dark,2*s);
+    else {line(c,x+6*s,y-h-4*s,x+11*s,y-h-1*s,p.dark,1.5*s);line(c,x-9*s,y-h+3*s,x-6*s,y-h+6*s,p.dark,1.5*s);}
+  }
+  function person(c,p,x,z,team,role,action,progress,flip) {
+    var a=project(x,z),s=a.s*(role==="fielder"?.88:1.02);
+    var col=team===0?p.user:p.cpu, trim=team===0?p.userLight:p.cpuLight;
+    var face=flip?-1:1, step=action==="run"?Math.sin(progress*23)*4:action==="hit"?2:0;
+    function r(xx,yy,w,h,color){rect(c,a.x+xx*s,a.y+yy*s,w*s,h*s,color);}
+    function l(x1,y1,x2,y2,color,w){line(c,a.x+x1*s,a.y+y1*s,a.x+x2*s,a.y+y2*s,color,w*s);}
+    oval(c,a.x+1,a.y,8.0*s,2.3*s,p.grassDark);
+    // Legs and boots with contrasting pixel trouser stripe.
+    if(role==="keeper"){r(-4,-8,4,7,col);r(1,-8,4,7,col);}
+    else{
+      l(-3,-11,-4-step,-2,p.dark,4);l(3,-11,3+step,-2,p.dark,4);
+      l(-3,-10,-4-step,-3,trim,2.5);l(3,-10,3+step,-3,trim,2.5);
+    }
+    r(-6-step,-2,5,2,p.dark);r(2+step,-2,5,2,p.dark);
+    // Torso shadow, shoulders, jersey and cap.
+    r(-6,-22,12,12,p.dark);r(-5,-21,10,10,col);
+    r(-4,-20,2,7,trim);r(-4,-12,8,1,p.white);
+    r(-4,-29,8,7,p.dark);r(-3,-29,6,6,p.skin);
+    r(-4,-31,8,3,col);r(-5,-28,10,2,trim);r(1,-25,2,2,p.skinShade);
+    if(role==="batter"){
+      // Front protection and a clearly readable bat silhouette.
+      r(-5-step,-10,4,8,p.dark);r(-4-step,-9,2,6,p.white);
+      r(2+step,-10,4,8,p.dark);r(3+step,-9,2,6,p.white);
+      var swing=action==="hit"?clamp(progress,0,1):0;
+      var handX=face*(5+3*swing),handY=-16-3*swing;
+      l(-face*4,-19,handX,handY,p.dark,4);l(-face*4,-18,handX,handY,col,2.5);
+      r(handX-2,handY-2,4,4,p.white);
+      var endX=face*(9+15*swing),endY=-3-27*swing;
+      l(handX,handY,endX,endY,p.dark,4.9);l(handX,handY,endX,endY,p.pitchLight,3.0);
+    }else if(role==="bowler"){
+      var arm=action==="release"?-20+Math.sin(progress*6)*5:action==="run"?-12+step:-10;
+      l(-4,-18,-8,-12-step,p.dark,4);l(-4,-18,-8,-12-step,col,2.2);
+      l(5,-18,8,arm,p.dark,4);l(5,-18,8,arm,col,2.2);
+      r(6,arm-2,4,4,p.skin);
+      if(action==="run"||action==="ready")r(7,arm-1,3,3,p.ball);
+    }else if(role==="keeper"){
+      l(-5,-18,-7,-9,p.dark,4);l(5,-18,7,-9,p.dark,4);
+      r(-9,-10,5,4,p.white);r(5,-10,5,4,p.white);
+    }else{
+      l(-5,-18,-7,-11-step,p.dark,3);l(5,-18,7,-11+step,p.dark,3);
+      r(-8,-12-step,3,3,p.skin);r(6,-12+step,3,3,p.skin);
+    }
+  }
+  function drawBall(c,p,x,z,height) {
+    var a=project(x,z),r=clamp(1.65+a.s*.9,1.7,3.2);
+    oval(c,a.x,a.y+1,r*1.15,Math.max(1,r*.45),p.grassDark);
+    var y=a.y-height*a.s;
+    rect(c,a.x-r-1,y-r+1,r*2+2,r*2-1,p.dark);
+    rect(c,a.x-r+1,y-r,r*2-1,r*2+1,p.ball);
+    rect(c,a.x-r+1,y-r+1,1.1,2,p.white);
+    line(c,a.x,y-r+1,a.x+r-1,y+r-1,p.white,.8);
+  }
+  function lengthName(k){return ["YORKER","GOOD","SHORT"][clamp(Math.round(num(k,1)),0,2)];}
+  function aimName(k){return k<0?"LEG":k>0?"OFF":"STRAIGHT";}
+  function getScore(g,i){return g.scores&&g.scores[i]||{runs:0,wickets:0,balls:0,history:[]};}
+  function score(g,i){var a=getScore(g,i);return num(a.runs,0)+"/"+num(a.wickets,0);}
+  function overs(a){var b=Math.max(0,num(a.balls,0));return Math.floor(b/6)+"."+(b%6);}
+  function roleOf(g){return g.battingTeam===1?"BOWL":"BAT";}
+  function matchScene(c,p,g) {
+    var bowling=roleOf(g)==="BOWL", phase=g.phase||"setup";
+    var t=clamp(num(g.elapsed,0)/Math.max(1,num(g.duration,1000)),0,1);
+    var bowlerZ=bowling?.075:.97, batterZ=bowling?.91:.10, keeperZ=bowling?1.09:-.025;
+    var fieldTeam=bowling?0:1,batTeam=1-fieldTeam;
+    var fielders=[[-1.34,.74],[-.87,.87],[-.58,.66],[.58,.68],[.90,.86],[1.33,.70],[-.81,.34],[.83,.36]];
+    // Fielders crouch and then run toward the shot during result; sort depth.
+    var ents=fielders.map(function(pos,i){
+      var dx=phase==="result"&&g.lastResult&&!g.lastResult.wicket?num(g.shotDir,0)*t*.12:0;
+      return {x:pos[0]+dx,z:pos[1],team:fieldTeam,role:"fielder",action:phase==="result"&&i%3===0?"run":"ready",progress:t};
+    });
+    var bowlerAction=phase==="runup"?"run":phase==="delivery"?"release":phase==="result"&&bowling&&t<.42?"release":"ready";
+    var runStart=bowling?-.035:1.13;
+    var actualBowler=phase==="runup"?lerp(runStart,bowlerZ,t):phase==="ready"?runStart:bowlerZ;
+    ents.push({x:bowling?-.12:.07,z:actualBowler,team:fieldTeam,role:"bowler",action:bowlerAction,progress:t});
+    var hit=(phase==="delivery"&&(g.shotDir!==null&&g.shotDir!==undefined||g.blocking))||phase==="result"&&g.lastResult&&!g.lastResult.wicket&&(!bowling||t>.43);
+    ents.push({x:.14,z:batterZ,team:batTeam,role:"batter",action:hit?"hit":"ready",progress:hit?Math.max(.4,t):t,flip:bowling});
+    ents.push({x:-.11,z:keeperZ,team:fieldTeam,role:"keeper",action:"ready",progress:t});
+    // Non-striker and umpire are distinct silhouettes near the bowler.
+    ents.push({x:.35,z:bowlerZ+.015,team:batTeam,role:"batter",action:"ready",progress:0,flip:!bowling});
+    var umpireZ=bowling?.02:1.02;
+    ents.push({x:-.34,z:umpireZ,team:2,role:"umpire",action:"ready",progress:0});
+    // Render far wicket/characters before near wicket/characters.
+    var broken=phase==="result"&&(!bowling||t>.43)&&g.lastResult&&g.lastResult.wicket&&String(g.lastResult.kind||"").toLowerCase().indexOf("bowled")>=0;
+    ents.push({z:.88,wicket:true,broken:broken&&bowling},{z:.08,wicket:true,broken:broken&&!bowling});
+    ents.sort(function(a,b){return b.z-a.z;}).forEach(function(e){
+      if(e.wicket){wicket(c,p,e.z,e.broken);return;}
+      if(e.role==="umpire"){
+        var a=project(e.x,e.z);
+        oval(c,a.x,a.y,5*a.s,1.8*a.s,p.grassDark);
+        rect(c,a.x-3*a.s,a.y-12*a.s,6*a.s,11*a.s,p.dark);
+        rect(c,a.x-5*a.s,a.y-23*a.s,10*a.s,12*a.s,p.white);
+        rect(c,a.x-3*a.s,a.y-29*a.s,6*a.s,7*a.s,p.skin);
+        rect(c,a.x-5*a.s,a.y-29*a.s,10*a.s,3*a.s,p.dark);
+      }else person(c,p,e.x,e.z,e.team,e.role,e.action,e.progress,e.flip);
+    });
+    function flight(progress,len,lane){
+      progress=clamp(progress,0,1.18);
+      var bounce=[.86,.63,.44][clamp(Math.round(num(len,1)),0,2)];
+      var from=bowlerZ,to=batterZ,z=lerp(from,to,progress);
+      var x=lerp(bowling?-.08:.06,lane*.12,progress);
+      var height=progress<=bounce?lerp(21,1,progress/Math.max(.01,bounce))+Math.sin(progress/bounce*Math.PI)*5:
+        progress>1?Math.max(1,6*(1.18-progress)/.18):
+        2+Math.sin((progress-bounce)/(1-bounce)*Math.PI*.77)*9;
+      drawBall(c,p,x,z,height);
+      if(progress<bounce){var a=project(lane*.10,lerp(from,to,bounce));oval(c,a.x,a.y,5*a.s,2*a.s,p.dark);oval(c,a.x,a.y,2.8*a.s,1*a.s,p.light);}
+    }
+    if(phase==="delivery"){
+      if(bowling){
+        // The release meter is the run-up's final arm action, not an
+        // already airborne ball. Show selected landing target until release.
+        var b=[.86,.63,.44][clamp(Math.round(num(g.length,1)),0,2)],lane=num(g.aim,0);
+        var a=project(lane*.10,lerp(bowlerZ,batterZ,b));
+        oval(c,a.x,a.y,7*a.s,3*a.s,p.dark);oval(c,a.x,a.y,5*a.s,2*a.s,p.light);oval(c,a.x,a.y,2*a.s,1*a.s,p.dark);
+        drawBall(c,p,-.09,bowlerZ,18+Math.sin(t*Math.PI)*7);
+      }else{
+        // At ideal timing, the pitched delivery physically reaches the bat.
+        var ideal=clamp(num(g.ideal,num(g.duration,1000)*.8)/Math.max(1,num(g.duration,1000)),.35,.95);
+        flight(t/ideal,g.ballLength,num(g.ballLine,0));
+      }
+    }else if(phase==="result"&&g.lastResult){
+      if(bowling&&t<.43)flight(t/.43,g.lastResult.length,num(g.lastResult.line,0));
+      else if(!g.lastResult.wicket&&num(g.lastResult.runs,0)>0){
+        var rt=bowling?clamp((t-.43)/.57,0,1):t;
+        var dir=num(g.lastResult.direction,num(g.shotDir,num(g.aim,0))),rr=num(g.lastResult.runs,0),batZ=batterZ;
+        var z=lerp(batZ,bowling?.25:.84,rt),x=dir*lerp(.13,rr>=4?1.25:.50,rt)+.12;
+        drawBall(c,p,x,z,rr>=4?Math.sin(rt*Math.PI)*24:Math.sin(rt*Math.PI)*7);
+      }
+    }
+    // Tiny field-camera badge banks; no repeated score (outside canvas).
+    shadeRect(c,5,4,69,15,p.deep,p.light);
+    text(c,g.battingTeam==null?"MATCH CAM":roleOf(g)==="BAT"?"BAT CAM":"BOWL CAM",39,12,9,p.light,"center",true,62);
+    shadeRect(c,230,4,85,15,p.deep,p.light);
+    text(c,g.battingTeam==null?num(g.overs,2)+" OVER MATCH":(num(g.innings,0)+1)+"/2  INN  ·  "+overs(getScore(g,num(g.battingTeam,0))),272,12,8.5,p.light,"center",true,79);
+  }
+  function hud(c,p,g) {
+    rect(c,0,WORLD_H,W,H-WORLD_H,p.panel);
+    rect(c,0,WORLD_H,W,1,p.dark);
+    var bowling=roleOf(g)==="BOWL",phase=g.phase||"setup",live=phase==="delivery"||phase==="runup";
+    var label=bowling?"BOWL  "+aimName(num(g.aim,0)):"SHOT  "+aimName(num(g.aim,0));
+    text(c,label,7,173,9,p.dark,"left",true,108);
+    text(c,bowling?lengthName(g.length):lengthName(g.ballLength),313,173,9,p.dark,"right",true,90);
+    if(live){
+      var x=101,y=170,w=118,h=8,progress=clamp(num(g.elapsed,0)/Math.max(1,num(g.duration,1000)),0,1);
+      var ideal=clamp(num(g.ideal,num(g.duration,1000)*.76)/Math.max(1,num(g.duration,1000)),0,1);
+      var delta=clamp(num(g.window,num(g.duration,1000)*.10)/Math.max(1,num(g.duration,1000)),.02,.28);
+      // Use actual engine ideal/window, never visual-only timing.
+      shadeRect(c,x,y,w,h,p.mid,p.dark);
+      var low=clamp(ideal-delta,0,1),high=clamp(ideal+delta,0,1);
+      if(phase==="delivery"){
+        rect(c,x+1+(w-2)*low,y+1,Math.max(3,(w-2)*(high-low)),h-2,p.good);
+        line(c,x+1+(w-2)*ideal,y-1,x+1+(w-2)*ideal,y+h+1,p.dark,1);
+      }
+      var cursor=x+1+(w-2)*progress;
+      rect(c,cursor-1,y-2,3,h+4,p.deep);
+      rect(c,cursor,y-1,1,h+2,p.light);
+      text(c,phase==="runup"?"RUN-UP":(bowling?"RELEASE ZONE":"HIT ZONE"),160,184,8.5,p.dark,"center",true,128);
+    }else{
+      text(c,phase==="ready"?"READY":phase==="result"?"BALL COMPLETE":"MATCH",160,173,9,p.dark,"center",true,95);
+    }
+    var hint=phase==="ready"?(bowling?"← → LINE   ▲▼ LENGTH   A START":"← ↑ → SHOT DIRECTION   A START"):
+      phase==="runup"?"WATCH THE RUN-UP":
+      phase==="delivery"?(bowling?"A RELEASE AT MARKER":"A HIT   ·   ▼ BLOCK AT MARKER"):
+      phase==="result"?"A NEXT BALL":phase==="inningsBreak"?"A NEXT INNINGS":phase==="matchOver"?"A NEW MATCH":"A SELECT";
+    text(c,hint,160,194,9,p.dark,"center",true,306);
+  }
+  function boxed(c,p,title,sub,x,y,w,h) {
+    rect(c,x+3,y+3,w,h,p.deep);
+    shadeRect(c,x,y,w,h,p.panel,p.dark);
+    rect(c,x+1,y+1,w-2,23,p.deep);
+    text(c,title,x+w/2,y+12,13,p.light,"center",true,w-14);
+    if(sub)text(c,sub,x+w/2,y+35,10,p.dark,"center",false,w-14);
+  }
+  function choiceRow(c,p,choices,selected,x,y,w,h) {
+    var n=choices.length,gap=5,ww=(w-gap*(n-1))/n;
+    choices.forEach(function(label,i){
+      var left=x+i*(ww+gap),active=i===selected;
+      shadeRect(c,left,y,ww,h,active?p.dark:p.panel,p.dark);
+      if(active)rect(c,left+2,y+2,ww-4,2,p.mid);
+      text(c,label,left+ww/2,y+h/2,11.5,active?p.light:p.dark,"center",true,ww-5);
+    });
+  }
+  function summary(c,p,g,phase) {
+    if(phase==="setup"){
+      boxed(c,p,"GREY CRICKET","Choose match length",35,31,250,133);
+      var choices=[1,2,5,10],selected=num(g.settings&&g.settings.selection,choices.indexOf(num(g.overs,g.settings&&g.settings.overs||2)));if(selected<0)selected=1;
+      choiceRow(c,p,choices.map(function(i){return i+" OV";}),selected,48,82,224,31);
+      text(c,"Two innings  •  Bat & bowl",160,127,10,p.dark,"center",false,225);
+      text(c,"← → SELECT LENGTH      A CONFIRM",160,150,9,p.dark,"center",true,232);
+    }else if(phase==="toss"){
+      boxed(c,p,"MATCH TOSS","Call the coin",43,34,234,126);
+      var ts=g.toss||{},call=String(ts.call||g.settings&&g.settings.tossCall||"heads").toLowerCase();
+      choiceRow(c,p,["HEADS","TAILS"],call==="tails"||call==="1"?1:0,58,86,204,30);
+      text(c,num(g.overs,2)+" OVER MATCH",160,128,10,p.dark,"center",true,200);
+      text(c,"← → CHOOSE      A CALL",160,148,9,p.dark,"center",true,218);
+    }else if(phase==="tossResult"||phase==="choice"){
+      var ts=g.toss||{},won=ts.winner===0,choice=String(ts.choice||"bat").toLowerCase();
+      boxed(c,p,won?"YOU WON THE TOSS":"CPU WON THE TOSS",
+        "COIN: "+String(ts.result||"").toUpperCase(),33,29,254,132);
+      if(won){
+        choiceRow(c,p,["BAT FIRST","BOWL FIRST"],choice==="bowl"?1:0,47,80,226,33);
+        text(c,"← → CHOOSE      A CONFIRM",160,145,9,p.dark,"center",true,238);
+      }else{
+        text(c,"CPU CHOSE TO "+choice.toUpperCase(),160,99,13,p.dark,"center",true,224);
+        text(c,"A CONTINUE",160,145,10,p.dark,"center",true,224);
+      }
+    }else if(phase==="inningsBreak"||phase==="matchOver"){
+      var over=phase==="matchOver",title=over?(g.winner===-1?"MATCH TIED":g.winner===0?"YOU WIN!":"CPU WINS"):"INNINGS COMPLETE";
+      boxed(c,p,title,over?"FINAL SCORECARD":"Change ends • Second innings",34,22,252,148);
+      var sy=76;
+      [0,1].forEach(function(i){
+        var a=getScore(g,i),x=49,y=sy+i*26;
+        rect(c,x,y-10,222,21,i===0?mix(p.mid,p.panel,.56):p.panel);
+        text(c,i===0?"YOU":"CPU",x+7,y,11,p.dark,"left",true,60);
+        text(c,score(g,i),x+122,y,14,p.dark,"center",true,68);
+        text(c,overs(a)+" OV",x+215,y,9,p.dark,"right",true,69);
+      });
+      text(c,over?String(g.message||"Match complete"):("TARGET: "+num(g.target,0)),160,133,10,p.dark,"center",true,228);
+      text(c,over?"A PLAY AGAIN":"A START INNINGS",160,156,10,p.dark,"center",true,228);
+    }
+  }
+  function resultBanner(c,p,g){
+    var r=g.lastResult||{},label=String(r.message||g.message||"BALL COMPLETE").toUpperCase();
+    var secondary=r.timing==null?"":String(r.timing).toUpperCase();
+    var b=String(r.kind||"").toLowerCase(),tone=r.wicket?p.dark:num(r.runs,0)>=4?p.good:p.panel;
+    shadeRect(c,94,24,132,36,p.panel,p.deep);
+    rect(c,95,25,130,17,tone);
+    text(c,label,160,33,11,r.wicket?p.light:p.dark,"center",true,125);
+    text(c,secondary||((num(r.runs,0)===1?"1 RUN":num(r.runs,0)+" RUNS")+(b==="dot"?" · DOT":"")),160,50,9,p.dark,"center",true,124);
+  }
+  function paused(c,p,guard) {
+    c.save();c.globalAlpha=.59;rect(c,0,0,W,H,p.deep);c.restore();
+    boxed(c,p,"PAUSED",guard||"Match progress retained",72,62,176,76);
+    text(c,"START  RESUME",160,116,11,p.dark,"center",true,164);
+  }
+  function draw(ctx,g,palette,options) {
+    if(!ctx||!g)return;
+    var c=ctx, p=colors(palette,options&&options.theme||options&&options.name||"color");
+    c.save();
+    c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;
+    rect(c,0,0,W,H,p.bg);
+    stadium(c,p);matchScene(c,p,g);hud(c,p,g);
+    var phase=g.phase||"setup";
+    if(phase==="setup"||phase==="toss"||phase==="tossResult"||phase==="choice"||phase==="inningsBreak"||phase==="matchOver"){
+      c.save();c.globalAlpha=.27;rect(c,0,0,W,WORLD_H,p.deep);c.restore();
+      summary(c,p,g,phase);
+      // Setup/result footers are already explicit in their summary panels.
+      rect(c,0,166,W,34,p.panel);
+      rect(c,0,166,W,1,p.dark);
+      text(c,phase==="setup"?"QUICK MATCH  •  1 / 2 / 5 / 10 OVERS":
+        phase==="toss"?"COIN TOSS":
+        phase==="tossResult"||phase==="choice"?"DECIDE FIRST INNINGS":
+        phase==="inningsBreak"?"HALF TIME": "MATCH COMPLETE",160,177,10,p.dark,"center",true,308);
+      text(c,phase==="inningsBreak"?"A NEXT INNINGS · START PAUSE":phase==="matchOver"?"A NEW MATCH · B HOME":"A SELECT · B HOME",160,192,9,p.dark,"center",true,308);
+    }else if(phase==="result")resultBanner(c,p,g);
+    if(g.paused)paused(c,p,options&&options.guard);
+    c.restore();
+  }
+  root.GreyCricketRender={draw:draw};
+})(typeof window!=="undefined"?window:globalThis);
+
+/* Full Cricket match: pocket shell lifecycle, sound, score and pet integration. */
+var cricket=GreyCricketModel.create(Math.random),cricketCv=null,cricketCtx=null;
+var cricketRAF=0,cricketGen=0,cricketLast=0,cricketRenderAt=0,cricketSeenBall="",cricketSeenResult=false,cricketRenderSig="";
+cricket.running=false;
+function cricketActive(){return ["ready","runup","delivery","result","inningsBreak"].indexOf(cricket.phase)>=0}
+function cricketSafe(fn){
+  try{return fn()}catch(e){
+    if(typeof logError==="function")try{logError("cricket",e)}catch(ignore){}
+    try{resetCricket();cricket.message="MATCH RECOVERED · A TO START";drawCricket()}catch(ignore){stopCricket();setText($("hint-cricket"),"CRICKET RECOVERY · B HOME")}
+  }
 }
 function resetCricket(){
-  cricket.score=0;cricket.wkts=0;cricket.balls=0;cricket.aim=0;
-  cricket.target=26+Math.floor(Math.random()*16); /* 26-41 chase */
-  cricket.phase="ready";cricket.paused=false;cricket.result="";cricket.shot=null;cricket.commentary="";
-  cricket.caught=false;cricket.bowled=false;cricket.timing="";
-  cricket.freeHit=false;cricket.freeHitNext=false;cricket.overBreak=false;
-  cricket.lastRuns=0;cricket.early=0;cricket.late=0;cricket.perfect=0;
-  cricket.overDone=false;cricket.guardMsg="";cricket.guardUntil=0;cricket.guardBtn=null;
-  cricket.shotDir=0;cricket.blocking=false;cricket.ballT=0;
-  cricket.swingAt=-9999;cricket.extra=null;cricket.recoverMsg="";
+  var running=!!cricket.running;
+  GreyCricketModel.reset(cricket);cricket.running=running;
+  cricketSeenBall="";cricketSeenResult=false;cricketLast=performance.now();cricketRenderAt=0;
+  cricket.guardBtn=null;cricket.guardUntil=0;cricket.guardMsg="";
   updateCricketBar();
 }
-function updateCricketBar(){
-  var s=$("cricket-score"),t=$("cricket-target"),b=$("cricket-balls");
-  var sv=cricket.score+"/"+cricket.wkts+(cricket.freeHit?" ★FH":"");
-  if(s._v!==sv){s._v=sv;s.textContent=sv}
-  var tv=tr("cricketTarget")+" "+cricket.target;
-  if(t._v!==tv){t._v=tv;t.textContent=tv}
-  var bv="OV "+Math.floor(cricket.balls/6)+"."+(cricket.balls%6)+
-    " · "+tr("cricketBalls")+" "+(12-cricket.balls);
-  if(b._v!==bv){b._v=bv;b.textContent=bv}
+function startCricket(){
+  cancelAnimationFrame(cricketRAF);cricketGen++;
+  cricket.running=true;cricketLast=performance.now();cricketRenderAt=0;
+  cricket.guardBtn=null;cricket.guardUntil=0;cricket.guardMsg="";
+  cricketSafe(drawCricket);cricketLoop(cricketGen);
 }
-function bowlBall(){
-  var secondOver=cricket.balls>=6;
-  cricket.phase="runup";cricket.runupT=performance.now();
-  cricket.swingAt=-9999;cricket.shot=null;cricket.result="";cricket.commentary="";
-  cricket.caught=false;cricket.bowled=false;cricket.timing="";cricket.overBreak=false;
-  cricket.blocking=false;cricket.guardMsg="";cricket.recoverMsg="";
-  cricket.freeHit=cricket.freeHitNext;cricket.freeHitNext=false;
-  var r=Math.random();
-  cricket.ballType=secondOver
-    ?(r<.32?"fast":r<.52?"slow":r<.78?"yorker":"bouncer")
-    :(r<.40?"fast":r<.74?"slow":r<.87?"yorker":"bouncer");
-  var base={fast:800,slow:1180,yorker:880,bouncer:940}[cricket.ballType];
-  cricket.ballDur=base*(secondOver?.88:1)*(.94+Math.random()*.12);
-  var lines=secondOver?[-1,-1,-.5,0,.5,1,1]:[-1,-.5,0,0,.5,1];
-  cricket.ballLine=lines[Math.floor(Math.random()*lines.length)];
-  cricket.extra=null;
-  var er=Math.random();
-  if(er<.06){cricket.extra="wide";cricket.ballLine=(Math.random()<.5?-1.6:1.6)}
-  else if(er<.11)cricket.extra="noball";
-  updateCricketBar();
+function stopCricket(){
+  if(cricketActive())cricket.paused=true;
+  cricket.running=false;cricketGen++;cancelAnimationFrame(cricketRAF);
+  cricketRAF=0;cricket.guardBtn=null;cricket.guardMsg="";
 }
-function cricketOutcome(runs,wicket,label,sound,kind){
-  if(cricket.phase!=="bowling")return; /* ek ball ka ek hi result, mash se dohra nahi */
-  var legal=true;
-  if(cricket.extra==="wide"){
-    legal=false;wicket=false;runs=1;label="WIDE +1";kind="wide";sound="wide";
-    cricket.caught=false;cricket.bowled=false;cricket.shot=null;
-    if(cricket.freeHit)cricket.freeHitNext=true; /* wide par free hit bachi rehti hai */
-  }else if(cricket.extra==="noball"){
-    legal=false;runs+=1;cricket.freeHitNext=true;
-    if(wicket){wicket=false;label="NO BALL!";kind="noball";
-      cricket.caught=false;cricket.bowled=false;cricket.shot=null}
-    else{label=label?label+" + NB":"NO BALL!";kind="noball"}
-    sound="wide";
-  }else if(wicket&&cricket.freeHit){
-    wicket=false;runs=Math.max(0,runs);label="FREE HIT!";kind="freehit";sound="wide";
-    cricket.caught=false;cricket.bowled=false;cricket.shot=null;
-  }
-  if(legal)cricket.balls++;
-  if(wicket)cricket.wkts++;else cricket.score+=runs;
-  cricket.lastRuns=wicket?0:runs;
-  cricket.result=label;
-  cricket.commentary=cricketComm(kind||"dot");
-  cricket.phase="result";cricket.resultT=performance.now();
-  if(legal&&cricket.balls===6&&cricket.score<cricket.target&&cricket.wkts<3){
-    cricket.overBreak=true;cricket.commentary=cricketComm("over");
-  }
-  if(sound)sfx(sound);
-  if(cricket.score>cricket.hi){cricket.hi=cricket.score;store.set("cricket.hi",cricket.hi)}
-  if(cricket.score>=cricket.target&&cricket.target>cricket.bestChase){
-    cricket.bestChase=cricket.target;store.set("cricket.bestChase",cricket.bestChase);
-  }
-  updateCricketBar();
-}
-function cricketSwing(){
-  if(cricket.paused)return;
-  if(cricket.phase==="ready"||cricket.phase==="over"){
-    if(cricket.phase==="over")resetCricket();
-    sfx("confirm");bowlBall();return;
-  }
-  cricket.swingAt=performance.now(); /* swing animation har haal mein */
-  if(cricket.phase!=="bowling")return;
-  if(cricket.result)return;
-  var p=cricket.ballT/cricket.ballDur; /* 1 = bat ke paas */
-  var opt={fast:.97,slow:.95,yorker:.99,bouncer:.92}[cricket.ballType];
-  var dt=p-opt; /* - = early, + = late */
-  var adt=Math.abs(dt);
-  /* sahi direction chuna toh timing window thodi badi — Nokia wala fair hisaab */
-  var aimMatch=(cricket.aim===0&&Math.abs(cricket.ballLine)<=.5)||
-               (cricket.aim!==0&&Math.sign(cricket.ballLine)===cricket.aim);
-  var tol=aimMatch?1.18:.88;
-  var dir=cricket.aim; /* -1 leg, 0 straight, 1 off */
-  cricket.shotDir=dir;cricket.blocking=false; /* animation isi disha ki hogi */
-  cricket.timing=adt<=.045?"PERFECT!":dt<0?"EARLY":"LATE";
-  if(adt<=.045*tol){
-    cricket.perfect++;
-    cricket.shot={dir:dir,dist:1,height:1};
-    cricketOutcome(6,false,"SIX!","six",Math.random()<.5?"perfect":"six");
-  }else if(adt<=.10*tol){
-    cricket.shot={dir:dir,dist:.94,height:.45};
-    cricketOutcome(4,false,"FOUR!","four","four");
-  }else if(adt<=.17*tol){
-    cricket.shot={dir:dir,dist:.58,height:.22};
-    cricketOutcome(2,false,"2 RUNS","hit","runs");
-  }else if(adt<=.25*tol){
-    cricket.shot={dir:dir,dist:.4,height:.12};
-    cricketOutcome(1,false,"1 RUN","hit","runs");
-  }else if(adt<=.33*tol){
-    if(dt<0)cricket.early++;else cricket.late++;
-    cricket.shot={dir:dir,dist:.46,height:.8};
-    if(Math.random()<.5){cricket.caught=true;
-      cricketOutcome(0,true,tr("cricketOut"),"catch","caught")}
-    else cricketOutcome(1,false,"1 RUN","hit",dt<0?"early":"late");
-  }else{
-    if(dt<0)cricket.early++;else cricket.late++;
-    if(Math.abs(cricket.ballLine)<=.5&&cricket.ballType!=="bouncer"&&Math.random()<.75){
-      cricket.bowled=true;cricketOutcome(0,true,tr("cricketBowled"),"wicket","bowled");
-    }else if(Math.random()<.45){
-      cricketOutcome(0,true,tr("cricketOut"),"wicket","out");
-    }else cricketOutcome(0,false,tr("cricketMiss"),"error",dt<0?"early":"late");
-  }
-}
-function cricketNoSwing(){
-  cricket.timing="";
-  if(cricket.extra){cricketOutcome(0,false,"","wide",cricket.extra);return}
-  if(Math.abs(cricket.ballLine)<=.5&&cricket.ballType!=="bouncer"){
-    cricket.bowled=true;cricketOutcome(0,true,tr("cricketBowled"),"wicket","bowled");
-  }else cricketOutcome(0,false,tr("cricketDot"),"move","dot");
-}
-function cricketMatchOver(){
-  if(cricket.overDone)return; /* pet khabar/XP ek hi baar */
-  cricket.overDone=true;
-  cricket.phase="over";
-  var won=cricket.score>=cricket.target;
-  sfx(won?"six":"gameover");
-  /* jeet ki lagataar ginti — pet coach isse yaad rakhega */
-  var streak=store.get("pet.cricketStreak",0);
-  if(!isFinite(streak)||streak<0)streak=0;
-  streak=won?Math.floor(streak)+1:0;
-  store.set("pet.cricketStreak",streak);
-  /* pet ko khabar: result + timing ki aadat (early/late) — coach banega */
-  store.set("pet.cricketNews",{won:won,score:cricket.score,target:cricket.target,
-    wkts:cricket.wkts,early:cricket.early,late:cricket.late,perfect:cricket.perfect,
-    balls:cricket.balls,streak:streak});
-  if(won&&typeof gainPetXP==="function")gainPetXP(5,true);
-}
-/* galti se laga SELECT/START match na uda de: pehla dabav sandesh,
-   2.2s ke andar doosra dabav hi asal kaam karega (list guard jaisa) */
 function cricketGuard(btn){
-  var live=cricket.phase==="runup"||cricket.phase==="bowling"||
-           cricket.phase==="result";
-  if(!live)return true;
+  if(!cricketActive())return true;
   var now=performance.now();
   if(cricket.guardBtn===btn&&now<cricket.guardUntil){
-    cricket.guardMsg="";cricket.guardBtn=null;return true;
+    cricket.guardBtn=null;cricket.guardMsg="";return true;
   }
   cricket.guardBtn=btn;cricket.guardUntil=now+2200;
-  var key=btn==="b"?"B":"SELECT";
-  cricket.guardMsg=lang==="hi"?key+" PHIR DABAO = HOME":key+" AGAIN = HOME";
-  sfx("move");
-  return false;
+  cricket.guardMsg=(btn==="b"?"B":"SELECT")+" AGAIN = HOME";
+  cricket.paused=true;sfx("move");drawCricket();return false;
 }
-function cricketLoop(gen){
-  if(!cricket.running||gen!==cricket.loopGen)return; /* purana chain yahin rukta hai */
-  cricket.raf=requestAnimationFrame(function(){cricketLoop(gen)});
-  try{
-    if(!cricketStateOk()){cricketRecover();return}
-    var now=performance.now();
-    var rawDt=now-(cricket.lastT||now);cricket.lastT=now;
-    if(rawDt<0)rawDt=0;
-    /* background/call/menu ke baad lamba antar: ghadi aage badh gayi par
-       match wahi rukna chahiye — saare samay-nishan utna hi sarka do,
-       ball chup-chaap aage nahi badhegi, result gayab nahi hoga */
-    if(rawDt>250){
-      var shift=rawDt-16;
-      cricket.runupT+=shift;cricket.resultT+=shift;
-      if(cricket.swingAt>0)cricket.swingAt+=shift;
-      if(cricket.guardUntil>now)cricket.guardUntil+=shift;
-      rawDt=16;
-    }
-    var dt=Math.min(50,rawDt);
-    if(sysMenu.open||cricket.paused){ /* M or START: freeze match clock. */
-      cricket.runupT+=rawDt;cricket.resultT+=rawDt;
-      if(cricket.swingAt>0)cricket.swingAt+=rawDt;
-      if(cricket.guardUntil>now)cricket.guardUntil+=rawDt;
-      if(cricket.paused&&!sysMenu.open&&!document.hidden)drawCricket();return;
-    }
-    cricket.frame++;
-    if(cricket.phase==="runup"&&now-cricket.runupT>820){
-      cricket.phase="bowling";cricket.ballT=0;
-    }else if(cricket.phase==="bowling"){
-      cricket.ballT+=dt;
-      if(cricket.ballT>cricket.ballDur*1.12)cricketNoSwing();
-    }else if(cricket.phase==="result"&&
-        now-cricket.resultT>(cricket.overBreak?2400:1850)){
-      if(cricket.score>=cricket.target||cricket.balls>=12||cricket.wkts>=3){
-        cricketMatchOver();
-      }else bowlBall(); /* agli ball khud aati hai */
-    }
-    if(!document.hidden)drawCricket();
-  }catch(e){cricketRecover()} /* ek frame ki galti = freeze nahi, reset sandesh */
+function cricketOvers(n){return Math.floor(n/6)+"."+(n%6)}
+function updateCricketBar(){
+  var g=cricket;
+  if(!g||!g.scores)return;
+  var active=g.scores[g.battingTeam]||g.scores[0],pre=["setup","toss","tossResult"].includes(g.phase);
+  var left=pre?"CRICKET":(g.battingTeam===0?"YOU ":"CPU ")+active.runs+"/"+active.wickets;
+  var mid=pre?(g.overs+" OVERS"):(g.target==null?"INN "+(g.innings+1):"TGT "+g.target);
+  var rr=active.balls?(active.runs*6/active.balls).toFixed(1):"0.0";
+  var right=pre?"MATCH":cricketOvers(active.balls)+"/"+g.overs+" · RR "+rr;
+  if(g.phase==="matchOver"){left="YOU "+g.scores[0].runs+"/"+g.scores[0].wickets;mid=g.winner===-1?"TIE":g.winner===0?"WIN":"LOSS";right="CPU "+g.scores[1].runs+"/"+g.scores[1].wickets}
+  setText($("cricket-score"),left);setText($("cricket-target"),mid);setText($("cricket-balls"),right);
+  var hint;
+  if(g.guardMsg&&performance.now()<g.guardUntil)hint=g.guardMsg;
+  else if(g.paused)hint="START RESUME · B HOME";
+  else if(g.phase==="setup")hint="◀ ▶ OVERS · A NEXT";
+  else if(g.phase==="toss"||g.phase==="tossResult")hint="◀ ▶ CHOOSE · A OK";
+  else if(g.phase==="inningsBreak")hint="A NEXT INNINGS · B HOME";
+  else if(g.phase==="matchOver")hint="A NEW MATCH · B HOME";
+  else if(g.phase==="result")hint="A NEXT BALL · START PAUSE";
+  else if(g.battingTeam===0)hint=g.phase==="ready"?"◀ ▲ ▶ AIM · A BALL":"A HIT · ▼ BLOCK · ◀ ▲ ▶ AIM";
+  else hint=g.phase==="ready"?"◀ ▶ LINE · ▲ ▼ LENGTH · A GO":"A RELEASE IN ZONE";
+  setText($("hint-cricket"),hint);
 }
-/* ---- side-view sprite helpers (integer pixel, 4 shade) ---- */
-function ckRect(x,px,py,w,h,c){x.fillStyle=c;x.fillRect(Math.round(px),Math.round(py),w,h)}
-function ckLimb(x,x1,y1,x2,y2,w,c){
-  x.strokeStyle=c;x.lineWidth=w;x.lineCap="square";
-  x.beginPath();x.moveTo(Math.round(x1),Math.round(y1));
-  x.lineTo(Math.round(x2),Math.round(y2));x.stroke();
-}
-/* chhota fielder/keeper/umpire: sir, shareer, taangein; dive/jump optional */
-function ckFielder(x,fx,fy,pose,shade){
-  var c=shade||SHADES[3];
-  if(pose==="dive"){ /* hawa mein leta hua */
-    ckRect(x,fx-14,fy-16,22,7,c);ckRect(x,fx+8,fy-18,7,7,c);
-    ckRect(x,fx-22,fy-12,9,4,c);ckRect(x,fx+14,fy-22,4,10,c);
-    return;
+function cricketUpdateEvents(){
+  var g=cricket;
+  var own=g.scores[0],op=g.scores[1];
+  if(own.runs>Math.max(0,Number(store.get("cricket.hi",0))||0))store.set("cricket.hi",own.runs);
+  if(g.lastResult){
+    var r=g.lastResult,key=[r.team,r.over,r.ball,r.runs,r.wicket].join("/");
+    if(key!==cricketSeenBall){cricketSeenBall=key;
+      sfx(r.wicket?"wicket":r.runs===6?"six":r.runs===4?"four":r.runs?"hit":"move");
+    }
   }
-  var jump=pose==="jump"?-12:0;
-  ckRect(x,fx-4,fy-34+jump,8,8,c);                 /* sir */
-  ckRect(x,fx-5,fy-38+jump,10,4,c);                /* cap */
-  ckRect(x,fx-5,fy-26+jump,10,14,c);               /* shareer */
-  if(pose==="crouch"){
-    ckRect(x,fx-7,fy-12,6,12,c);ckRect(x,fx+2,fy-12,6,12,c);
-    ckRect(x,fx+5,fy-20,10,4,c);                   /* gloves aage */
-  }else if(pose==="arms"||pose==="jump"){
-    ckRect(x,fx-11,fy-34+jump,4,12,c);ckRect(x,fx+7,fy-34+jump,4,12,c);
-    ckRect(x,fx-6,fy-12+jump,5,12,c);ckRect(x,fx+2,fy-12+jump,5,12,c);
-  }else if(pose==="run1"||pose==="run2"){
-    var s=pose==="run1"?1:-1;
-    ckLimb(x,fx,fy-12,fx-7*s,fy,5,c);ckLimb(x,fx,fy-12,fx+7*s,fy-4,5,c);
-    ckLimb(x,fx,fy-22,fx+8*s,fy-14,4,c);ckLimb(x,fx,fy-22,fx-8*s,fy-16,4,c);
-  }else{
-    ckRect(x,fx-10,fy-24,4,11,c);ckRect(x,fx+6,fy-24,4,11,c);
-    ckRect(x,fx-6,fy-12,5,12,c);ckRect(x,fx+2,fy-12,5,12,c);
+  if(g.phase==="matchOver"&&!cricketSeenResult){
+    cricketSeenResult=true;
+    var won=g.winner===0,tie=g.winner===-1,streak=won?Math.max(0,Number(store.get("pet.cricketStreak",0))||0)+1:0;
+    store.set("pet.cricketStreak",streak);
+    store.set("pet.cricketNews",{version:2,won:won,tie:tie,score:own.runs,wkts:own.wickets,balls:own.balls,
+      opponent:op.runs,opponentWickets:op.wickets,overs:g.overs,target:op.runs+1,streak:streak});
+    if(won&&typeof gainPetXP==="function")gainPetXP(5,true);
+    if(won&&g.battingTeam===0)store.set("cricket.bestChase",Math.max(Number(store.get("cricket.bestChase",0))||0,own.runs));
+    sfx(won?"six":tie?"confirm":"gameover");
   }
+}
+function cricketPress(btn){
+  cricketSafe(function(){
+    if(btn==="b"){if(cricketGuard("b"))goHome();return}
+    if(cricket.phase==="matchOver"&&(btn==="a"||btn==="start")){resetCricket();sfx("start");drawCricket();return}
+    var prior=cricket.phase,paused=cricket.paused;
+    GreyCricketModel.input(cricket,btn.toUpperCase());
+    if(cricket.paused!==paused)sfx("pause");
+    else if(cricket.phase!==prior)sfx("confirm");
+    else if(["left","right","up","down"].includes(btn))sfx("move");
+    if(!cricket.paused){cricket.guardBtn=null;cricket.guardMsg=""}
+    cricketUpdateEvents();drawCricket();
+  });
 }
 function drawCricket(){
   if(!cricketCv){cricketCv=$("cricket-canvas");cricketCtx=cricketCv.getContext("2d")}
-  var x=cricketCtx,W=320,H=200,now=performance.now();
-  x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;
-  var big=cricket.result==="SIX!"||cricket.result==="FOUR!";
-  var celebrating=big&&cricket.phase==="result";
-  /* ---- stands + crowd ---- */
-  ckRect(x,0,0,W,46,SHADES[1]);
-  ckRect(x,0,18,W,2,SHADES[2]);ckRect(x,0,35,W,2,SHADES[2]);
-  for(var k=26;k<W;k+=43){ckRect(x,k,20,2,15,SHADES[3]);ckRect(x,k+2,20,8,4+(cricket.frame%8<4?1:0),SHADES[k%2?0:2])}
-  for(var i=0;i<CRICKET_CROWD.length;i++){
-    var cp=CRICKET_CROWD[i];
-    var jump=celebrating&&((cricket.frame+i)%6<3)?-3:0;
-    ckRect(x,cp[0],cp[1]+jump,4,5,cp[2]?SHADES[2]:SHADES[3]);
-    ckRect(x,cp[0]+1,cp[1]-3+jump,2,2,SHADES[0]);
-  }
-  /* banner + floodlights */
-  ckRect(x,118,6,84,13,SHADES[3]);
-  x.fillStyle=SHADES[0];x.font=classicCanvasFont("7px 'Press Start 2P',monospace");x.textAlign="center";
-  x.fillText("GREY STADIUM",160,16);
-  [14,298].forEach(function(lx){
-    ckRect(x,lx,0,3,46,SHADES[3]);
-    ckRect(x,lx-5,2,13,8,SHADES[3]);
-    ckRect(x,lx-3,4,3,3,SHADES[0]);ckRect(x,lx+2,4,3,3,SHADES[0]);
-  });
-  /* boundary rope: FOUR/SIX par jhalakti hai */
-  ckRect(x,0,46,W,3,celebrating&&cricket.frame%8<4?SHADES[0]:SHADES[3]);
-  /* ---- outfield: mowing stripes ---- */
-  ckRect(x,0,49,W,H-49,SHADES[0]);
-  x.fillStyle=SHADES[1];
-  for(var st=0;st<W;st+=40)if((st/40)%2===0)x.fillRect(st,49,20,H-49);
-  x.fillStyle=hexA(SHADES[2],.25);for(var st=4;st<W;st+=12)for(var sy=70;sy<145;sy+=13)x.fillRect(st+(sy%3),sy,2,1);
-  /* ---- pitch (side se): lambi patti, dono crease ---- */
-  ckRect(x,26,150,268,20,isGlossTheme(theme)?"#b9a278":theme==="color"?"#b89b64":SHADES[2]);
-  ckRect(x,26,150,268,2,SHADES[3]);ckRect(x,26,168,268,2,SHADES[3]);
-  ckRect(x,58,148,3,24,SHADES[0]);   /* batting crease */
-  ckRect(x,248,148,3,24,SHADES[0]);  /* bowling crease */
-  ckRect(x,70,148,2,24,SHADES[2]);
-  ckRect(x,236,148,2,24,SHADES[2]);
-  for(var p=81;p<225;p+=13){ckRect(x,p,155+(p%4),5,1,SHADES[1]);ckRect(x,p+4,164-(p%3),3,1,SHADES[3])}
-  /* scorebug strip: need / RRR / overs */
-  if(cricket.phase!=="over"&&cricket.phase!=="ready"){
-    var need=Math.max(0,cricket.target-cricket.score),left=12-cricket.balls;
-    var rrr=left>0?(need/(left/6)).toFixed(1):"-";
-    x.fillStyle=SHADES[3];x.font=classicCanvasFont("7px 'Press Start 2P',monospace");x.textAlign="left";
-    x.fillText("NEED "+need+" OFF "+left+"  RRR "+rrr,6,60);
-    x.textAlign="right";
-    x.fillText(cricket.freeHit?"★ FREE HIT ★":
-      "OV "+Math.floor(cricket.balls/6)+"."+(cricket.balls%6),W-6,60);
-  }
-  /* ---- shot ball pehle gin lo (fielder chase ke liye) ---- */
-  var shotPos=null;
-  if(cricket.shot&&cricket.phase==="result"){
-    var t=Math.min(1,(now-cricket.resultT)/1150);
-    var ease=1-Math.pow(1-t,2);
-    var endX=cricket.shot.dir<0?14:cricket.shot.dir>0?306:288;
-    if(cricket.caught)endX=cricket.shot.dir<0?96:196;
-    var sx2=72+(endX-72)*ease*cricket.shot.dist+(cricket.caught?0:(1-cricket.shot.dist)*0);
-    if(cricket.caught)sx2=72+(endX-72)*Math.min(1,t*1.5);
-    /* disha ke hisaab se udaan: leg pull uncha baayein, off drive chapta
-       daayein, straight zameen ke saath bowler ke paas se, block pairon par */
-    var arcH=cricket.shot.dir<0?1.08:cricket.shot.dir>0?.62:.34;
-    var sy2=140-Math.sin(Math.min(1,t)*Math.PI)*86*cricket.shot.height*arcH-t*18;
-    if(cricket.shot.block){sx2=72+16*ease;sy2=142+16*Math.min(1,t*2.2)}
-    if(cricket.caught&&t>.62)sy2=104; /* fielder ke haath mein */
-    if(!cricket.caught&&!cricket.shot.block&&cricket.shot.height<.3)
-      sy2=Math.min(158,sy2+40*t);
-    shotPos={x:sx2,y:sy2,t:t,endX:endX};
-  }
-  /* ---- fielders: shot par sabse paas wala chase karta hai ---- */
-  var fielders=[[118,128],[196,116],[272,130]];
-  fielders.forEach(function(f,fi){
-    var fx=f[0],fy=f[1],pose="idle";
-    if(shotPos&&!cricket.caught){
-      var nearest=Math.abs(f[0]-shotPos.endX)<=
-        Math.min(Math.abs(fielders[0][0]-shotPos.endX),
-                 Math.abs(fielders[1][0]-shotPos.endX),
-                 Math.abs(fielders[2][0]-shotPos.endX));
-      if(nearest&&shotPos.t<.95){
-        fx=f[0]+(shotPos.x-f[0])*Math.min(1,shotPos.t*1.15);
-        fy=f[1]+(158-f[1])*shotPos.t*.55;
-        pose=(Math.floor(cricket.frame/5)%2)?"run1":"run2";
-        if(shotPos.t>.8&&cricket.shot.dist<.7)pose="dive";
-      }
-    }
-    if(cricket.caught&&cricket.phase==="result"&&
-       ((cricket.shot.dir<0&&fi===0)||(cricket.shot.dir>=0&&fi===1))){
-      fx=shotPos?shotPos.x:f[0];fy=140;pose="jump";
-    }
-    if(celebrating&&cricket.result==="SIX!")pose="arms";
-    ckFielder(x,fx,fy,pose,fi===1?SHADES[2]:SHADES[3]);
-  });
-  /* umpire bowler ke peeche */
-  ckFielder(x,286,150,cricket.extra==="wide"&&cricket.phase==="result"?"arms":"idle",SHADES[2]);
-  /* ---- non-striker (bowler end) + running between wickets ---- */
-  var runT=0;
-  if(cricket.phase==="result"&&cricket.lastRuns>0&&cricket.lastRuns<4)
-    runT=Math.min(1,(now-cricket.resultT)/900);
-  var swap=cricket.lastRuns%2===1?runT:Math.sin(runT*Math.PI)*.5;
-  var nsX=232-(232-84)*swap;
-  ckFielder(x,nsX,168,runT>0&&runT<1?((Math.floor(cricket.frame/4)%2)?"run1":"run2"):"idle",SHADES[2]);
-  /* bowler ke stumps */
-  ckRect(x,254,132,3,18,SHADES[3]);ckRect(x,259,132,3,18,SHADES[3]);ckRect(x,264,132,3,18,SHADES[3]);
-  /* ---- bowler: run-up -> delivery stride -> follow-through ---- */
-  var runP=cricket.phase==="runup"?Math.min(1,(now-cricket.runupT)/820):1;
-  var bowlerX,bowlerY=168,bowlingArm=0;
-  if(cricket.phase==="ready"||cricket.phase==="over"){bowlerX=292}
-  else if(cricket.phase==="runup"){
-    var e=runP*runP*(3-2*runP);
-    bowlerX=306-(306-256)*e;
-    if(runP>.86)bowlerY=168-Math.sin((runP-.86)/.14*Math.PI)*9; /* delivery jump */
-    bowlingArm=runP;
-  }else if(cricket.phase==="bowling"){
-    bowlerX=256-Math.min(14,cricket.ballT/28); /* follow-through */
-    bowlingArm=1;
-  }else{ /* result: wapas mark ki taraf */
-    bowlerX=242+Math.min(44,(now-cricket.resultT)/36);
-    bowlingArm=1;
-  }
-  var runCycle=(cricket.phase==="runup"&&runP<.86)?
-    (Math.floor(cricket.frame/4)%2?1:-1):0;
-  ckRect(x,bowlerX-4,bowlerY-40,9,9,SHADES[3]);            /* sir */
-  ckRect(x,bowlerX-5,bowlerY-44,11,4,SHADES[3]);           /* cap */
-  ckRect(x,bowlerX-5,bowlerY-31,11,17,SHADES[0]);          /* safed jersey */
-  ckRect(x,bowlerX-5,bowlerY-31,11,3,SHADES[3]);
-  ckRect(x,bowlerX-5,bowlerY-17,11,3,SHADES[3]);
-  if(runCycle!==0){
-    ckLimb(x,bowlerX,bowlerY-14,bowlerX-10*runCycle,bowlerY,6,SHADES[3]);
-    ckLimb(x,bowlerX,bowlerY-14,bowlerX+9*runCycle,bowlerY-7,6,SHADES[3]);
-  }else if(cricket.phase==="runup"&&runP>=.86){ /* stride: aage wala pair jama */
-    ckLimb(x,bowlerX,bowlerY-14,bowlerX-13,bowlerY,6,SHADES[3]);
-    ckLimb(x,bowlerX,bowlerY-14,bowlerX+11,bowlerY-12,6,SHADES[3]);
-  }else{
-    ckRect(x,bowlerX-7,bowlerY-14,6,14,SHADES[3]);
-    ckRect(x,bowlerX+2,bowlerY-14,6,14,SHADES[3]);
-  }
-  /* bowling arm: run-up mein ghumta, release par upar se aata hai */
-  var armAng;
-  if(cricket.phase==="runup")armAng=-.6-bowlingArm*2.4;
-  else if(cricket.phase==="bowling"&&cricket.ballT<200)armAng=-3+ (cricket.ballT/200)*1.6;
-  else armAng=-.7;
-  var handX=bowlerX-4+Math.sin(armAng)*17,handY=bowlerY-28-Math.cos(armAng)*17;
-  ckLimb(x,bowlerX-3,bowlerY-28,handX,handY,5,SHADES[3]);
-  ckLimb(x,bowlerX+4,bowlerY-27,bowlerX+11,bowlerY-16,4,SHADES[3]);
-  if(cricket.phase==="runup")ckRect(x,handX-3,handY-3,6,6,SHADES[3]); /* haath mein ball */
-  /* ---- keeper + batsman ke stumps ---- */
-  var keeperPose="crouch",keeperX=24;
-  if(cricket.extra==="wide"&&cricket.phase==="result"){keeperPose="dive";keeperX=30}
-  if(cricket.bowled&&cricket.phase==="result")keeperPose="arms";
-  ckFielder(x,keeperX,168,keeperPose,SHADES[2]);
-  var stumpsDown=cricket.bowled&&cricket.phase==="result";
-  if(stumpsDown){
-    ckRect(x,34,164,16,3,SHADES[3]);ckRect(x,44,152,3,12,SHADES[3]);
-    ckRect(x,28,158,12,3,SHADES[3]);ckRect(x,50,146,4,4,SHADES[3]); /* bail hawa mein */
-  }else{
-    ckRect(x,38,132,3,18,SHADES[3]);ckRect(x,43,132,3,18,SHADES[3]);ckRect(x,48,132,3,18,SHADES[3]);
-    ckRect(x,38,130,13,2,SHADES[2]);
-  }
-  /* ---- batsman: stance, tap, backlift, swing, follow-through ---- */
-  var batRunX=66+(232-66)*swap;
-  var bob=(cricket.phase==="ready"||cricket.phase==="runup")?
-    (Math.floor(cricket.frame/10)%2):0;
-  var bx=batRunX,by=168+bob;
-  var sinceSwing=now-cricket.swingAt;
-  /* DISHA WALI ANIMATION: leg pull baayein kandhe ke upar, off drive
-     daayein zameen ke saath, straight seedha neeche poora bat, block
-     naram mrit bat pairon ke saamne. [backlift, contact, follow] */
-  var swingDir=cricket.blocking?2:cricket.shotDir;
-  var SWING={ "-1":[-2.6,-1.0,-2.85], "0":[-2.3,.12,1.65],
-              "1":[-1.7,.55,.95], "2":[-.5,.38,.42] };
-  var sw=SWING[String(swingDir)]||SWING["0"];
-  var batAng,lean=0; /* 0 = bat neeche, negative = tip baayein-upar */
-  if(sinceSwing<150){
-    batAng=sw[0]+(sw[1]-sw[0])*(sinceSwing/150);
-    lean=swingDir===-1?-4:swingDir===1?4:swingDir===2?0:1;
-  }else if(sinceSwing<480){
-    batAng=sw[1]+(sw[2]-sw[1])*((sinceSwing-150)/330);
-    lean=swingDir===-1?-5:swingDir===1?5:swingDir===2?0:2;
-  }else if(sinceSwing<760){
-    batAng=sw[2]+(-.3-sw[2])*((sinceSwing-480)/280);
-    lean=(swingDir===-1?-2:swingDir===1?2:0)*(1-(sinceSwing-480)/280);
-  }else if(cricket.phase==="bowling"){
-    var bp=Math.min(1,cricket.ballT/cricket.ballDur);
-    /* backlift bhi chuni disha ki ore: leg = zyada peeche-upar, off = khula */
-    batAng=(cricket.aim<0?-.7:cricket.aim>0?-.05:-.3)-bp*(cricket.aim<0?1.9:1.65);
-    lean=cricket.aim*2*bp;
-  }else if(cricket.phase==="runup"){
-    batAng=(cricket.aim<0?-.7:cricket.aim>0?-.05:-.3)-runP*1.1;
-    lean=cricket.aim*1.5;
-  }else{
-    batAng=(Math.floor(cricket.frame/12)%2?-.15:-.45)+
-      (cricket.aim<0?-.35:cricket.aim>0?.3:0); /* stance bhi disha dikhaye */
-    lean=cricket.aim*1.5;
-  }
-  bx+=lean;
-  if(cricket.phase==="over"&&cricket.score>=cricket.target)batAng=2.6; /* jeet: bat hawa mein */
-  var running=runT>0&&runT<1;
-  ckRect(x,bx-4,by-46,10,10,SHADES[3]);                       /* helmet */
-  ckRect(x,bx+4,by-42,6,3,SHADES[3]);                         /* grill */
-  ckRect(x,bx-5,by-36,12,18,SHADES[0]);                       /* safed jersey */
-  ckRect(x,bx-5,by-36,12,3,SHADES[3]);ckRect(x,bx-5,by-21,12,3,SHADES[3]);
-  if(running){
-    var rs=Math.floor(cricket.frame/4)%2?1:-1;
-    ckLimb(x,bx,by-18,bx-9*rs,by,6,SHADES[3]);
-    ckLimb(x,bx,by-18,bx+9*rs,by-6,6,SHADES[3]);
-  }else{
-    ckRect(x,bx-8,by-18,7,18,SHADES[0]);ckRect(x,bx-8,by-18,7,3,SHADES[3]); /* pads */
-    ckRect(x,bx+3,by-18,7,18,SHADES[0]);ckRect(x,bx+3,by-18,7,3,SHADES[3]);
-  }
-  var gripX=bx+9,gripY=by-26;
-  var batTipX=gripX+Math.sin(batAng)*30,batTipY=gripY+Math.cos(batAng)*30;
-  ckLimb(x,bx+4,by-32,gripX,gripY,5,SHADES[3]);               /* baanh */
-  ckLimb(x,gripX,gripY,batTipX,batTipY,7,SHADES[2]);          /* bat */
-  ckLimb(x,gripX,gripY,batTipX,batTipY,3,SHADES[0]);
-  /* ---- ball: release -> pitch marker par bounce -> bat ---- */
-  if(cricket.phase==="bowling"){
-    var p=Math.min(1.12,cricket.ballT/cricket.ballDur);
-    var bounceP={fast:.68,slow:.55,yorker:.9,bouncer:.45}[cricket.ballType];
-    var bounceX=248-(248-72)*bounceP;
-    /* pitch marker: ball kahan giregi, pehle se dikhta hai (Nokia style) */
-    if(p<bounceP){
-      ckRect(x,bounceX-5,158,11,2,SHADES[3]);ckRect(x,bounceX-1,154,2,10,SHADES[3]);
-    }
-    var ballX=248-(248-70)*p;
-    var groundY=158;
-    var lift;
-    if(p<bounceP)lift=Math.sin(p/bounceP*Math.PI)*
-      {fast:34,slow:44,yorker:26,bouncer:40}[cricket.ballType]+18*(1-p/bounceP);
-    else lift=Math.sin(Math.min(1,(p-bounceP)/(1-bounceP))*Math.PI)*
-      {fast:12,slow:20,yorker:3,bouncer:34}[cricket.ballType];
-    var ballY=groundY-lift;
-    /* trail */
-    for(var tr2=1;tr2<=3;tr2++){
-      var tp=Math.max(0,p-tr2*.035);
-      ckRect(x,248-(248-70)*tp-2,ballY+tr2*2-2,4,4,SHADES[2]);
-    }
-    ckRect(x,ballX-5,groundY+4,10,3,SHADES[2]);               /* shadow */
-    ckRect(x,ballX-4,ballY-4,8,8,SHADES[3]);
-    ckRect(x,ballX-1,ballY-1,2,2,SHADES[0]);                  /* seam chamak */
-    /* timing meter: sweet zone beech mein, nishan ball ke saath */
-    var mx=104,mw=112;
-    ckRect(x,mx,186,mw,7,SHADES[1]);ckRect(x,mx,186,mw,2,SHADES[3]);
-    var opt2={fast:.97,slow:.95,yorker:.99,bouncer:.92}[cricket.ballType];
-    ckRect(x,mx+mw*(opt2-.10),186,mw*.20,7,SHADES[2]);
-    ckRect(x,mx+mw*(opt2-.045),186,mw*.09,7,SHADES[3]);
-    ckRect(x,mx+Math.min(1,p)*mw-2,184,4,11,SHADES[3]);
-  }
-  /* bowled/wide: ball stumps/keeper tak jaati hai */
-  if(cricket.phase==="result"&&(cricket.bowled||cricket.extra==="wide")){
-    var wt=Math.min(1,(now-cricket.resultT)/420);
-    var wx2=70-(70-(cricket.bowled?44:26))*wt;
-    ckRect(x,wx2-4,146-wt*4,8,8,SHADES[3]);
-    ckRect(x,wx2-1,149-wt*4,2,2,SHADES[0]);
-  }
-  /* shot ball + confetti */
-  if(shotPos){
-    ckRect(x,shotPos.x-14,shotPos.y+7,8,3,SHADES[2]);
-    ckRect(x,shotPos.x-4,shotPos.y-4,8,8,SHADES[3]);
-    ckRect(x,shotPos.x-1,shotPos.y-1,2,2,SHADES[0]);
-    if(big)for(var cf=0;cf<18;cf++){
-      var px=(cf*53+cricket.frame*3)%W,py=52+((cf*29+cricket.frame*2)%64);
-      ckRect(x,px,py,3,3,cf%2?SHADES[2]:SHADES[3]);
-    }
-  }
-  /* ---- neeche strip: shot direction ---- */
-  if(cricket.phase==="runup"||cricket.phase==="bowling"||cricket.phase==="ready"){
-    x.fillStyle=SHADES[3];x.font=classicCanvasFont("15px 'VT323',monospace");x.textAlign="left";
-    x.fillText(cricket.aim<0?(isGlossTheme(theme)?"◂ LEG":"◀ LEG"):cricket.aim>0?(isGlossTheme(theme)?"OFF ▸":"OFF ▶"):"▲ STRAIGHT",6,195);
-    if(cricket.phase==="runup"){
-      x.textAlign="right";
-      x.fillText(cricket.ballType.toUpperCase()+" BALL",W-6,195);
-    }
-  }
-  /* ---- result / commentary / status ---- */
-  x.textAlign="center";x.fillStyle=SHADES[3];
-  if(cricket.phase==="ready"){
-    if(theme==="aero")pocketAeroPanel(x,64,64,192,66);else{ckRect(x,64,64,192,66,SHADES[0]);x.strokeStyle=SHADES[3];x.lineWidth=3;
-    x.strokeRect(64,64,192,66);}
-    x.fillStyle=SHADES[3];x.font=classicCanvasFont("11px 'Press Start 2P',monospace");
-    x.fillText(tr("cricketChase")+" "+cricket.target,160,88);
-    x.font=classicCanvasFont("8px 'Press Start 2P',monospace");
-    x.fillText(tr("cricketStart"),160,106);
-    x.fillText("HI "+cricket.hi+"  BEST "+cricket.bestChase,160,122);
-    if(cricket.recoverMsg){ /* crash-recovery ka sandesh, screen par saaf */
-      x.font=classicCanvasFont("15px 'VT323',monospace");
-      var rmw=x.measureText(cricket.recoverMsg).width;
-      ckRect(x,160-rmw/2-6,136,rmw+12,17,SHADES[3]);
-      x.fillStyle=SHADES[0];x.fillText(cricket.recoverMsg,160,149);
-      x.fillStyle=SHADES[3];
-    }
-  }else if(cricket.phase==="result"&&cricket.result){
-    x.font=(big?20:13)+"px 'Press Start 2P',monospace";
-    var rw=x.measureText(cricket.result).width;
-    if(theme==="aero")pocketAeroPanel(x,160-rw/2-10,big?66:70,rw+20,big?30:24);else{ckRect(x,160-rw/2-10,big?66:70,rw+20,big?30:24,SHADES[0]);
-    x.strokeStyle=SHADES[3];x.lineWidth=3;
-    x.strokeRect(160-rw/2-10,big?66:70,rw+20,big?30:24);}
-    x.fillStyle=SHADES[3];
-    x.fillText(cricket.result,160,big?89:88);
-    if(cricket.timing){
-      x.font=classicCanvasFont("7px 'Press Start 2P',monospace");
-      x.fillText(cricket.timing,160,big?108:104);
-    }
-    if(cricket.commentary){
-      x.font=classicCanvasFont("18px 'VT323',monospace");
-      var cw=x.measureText(cricket.commentary).width;
-      if(cw>306){x.font=Math.max(13,Math.floor(18*306/cw))+"px 'VT323',monospace";
-        cw=x.measureText(cricket.commentary).width}
-      ckRect(x,160-cw/2-6,112,cw+12,18,SHADES[0]);
-      x.fillStyle=SHADES[3];
-      x.fillText(cricket.commentary,160,126);
-    }
-  }else if(cricket.phase==="over"){
-    var won=cricket.score>=cricket.target;
-    var tie=cricket.score===cricket.target-1;
-    if(theme==="aero")pocketAeroPanel(x,34,54,252,108);else{x.fillStyle=hexA(SHADES[0],.94);x.fillRect(34,54,252,108);
-    x.strokeStyle=SHADES[3];x.lineWidth=3;x.strokeRect(34,54,252,108);}
-    x.fillStyle=SHADES[3];
-    if(won){ /* trophy */
-      x.fillRect(150,62,20,14);x.fillRect(146,64,4,8);x.fillRect(170,64,4,8);
-      x.fillRect(157,76,6,6);x.fillRect(150,82,20,4);
-    }
-    x.font=classicCanvasFont("15px 'Press Start 2P',monospace");
-    x.fillText(won?tr("cricketWin"):tie?tr("cricketTie"):tr("cricketLose"),160,won?108:88);
-    x.font=classicCanvasFont("17px 'VT323',monospace");
-    var margin=won?(lang==="hi"?((3-cricket.wkts)+" wicket aur "+(12-cricket.balls)+" ball bache!")
-                               :("Won by "+(3-cricket.wkts)+" wickets, "+(12-cricket.balls)+" balls left!"))
-      :tie?(lang==="hi"?"Aakhri ball tak gaya match!":"Went down to the last ball!")
-      :(lang==="hi"?((cricket.target-1-cricket.score)+" run se haar gaye")
-                  :("Lost by "+(cricket.target-1-cricket.score)+" runs"));
-    x.fillText(margin,160,won?126:108);
-    x.font=classicCanvasFont("9px 'Press Start 2P',monospace");
-    x.fillText(cricket.score+"/"+cricket.wkts+"  HI "+cricket.hi+"  BEST "+cricket.bestChase,160,won?142:128);
-    x.font=classicCanvasFont("8px 'Press Start 2P',monospace");
-    x.fillText(tr("cricketAgain"),160,won?155:144);
-  }
-  if(cricket.paused){ckRect(x,53,65,214,56,SHADES[0]);x.strokeStyle=SHADES[3];x.lineWidth=3;x.strokeRect(53,65,214,56);x.fillStyle=SHADES[3];x.textAlign="center";x.font=classicCanvasFont("12px 'Press Start 2P',monospace");x.fillText("PAUSED",160,88);x.font=classicCanvasFont("7px 'Press Start 2P',monospace");x.fillText(lang==="hi"?"START = PHIR KHELO":"START = RESUME",160,108);}
-  /* Guard accidental exits mid-match. */
-  if(cricket.guardMsg&&now<cricket.guardUntil){
-    x.font=classicCanvasFont("16px 'VT323',monospace");x.textAlign="center";
-    var gw=x.measureText(cricket.guardMsg).width;
-    ckRect(x,160-gw/2-7,168,gw+14,18,SHADES[3]);
-    x.fillStyle=SHADES[0];x.fillText(cricket.guardMsg,160,181);
-  }
+  if(!cricketCtx)return;
+  cricketRenderSig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg].join("|");
+  updateCricketBar();
+  GreyCricketRender.draw(cricketCtx,cricket,SHADES,{theme:theme,lang:lang,guard:cricket.guardMsg&&performance.now()<cricket.guardUntil?cricket.guardMsg:""});
 }
+function cricketLoop(gen){
+  if(!cricket.running||gen!==cricketGen||current!=="cricket")return;
+  cricketRAF=requestAnimationFrame(function(){cricketLoop(gen)});
+  cricketSafe(function(){
+    var now=performance.now(),raw=now-cricketLast;cricketLast=now;
+    if(document.hidden||sysMenu.open)return;
+    var timed=["runup","delivery","result"].includes(cricket.phase),before=cricket.eventSeq;
+    if(!cricket.paused&&timed&&raw>=0&&raw<=250)GreyCricketModel.tick(cricket,Math.min(50,raw));
+    if(cricket.eventSeq!==before)cricketUpdateEvents();
+    if(cricket.guardMsg&&now>=cricket.guardUntil){cricket.guardMsg="";cricket.guardBtn=null}
+    var sig=[cricket.phase,cricket.paused,cricket.eventSeq,cricket.guardMsg].join("|");
+    if(sig!==cricketRenderSig||(!cricket.paused&&timed&&now-cricketRenderAt>=24)){
+      cricketRenderAt=now;drawCricket();
+    }
+  });
+}
+
 
 /* ================= TETRIS (Brick Game style) =================
    Canvas native 320x192, CELL=11 poora integer — block aadhe pixel
@@ -15040,30 +15351,7 @@ function pressTapInner(btn){
     else if(btn==="start")sfx("start");
     else if(btn==="b"){settingsRoot(false);sfx("back");}
   }
-  else if(current==="cricket"){
-    cricketSafe(function(){ /* cricket input bhi error boundary ke andar */
-      if(btn==="start"){if(cricket.phase==="ready"||cricket.phase==="over"){resetCricket();sfx("start");bowlBall()}else{cricket.paused=!cricket.paused;sfx("pause")}}
-      else if(btn==="b"){if(cricketGuard("b"))goHome()}
-      else if(cricket.paused)return;
-      else if(btn==="a")cricketSwing();
-      else if(btn==="left"){cricket.aim=-1;sfx("move")}
-      else if(btn==="right"){cricket.aim=1;sfx("move")}
-      else if(btn==="up"){cricket.aim=0;sfx("move")}
-      else if(btn==="down"){ /* ▼ = block: mrit bat, ball pairon par gire */
-        if(cricket.phase==="bowling"&&!cricket.result){
-          cricket.swingAt=performance.now();
-          cricket.blocking=true;cricket.shotDir=2;
-          if(cricket.ballType==="yorker"&&Math.random()<.4){
-            cricket.bowled=true;cricketOutcome(0,true,tr("cricketBowled"),"wicket","bowled");
-          }else{
-            cricket.shot={dir:0,dist:.08,height:0,block:true};
-            cricketOutcome(0,false,tr("cricketDot"),"move","dot");
-          }
-        }else sfx("move");
-      }
-      else sfx("move");
-    });
-  }
+  else if(current==="cricket"){cricketPress(btn);}
   else if(current==="tetris"){
     if(tetris.over&&(btn==="start"||btn==="a")){resetTetris();sfx("confirm")}
     else if(btn==="left")tetrisMove(-1);
@@ -15095,7 +15383,8 @@ function holdActionFor(btn){
   if(btn==="menu"&&(current==="standby"||current==="home"))return{label:"RECENTS",fn:openRecents};
   if(current==="todo"&&todoMode==="list"&&todoSel>=0&&btn==="b")return{label:"REMOVE TASK",fn:todoShowDelete};
   if(current==="calendar"&&calMode==="agenda"&&calSel>=3&&btn==="b")return{label:"REMOVE ENTRY",fn:calShowDelete};
-  if(current==="cricket"&&btn==="start"&&cricket.phase!=="ready"&&cricket.phase!=="over")return{label:lang==="hi"?"NAYA MATCH… HOLD":"NEW MATCH… HOLD",fn:function(){cricketSafe(function(){resetCricket();sfx("start");bowlBall()})}};
+  if(current==="cricket"&&btn==="start"&&cricketActive())return{label:"NEW MATCH… HOLD",fn:function(){cricketSafe(function(){resetCricket();sfx("start");drawCricket()})}};
+  if(current==="cricket"&&btn==="b"&&cricketActive())return{label:"HOME… HOLD",fn:function(){goHome()}};
   if(current==="music"&&!music.delTarget){
     if(musicLib.naming||musicLib.erase)return null;
     if(music.mode==="np"){
@@ -15423,7 +15712,7 @@ document.addEventListener("visibilitychange",function(){
     holdState=null;hideHoldBar()}
   dino.duck=false;dino.jumpHeld=false;tetris.softDrop=false;
   if(current==="dino"&&dino.running&&!dino.over&&!dino.ready){dino.paused=true;saveDinoBest()}
-  if(current==="cricket"&&cricket.running&&(cricket.phase==="runup"||cricket.phase==="bowling"||cricket.phase==="result"))cricket.paused=true;
+  if(current==="cricket"&&cricket.running&&cricketActive())cricket.paused=true;
   if(current==="snake"&&snake.running&&!snake.over&&!snake.paused)snake.paused=true;
   if(current==="tetris"&&tetris.running&&!tetris.over&&!tetris.paused){tetrisSetPaused(true);saveTetrisBest()}
   if(guide.auto){guideStopAuto();if(current==="reader")renderPage()}
@@ -16448,8 +16737,8 @@ window.pocketNativeBack=function(){
 </script>
 <script>
 (function(){
-var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v106-weather-notes-web"; var CACHE=PREFIX+VERSION;
-var KEY=new URL("__pocket_shell_v106__",ROOT).href;
+var ROOT=new URL(".",location.href).href; var PREFIX="grey-pocket-scope-"+encodeURIComponent(new URL(ROOT).pathname)+"-"; var VERSION="v107-cricket-match-web"; var CACHE=PREFIX+VERSION;
+var KEY=new URL("__pocket_shell_v107__",ROOT).href;
 var updateBusy=false,preparedRelease=null;window.pocketUpdateReady=false;
 var installedBuild=Number((VERSION.match(/^v(\d+)/)||[])[1]);
 function incomingRelease(html,build){
